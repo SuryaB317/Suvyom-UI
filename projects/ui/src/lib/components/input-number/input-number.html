@@ -1,0 +1,72 @@
+
+<div class="suvyom-input-number" [class.suvyom-input-number--focused]="focused()"
+     [class.suvyom-input-number--disabled]="isDisabled()"
+     [class.suvyom-input-number--invalid]="invalid()"
+     [class.suvyom-input-number--sm]="size() === 'sm'"
+     [class.suvyom-input-number--lg]="size() === 'lg'"
+     [class.suvyom-input-number--horizontal]="buttonLayout() === 'horizontal'">
+
+  @if (label()) {
+    <label class="suvyom-input-number__label" [for]="inputId()">
+      {{ label() }}
+      @if (required()) { <span aria-hidden="true">*</span> }
+    </label>
+  }
+
+  <div class="suvyom-input-number__control">
+    @if (prefix()) {
+      <span class="suvyom-input-number__affix">{{ prefix() }}</span>
+    }
+
+    <input
+      [id]="inputId()"
+      [name]="name()"
+      type="text"
+      inputmode="decimal"
+      role="spinbutton"
+      [value]="formattedValue()"
+      [placeholder]="placeholder()"
+      [disabled]="isDisabled() || disabled()"
+      [readOnly]="readonly()"
+      [required]="required()"
+      [attr.aria-label]="ariaLabel() || label() || null"
+      [attr.aria-valuenow]="value()"
+      [attr.aria-valuemin]="min()"
+      [attr.aria-valuemax]="max()"
+      [attr.aria-invalid]="invalid()"
+      [attr.aria-describedby]="errorMessage() ? inputId() + '-error' : helperText() ? inputId() + '-help' : null"
+      (input)="onInput($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      (keydown)="onKeydown($event)"
+    />
+
+    @if (suffix()) {
+      <span class="suvyom-input-number__affix">{{ suffix() }}</span>
+    }
+
+    @if (showClear() && value() !== null && !readonly()) {
+      <button type="button" class="suvyom-input-number__clear"
+              aria-label="Clear value" (click)="clear()"><suvyom-icon name="x" size="sm" /></button>
+    }
+
+    @if (showButtons()) {
+      <div class="suvyom-input-number__buttons">
+        <button type="button" aria-label="Increase value"
+                [disabled]="isDisabled() || disabled() || readonly() || (max() !== null && value() !== null && value()! >= max()!)"
+                (click)="increment()"><suvyom-icon name="plus" size="sm" /></button>
+        <button type="button" aria-label="Decrease value"
+                [disabled]="isDisabled() || disabled() || readonly() || (min() !== null && value() !== null && value()! <= min()!)"
+                (click)="decrement()"><span class="suvyom-input-number__minus-icon" aria-hidden="true"></span></button>
+      </div>
+    }
+  </div>
+
+  @if (errorMessage() && invalid()) {
+    <p class="suvyom-input-number__message suvyom-input-number__message--error"
+       [id]="inputId() + '-error'">{{ errorMessage() }}</p>
+  } @else if (helperText()) {
+    <p class="suvyom-input-number__message"
+       [id]="inputId() + '-help'">{{ helperText() }}</p>
+  }
+</div>

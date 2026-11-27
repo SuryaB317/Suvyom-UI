@@ -1,0 +1,234 @@
+
+:host {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+:host(.suvyom-button-host--full-width) {
+  display: block;
+  width: 100%;
+}
+
+.suvyom-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+overflow-wrap: anywhere;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    opacity var(--transition-fast);
+
+  &:focus-visible {
+    outline: 3px solid
+      color-mix(in srgb, var(--color-focus) 30%, transparent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  // Sizes
+  &--xs {
+    min-height: 1.75rem;
+    padding: 0 var(--spacing-2);
+    font-size: var(--font-size-xs);
+  }
+
+  &--sm {
+    min-height: 2rem;
+    padding: 0 var(--spacing-3);
+    font-size: var(--font-size-sm);
+  }
+
+  &--md {
+    min-height: 2.5rem;
+    padding: var(--button-padding-y) var(--button-padding-x);
+    font-size: var(--font-size-sm);
+  }
+
+  &--lg {
+    min-height: 3rem;
+    padding: var(--spacing-3) var(--spacing-5);
+    font-size: var(--font-size-md);
+  }
+
+  &--xl {
+    min-height: 3.5rem;
+    padding: var(--spacing-4) var(--spacing-6);
+    font-size: var(--font-size-lg);
+  }
+
+  // Primary
+  &--primary {
+    background: var(--button-primary-background);
+    color: var(--button-primary-text);
+
+    &:hover:not(:disabled) {
+      background: var(--button-primary-hover);
+    }
+
+    &:active:not(:disabled) {
+      background: var(--color-primary-active);
+    }
+  }
+
+  // Secondary
+  &--secondary {
+    background: var(--color-surface-secondary);
+    color: var(--color-text);
+    border-color: var(--color-border);
+
+    &:hover:not(:disabled) {
+      background: var(--color-surface-tertiary);
+    }
+  }
+
+  // Tertiary
+  &--tertiary {
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    border-color: var(--color-border);
+
+    &:hover:not(:disabled) {
+      background: var(--color-surface-secondary);
+      color: var(--color-text);
+    }
+  }
+
+  // Outline
+  &--outline {
+    background: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+
+    &:hover:not(:disabled) {
+      background: var(--color-primary-subtle);
+    }
+  }
+
+  // Ghost
+  &--ghost {
+    background: transparent;
+    color: var(--color-text);
+
+    &:hover:not(:disabled) {
+      background: var(--color-surface-secondary);
+    }
+  }
+
+  // Link
+  &--link {
+    min-height: auto;
+    padding: 0;
+    background: transparent;
+    color: var(--color-primary);
+    border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover:not(:disabled) {
+      color: var(--color-primary-hover);
+    }
+  }
+
+  // Destructive
+  &--destructive {
+    background: var(--color-danger);
+    color: var(--color-text-inverse);
+
+    &:hover:not(:disabled) {
+      background: color-mix(
+        in srgb,
+        var(--color-danger) 85%,
+        var(--color-text)
+      );
+    }
+  }
+
+  // Full width
+  &--full-width {
+    display: flex;
+    width: 100%;
+  }
+
+  // Projected content slots
+  &__leading,
+  &__trailing {
+    display: contents;
+  }
+
+  &__content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  // Loading spinner
+  &__spinner {
+    width: 1em;
+    height: 1em;
+    flex: 0 0 auto;
+
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--radius-full);
+
+    animation: suvyom-button-spin 700ms linear infinite;
+  }
+
+  // Screen-reader-only announcement
+  &__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@keyframes suvyom-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suvyom-button {
+    transition: none;
+
+    &__spinner {
+      animation: none;
+      border-right-color: currentColor;
+    }
+  }
+}

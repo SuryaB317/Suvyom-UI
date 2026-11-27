@@ -1,0 +1,79 @@
+<div
+  class="suvyom-upload"
+  [class.suvyom-upload--disabled]="effectiveDisabled()"
+  [class.suvyom-upload--dragging]="dragging()"
+  [class.suvyom-upload--invalid]="!!displayedError()"
+>
+  @if (label()) {
+    <label class="suvyom-upload__label" [for]="inputId()"
+      >{{ label() }}
+      @if (required()) {
+        <span class="suvyom-upload__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+  <input
+    #fileInput
+    class="suvyom-upload__native"
+    type="file"
+    [id]="inputId()"
+    [name]="name()"
+    [accept]="accept()"
+    [multiple]="multiple()"
+    [disabled]="effectiveDisabled()"
+    [attr.required]="required() ? '' : null"
+    (change)="onInputChange($event)"
+    (blur)="markTouched()"
+  />
+  <div
+    class="suvyom-upload__dropzone"
+    role="group"
+    tabindex="0"
+    [attr.aria-describedby]="displayedError() ? inputId() + '-error' : inputId() + '-hint'"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+  >
+    <span class="suvyom-upload__icon"><suvyom-icon name="upload-cloud" size="xl" /></span>
+    <span class="suvyom-upload__prompt"
+      >Drag and drop {{ multiple() ? 'files' : 'a file' }} here</span
+    >
+    <span class="suvyom-upload__or">or</span>
+    <button
+      type="button"
+      class="suvyom-upload__browse"
+      [disabled]="effectiveDisabled()"
+      (click)="openPicker(fileInput)"
+    >
+      {{ browseLabel() }}
+    </button>
+    <span class="suvyom-upload__hint" [id]="inputId() + '-hint'">{{ helperText() }}</span>
+  </div>
+  @if (files().length) {
+    <ul class="suvyom-upload__list" aria-label="Selected files">
+      @for (file of files(); track trackFile($index, file)) {
+        <li class="suvyom-upload__file">
+          <span class="suvyom-upload__file-icon"><suvyom-icon name="file" size="lg" /></span>
+          <span class="suvyom-upload__file-info">
+            <span class="suvyom-upload__file-name">{{ file.name }}</span>
+            <span class="suvyom-upload__file-size">{{ fileSize(file) }}</span>
+          </span>
+          <button
+            type="button"
+            class="suvyom-upload__remove"
+            [disabled]="effectiveDisabled()"
+            [attr.aria-label]="'Remove ' + file.name"
+            (click)="removeFile($index)"
+          >
+            <suvyom-icon name="x" size="sm" />
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  @if (displayedError()) {
+    <span class="suvyom-upload__error" [id]="inputId() + '-error'" role="alert">{{
+      displayedError()
+    }}</span>
+  }
+</div>

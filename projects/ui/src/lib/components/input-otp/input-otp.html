@@ -1,0 +1,31 @@
+
+<div
+  class="suvyom-input-otp"
+  role="group"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-disabled]="isDisabled() || disabled()"
+  [attr.aria-invalid]="invalid()"
+  [attr.aria-required]="required()"
+>
+  @for (_ of slots(); track $index) {
+    <input
+      #otpInput
+      class="suvyom-input-otp__field"
+      [id]="inputId() + '-' + $index"
+      [type]="mask() ? 'password' : 'text'"
+      [attr.inputmode]="type() === 'number' ? 'numeric' : 'text'"
+      [attr.autocomplete]="$index === 0 ? 'one-time-code' : 'off'"
+      [attr.aria-label]="'Character ' + ($index + 1) + ' of ' + slots().length"
+      [attr.maxlength]="slots().length"
+      [value]="digitAt($index)"
+      [disabled]="isDisabled() || disabled()"
+      [readOnly]="readonly()"
+      [required]="required()"
+      [attr.aria-invalid]="invalid()"
+      (input)="onInput($event, $index)"
+      (keydown)="onKeydown($event, $index)"
+      (paste)="onPaste($event, $index)"
+      (blur)="onBlur()"
+    />
+  }
+</div>

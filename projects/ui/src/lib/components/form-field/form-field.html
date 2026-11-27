@@ -1,0 +1,16 @@
+<div class="suvyom-form-field" [class.suvyom-form-field--disabled]="disabled()"
+     [class.suvyom-form-field--invalid]="invalid() || !!error()">
+  @if (label()) {
+    <label class="suvyom-form-field__label" [attr.for]="inputId() || null">
+      {{ label() }}
+      @if (required()) { <span class="suvyom-form-field__required" aria-hidden="true">*</span> }
+      @else if (optional()) { <span class="suvyom-form-field__optional">(optional)</span> }
+    </label>
+  }
+  <div class="suvyom-form-field__control"><ng-content /></div>
+  @if (error()) {
+    <span class="suvyom-form-field__error" role="alert">{{ error() }}</span>
+  } @else if (hint()) {
+    <span class="suvyom-form-field__hint">{{ hint() }}</span>
+  }
+</div>

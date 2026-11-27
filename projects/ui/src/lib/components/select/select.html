@@ -1,0 +1,166 @@
+
+<div
+  class="suvyom-select"
+  [class.suvyom-select--sm]="size() === 'sm'"
+  [class.suvyom-select--md]="size() === 'md'"
+  [class.suvyom-select--lg]="size() === 'lg'"
+  [class.suvyom-select--outlined]="variant() === 'outlined'"
+  [class.suvyom-select--filled]="variant() === 'filled'"
+  [class.suvyom-select--underlined]="variant() === 'underlined'"
+>
+  @if (label()) {
+    <label class="suvyom-select__label" [id]="inputId() + '-label'">
+      {{ label() }}
+      @if (required()) {
+        <span class="suvyom-select__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div class="suvyom-select__control">
+    <button
+      class="suvyom-select__trigger"
+      type="button"
+      [id]="inputId()"
+      role="combobox"
+      aria-haspopup="listbox"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-controls]="inputId() + '-listbox'"
+      [attr.aria-labelledby]="label() ? inputId() + '-label' : null"
+      [attr.aria-required]="required()"
+      [attr.aria-invalid]="invalid()"
+      [disabled]="disabled() || isDisabled()"
+      (click)="toggle()"
+      (keydown)="onKeydown($event)"
+    >
+      <span class="suvyom-select__value">
+        @if (multiple()) {
+          @if (selectedOptions().length) {
+            <span class="suvyom-select__chips">
+              @for (option of selectedOptions(); track option.value) {
+                <span class="suvyom-select__chip">
+                  {{ option.label }}
+                  @if (!disabled() && !isDisabled()) {
+                    <span
+                      class="suvyom-select__chip-remove"
+                      role="button"
+                      tabindex="-1"
+                      aria-label="Remove {{ option.label }}"
+                      (click)="removeSelected(option.value, $event)"
+                    >×</span>
+                  }
+                </span>
+              }
+            </span>
+          } @else {
+            <span class="suvyom-select__placeholder">{{ placeholder() }}</span>
+          }
+        } @else {
+          @if (selectedLabel()) {
+            <span>{{ selectedLabel() }}</span>
+          } @else {
+            <span class="suvyom-select__placeholder">{{ placeholder() }}</span>
+          }
+        }
+      </span>
+
+      <span class="suvyom-select__actions">
+        @if (loading()) {
+          <span class="suvyom-select__spinner" aria-label="Loading"></span>
+        } @else {
+          @if (clearable() && value() !== null && (!multiple() || selectedOptions().length)) {
+            <span
+              class="suvyom-select__clear"
+              role="button"
+              tabindex="-1"
+              aria-label="Clear selection"
+              (click)="clear($event)"
+            >×</span>
+          }
+         <suvyom-icon
+  name="chevron-down"
+  size="sm"
+  class="suvyom-select__chevron"
+/>
+        }
+      </span>
+    </button>
+
+    @if (isOpen()) {
+      <div class="suvyom-select__panel">
+        @if (searchable()) {
+          <div class="suvyom-select__search">
+            <input
+              type="text"
+              class="suvyom-select__search-input"
+              [value]="searchTerm()"
+              [placeholder]="searchPlaceholder()"
+              aria-label="Search options"
+              (input)="onSearch($any($event.target).value)"
+              (keydown)="onSearchKeydown($event)"
+            />
+          </div>
+        }
+
+        <div
+          class="suvyom-select__list"
+          [id]="inputId() + '-listbox'"
+          role="listbox"
+          [attr.aria-multiselectable]="multiple()"
+          [attr.aria-label]="label() || placeholder()"
+        >
+          @if (loading()) {
+            <div class="suvyom-select__empty">Loading options...</div>
+          } @else {
+            @for (option of filteredOptions(); track option.value; let i = $index) {
+              @if (showGroup(option, i)) {
+                <div class="suvyom-select__group">{{ option.group }}</div>
+              }
+
+              <button
+                type="button"
+                class="suvyom-select__option"
+                [class.suvyom-select__option--selected]="isSelected(option)"
+                [class.suvyom-select__option--active]="activeIndex() === i"
+                [class.suvyom-select__option--disabled]="option.disabled"
+                [disabled]="option.disabled"
+                [attr.data-option-index]="i"
+                role="option"
+                [attr.aria-selected]="isSelected(option)"
+                (click)="select(option)"
+                (mouseenter)="activeIndex.set(i)"
+              >
+                <span class="suvyom-select__option-content">
+                  <span class="suvyom-select__option-label">{{ option.label }}</span>
+                  @if (option.description) {
+                    <span class="suvyom-select__option-description">
+                      {{ option.description }}
+                    </span>
+                  }
+                </span>
+
+                @if (isSelected(option)) {
+                  <suvyom-icon
+  name="check"
+  size="sm"
+  class="suvyom-select__check"
+/>
+                }
+              </button>
+            } @empty {
+              <div class="suvyom-select__empty">{{ emptyMessage() }}</div>
+            }
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (invalid() && errorMessage()) {
+    <p class="suvyom-select__message suvyom-select__message--error" role="alert">
+      {{ errorMessage() }}
+    </p>
+  } @else if (helperText()) {
+    <p class="suvyom-select__message">{{ helperText() }}</p>
+  }
+</div>

@@ -1,0 +1,38 @@
+
+<label
+  class="suvyom-radio"
+  [class.suvyom-radio--sm]="size() === 'sm'"
+  [class.suvyom-radio--md]="size() === 'md'"
+  [class.suvyom-radio--lg]="size() === 'lg'"
+  [class.suvyom-radio--card]="variant() === 'card'"
+  [class.suvyom-radio--checked]="checked()"
+  [class.suvyom-radio--disabled]="disabled()"
+  [attr.for]="id()"
+>
+  <input
+    class="suvyom-radio__native"
+    type="radio"
+    [id]="id()"
+    [name]="name()"
+    [value]="value()"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    [required]="required()"
+    (change)="onChange()"
+    (blur)="onBlur()"
+  />
+
+  <span class="suvyom-radio__indicator" aria-hidden="true">
+    <span class="suvyom-radio__dot"></span>
+  </span>
+
+  <span class="suvyom-radio__content">
+    <span class="suvyom-radio__label">{{ label() }}</span>
+
+    @if (description()) {
+      <span class="suvyom-radio__description">
+        {{ description() }}
+      </span>
+    }
+  </span>
+</label>

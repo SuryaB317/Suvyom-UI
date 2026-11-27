@@ -1,0 +1,73 @@
+
+<div class="suvyom-input-tags">
+  @if (label()) {
+    <label class="suvyom-input-tags__label" [for]="inputId()">
+      {{ label() }}
+      @if (required()) {
+        <span aria-hidden="true" class="suvyom-input-tags__required">*</span>
+      }
+    </label>
+  }
+
+  <div
+    class="suvyom-input-tags__control"
+    [class.suvyom-input-tags__control--invalid]="invalid()"
+    [class.suvyom-input-tags__control--disabled]="isDisabled() || disabled()"
+    [class.suvyom-input-tags__control--readonly]="readonly()"
+  >
+    <div class="suvyom-input-tags__list">
+      @for (tag of tags(); track $index) {
+        <span class="suvyom-input-tags__tag">
+          <span class="suvyom-input-tags__tag-label">{{ tag }}</span>
+
+          @if (!readonly() && !disabled() && !isDisabled()) {
+            <button
+              type="button"
+              class="suvyom-input-tags__remove"
+              [attr.aria-label]="'Remove ' + tag"
+              (click)="removeTag($index)"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          }
+        </span>
+      }
+
+      @if (canAddMore() && !readonly()) {
+        <input
+          class="suvyom-input-tags__input"
+          [id]="inputId()"
+          [name]="name()"
+          [value]="inputValue()"
+          [placeholder]="tags().length ? '' : placeholder()"
+          [disabled]="disabled() || isDisabled()"
+          [attr.aria-label]="ariaLabel()"
+          [attr.aria-invalid]="invalid()"
+          [attr.aria-required]="required()"
+          [attr.aria-describedby]="helperText() || errorMessage() ? messageId() : null"
+          autocomplete="off"
+          (input)="onInput($any($event.target).value)"
+          (keydown)="onKeydown($event)"
+          (paste)="onPaste($event)"
+          (blur)="onBlur()"
+        />
+      }
+    </div>
+  </div>
+
+  @if (errorMessage() && invalid()) {
+    <p class="suvyom-input-tags__message suvyom-input-tags__message--error" [id]="messageId()">
+      {{ errorMessage() }}
+    </p>
+  } @else if (helperText()) {
+    <p class="suvyom-input-tags__message" [id]="messageId()">
+      {{ helperText() }}
+    </p>
+  }
+
+  @if (maxTags() !== null) {
+    <span class="suvyom-input-tags__count">
+      {{ tags().length }} / {{ maxTags() }} tags
+    </span>
+  }
+</div>

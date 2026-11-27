@@ -1,0 +1,247 @@
+
+<div
+  class="suvyom-date-picker"
+  [class.suvyom-date-picker--sm]="size() === 'sm'"
+  [class.suvyom-date-picker--lg]="size() === 'lg'"
+  [class.suvyom-date-picker--filled]="variant() === 'filled'"
+  [class.suvyom-date-picker--underlined]="variant() === 'underlined'"
+  [class.suvyom-date-picker--invalid]="isInvalid()"
+  [class.suvyom-date-picker--disabled]="isDisabled()"
+>
+  @if (label()) {
+    <label class="suvyom-date-picker__label" [for]="inputId()">
+      {{ label() }}
+      @if (required()) {
+        <span aria-hidden="true" class="suvyom-date-picker__required">*</span>
+      }
+    </label>
+  }
+
+  <div class="suvyom-date-picker__control">
+    <input
+      class="suvyom-date-picker__input"
+      [id]="inputId()"
+      [name]="name()"
+      [value]="inputText()"
+      [placeholder]="placeholder()"
+      [disabled]="isDisabled()"
+      [readOnly]="readonlyInput() || readonly()"
+      [required]="required()"
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledBy()"
+      [attr.aria-invalid]="isInvalid()"
+      [attr.aria-expanded]="inline() ? null : isOpen()"
+      [attr.aria-haspopup]="timeOnly() ? 'dialog' : 'grid'"
+      [attr.aria-describedby]="
+        errorMessage()
+          ? inputId() + '-error'
+          : helperText()
+            ? inputId() + '-help'
+            : null
+      "
+      autocomplete="off"
+      (focus)="onInputFocus()"
+      (blur)="onInputBlur()"
+      (click)="open()"
+      (input)="onInput($any($event.target).value)"
+      (keydown)="onInputKeydown($event)"
+    />
+
+    @if (showClear() && value() && !isDisabled() && !readonly()) {
+      <button
+        type="button"
+        class="suvyom-date-picker__icon-button"
+        aria-label="Clear date"
+        (click)="clear()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    }
+
+    @if (showIcon() && !timeOnly()) {
+      <button
+        type="button"
+        class="suvyom-date-picker__icon-button"
+        aria-label="Open calendar"
+        [disabled]="isDisabled() || readonly()"
+        (click)="toggle()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M16 3v4M8 3v4M3 10h18" />
+        </svg>
+      </button>
+    }
+
+    @if (timeOnly()) {
+      <button
+        type="button"
+        class="suvyom-date-picker__icon-button"
+        aria-label="Open time picker"
+        [disabled]="isDisabled() || readonly()"
+        (click)="toggle()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      </button>
+    }
+  </div>
+
+  @if (helperText() && !errorMessage()) {
+    <p class="suvyom-date-picker__message" [id]="inputId() + '-help'">
+      {{ helperText() }}
+    </p>
+  }
+
+  @if (errorMessage()) {
+    <p
+      class="suvyom-date-picker__message suvyom-date-picker__message--error"
+      [id]="inputId() + '-error'"
+      role="alert"
+    >
+      {{ errorMessage() }}
+    </p>
+  }
+
+  @if (inline() || isOpen()) {
+    <div
+      class="suvyom-date-picker__panel"
+      role="dialog"
+      [attr.aria-label]="timeOnly() ? 'Time picker' : 'Date picker'"
+    >
+      @if (!timeOnly()) {
+        <div class="suvyom-date-picker__header">
+          <button
+            type="button"
+            class="suvyom-date-picker__nav"
+            aria-label="Previous month"
+            (click)="previousMonth()"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+
+          <span class="suvyom-date-picker__month-title">
+            {{ monthTitle() }}
+          </span>
+
+          <button
+            type="button"
+            class="suvyom-date-picker__nav"
+            aria-label="Next month"
+            (click)="nextMonth()"
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <div class="suvyom-date-picker__calendar" role="grid">
+          <div class="suvyom-date-picker__week">
+            @for (weekday of weekdays(); track $index) {
+              <span class="suvyom-date-picker__weekday" role="columnheader">
+                {{ weekday }}
+              </span>
+            }
+          </div>
+
+          @for (week of [0, 1, 2, 3, 4, 5]; track week) {
+            <div class="suvyom-date-picker__week" role="row">
+              @for (day of calendarDays().slice(week * 7, week * 7 + 7); track day.getTime()) {
+                <button
+                  type="button"
+                  class="suvyom-date-picker__day"
+                  [class.suvyom-date-picker__day--outside]="!isCurrentMonth(day)"
+                  [class.suvyom-date-picker__day--selected]="isSelected(day)"
+                  [class.suvyom-date-picker__day--in-range]="isInRange(day)"
+                  [class.suvyom-date-picker__day--range-start]="isRangeStart(day)"
+                  [class.suvyom-date-picker__day--range-end]="isRangeEnd(day)"
+                  [disabled]="isDateDisabled(day)"
+                  [attr.aria-label]="formatDate(day)"
+                  [attr.aria-pressed]="isSelected(day)"
+                  role="gridcell"
+                  (click)="selectDate(day)"
+                >
+                  {{ day.getDate() }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (showTime() || timeOnly()) {
+        <div class="suvyom-date-picker__time">
+          <span class="suvyom-date-picker__time-label">Time</span>
+
+          <div class="suvyom-date-picker__time-fields">
+            <label>
+              <span class="suvyom-date-picker__sr-only">Hour</span>
+              <input
+                type="number"
+                min="0"
+                [max]="hourFormat() === '12' ? 12 : 23"
+                [value]="
+                  hourFormat() === '12'
+                    ? (timeValue().getHours() % 12 || 12)
+                    : timeValue().getHours()
+                "
+                (change)="updateTime('hour', $any($event.target).value)"
+              />
+            </label>
+
+            <span aria-hidden="true">:</span>
+
+            <label>
+              <span class="suvyom-date-picker__sr-only">Minute</span>
+              <input
+                type="number"
+                min="0"
+                max="59"
+                [step]="timeStep()"
+                [value]="timeValue().getMinutes()"
+                (change)="updateTime('minute', $any($event.target).value)"
+              />
+            </label>
+
+            @if (showSeconds()) {
+              <span aria-hidden="true">:</span>
+              <label>
+                <span class="suvyom-date-picker__sr-only">Second</span>
+                <input
+                  type="number"
+                  min="0"
+                  max="59"
+                  [value]="timeValue().getSeconds()"
+                  (change)="updateTime('second', $any($event.target).value)"
+                />
+              </label>
+            }
+
+            @if (hourFormat() === '12') {
+              <select
+                aria-label="AM or PM"
+                [value]="timeValue().getHours() >= 12 ? 'PM' : 'AM'"
+                (change)="updateMeridiem($any($event.target).value)"
+              >
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+              </select>
+            }
+          </div>
+        </div>
+      }
+
+      @if (showToday() || showClear()) {
+        <div class="suvyom-date-picker__footer">
+          @if (showToday() && !timeOnly()) {
+            <button type="button" (click)="selectToday()">Today</button>
+          }
+          @if (showClear()) {
+            <button type="button" (click)="clear()">Clear</button>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

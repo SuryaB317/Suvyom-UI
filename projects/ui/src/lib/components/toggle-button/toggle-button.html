@@ -1,0 +1,26 @@
+
+<button
+  type="button"
+  class="suvyom-toggle-button"
+  [class.suvyom-toggle-button--active]="checked()"
+  [class.suvyom-toggle-button--outline]="variant() === 'outline'"
+  [class.suvyom-toggle-button--ghost]="variant() === 'ghost'"
+  [class.suvyom-toggle-button--sm]="size() === 'sm'"
+  [class.suvyom-toggle-button--lg]="size() === 'lg'"
+  [disabled]="disabled() || isDisabled()"
+  [attr.aria-pressed]="checked()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-disabled]="readonly() ? 'true' : null"
+  (click)="toggle()"
+  (blur)="onBlur()"
+>
+  <span class="suvyom-toggle-button__content">
+    <ng-content select="[suvyomToggleLeading]" />
+
+    <span class="suvyom-toggle-button__label">
+      <ng-content />
+    </span>
+
+    <ng-content select="[suvyomToggleTrailing]" />
+  </span>
+</button>

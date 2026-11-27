@@ -1,0 +1,22 @@
+:root {
+  /* Button */
+  --button-primary-background: var(--color-primary);
+  --button-primary-hover: var(--color-primary-hover);
+  --button-primary-text: var(--color-on-primary);
+  --button-radius: var(--radius-md);
+  --button-padding-x: var(--spacing-4);
+  --button-padding-y: var(--spacing-2);
+
+  /* Input */
+  --input-background: var(--color-surface);
+  --input-text: var(--color-text);
+  --input-border: var(--color-border);
+  --input-border-focus: var(--color-focus);
+  --input-radius: var(--radius-md);
+
+  /* Card */
+  --card-background: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-radius: var(--radius-lg);
+  --card-shadow: var(--shadow-sm);
+}

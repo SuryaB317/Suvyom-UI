@@ -1,0 +1,58 @@
+
+<div
+  class="suvyom-toggle-switch"
+  [class.suvyom-toggle-switch--sm]="size() === 'sm'"
+  [class.suvyom-toggle-switch--lg]="size() === 'lg'"
+  [class.suvyom-toggle-switch--disabled]="disabled() || isDisabled()"
+  [class.suvyom-toggle-switch--invalid]="invalid()"
+  [class.suvyom-toggle-switch--focused]="focused()"
+>
+  @if (label() || description()) {
+    <label
+      class="suvyom-toggle-switch__text"
+      [for]="inputId()"
+    >
+      @if (label()) {
+        <span class="suvyom-toggle-switch__label">
+          {{ label() }}
+          @if (required()) {
+            <span class="suvyom-toggle-switch__required" aria-hidden="true">*</span>
+          }
+        </span>
+      }
+
+      @if (description()) {
+        <span class="suvyom-toggle-switch__description">
+          {{ description() }}
+        </span>
+      }
+    </label>
+  }
+
+  <button
+    type="button"
+    role="switch"
+    class="suvyom-toggle-switch__control"
+    [id]="inputId()"
+    [attr.name]="name() || null"
+    [attr.aria-checked]="checked()"
+    [attr.aria-label]="ariaLabel() || (!label() ? 'Toggle switch' : null)"
+    [attr.aria-required]="required()"
+    [attr.aria-invalid]="invalid()"
+    [disabled]="disabled() || isDisabled()"
+    [attr.aria-disabled]="readonly() ? 'true' : null"
+    (click)="toggle()"
+    (focus)="onFocus()"
+    (blur)="onBlur()"
+  >
+    <span class="suvyom-toggle-switch__track">
+      <span class="suvyom-toggle-switch__thumb"></span>
+    </span>
+  </button>
+
+  @if (onLabel() || offLabel()) {
+    <span class="suvyom-toggle-switch__state" aria-hidden="true">
+      {{ checked() ? onLabel() : offLabel() }}
+    </span>
+  }
+</div>

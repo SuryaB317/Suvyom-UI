@@ -1,0 +1,46 @@
+
+<div class="suvyom-accordion-item">
+  <h3 class="suvyom-accordion-item__heading">
+    <button
+      class="suvyom-accordion-item__trigger"
+      type="button"
+      [id]="headingId()"
+      [disabled]="disabled()"
+      [attr.aria-expanded]="expanded()"
+      [attr.aria-controls]="panelId()"
+      (click)="toggle()"
+    >
+      <span class="suvyom-accordion-item__title">
+        {{ title() }}
+      </span>
+
+      <span
+        class="suvyom-accordion-item__indicator"
+        [class.suvyom-accordion-item__indicator--expanded]="expanded()"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="m6 9 6 6 6-6"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+    </button>
+  </h3>
+
+  <div
+    class="suvyom-accordion-item__panel"
+    [id]="panelId()"
+    role="region"
+    [attr.aria-labelledby]="headingId()"
+    [hidden]="!expanded()"
+  >
+    <div class="suvyom-accordion-item__content">
+      <ng-content />
+    </div>
+  </div>
+</div>

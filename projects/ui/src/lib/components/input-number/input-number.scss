@@ -1,0 +1,115 @@
+
+:host {
+  display: block;
+  width: 100%;
+  color: var(--color-text);
+}
+
+.suvyom-input-number {
+  display: grid;
+  gap: 0.4rem;
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  &__control {
+    display: flex;
+    align-items: stretch;
+    min-height: 44px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md, 0.5rem);
+    background: var(--color-surface);
+    transition: border-color 150ms, box-shadow 150ms;
+
+    &:focus-within {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 22%, transparent);
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+
+      &:disabled { cursor: not-allowed; }
+    }
+  }
+
+  &__affix {
+    display: grid;
+    place-items: center;
+    padding-inline: 0.75rem;
+    color: var(--color-text-secondary);
+    background: var(--color-surface-secondary);
+  }
+
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    border-inline-start: 1px solid var(--color-border);
+
+    button {
+      flex: 1;
+      min-width: 2.25rem;
+      border: 0;
+      background: var(--color-surface-secondary);
+      color: var(--color-text);
+      cursor: pointer;
+      font-size: 1rem;
+
+      + button { border-top: 1px solid var(--color-border); }
+      &:hover:not(:disabled) { background: var(--color-surface-tertiary); }
+      &:disabled { opacity: 0.45; cursor: not-allowed; }
+      &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+    }
+  }
+
+  &__clear {
+    display: grid;
+    place-items: center;
+    min-width: 2.5rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+    padding-inline: 0.5rem;
+    cursor: pointer;
+  }
+
+  &__minus-icon {
+    display: block;
+    width: 0.65rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  &__message {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+
+    &--error { color: var(--color-danger); }
+  }
+
+  &--sm &__control { min-height: 36px; font-size: 0.875rem; }
+  &--lg &__control { min-height: 52px; font-size: 1rem; }
+  &--horizontal &__buttons { flex-direction: row; }
+  &--horizontal &__buttons button + button {
+    border-top: 0;
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  &--invalid &__control { border-color: var(--color-danger); }
+  &--disabled &__control { opacity: 0.6; background: var(--color-surface-secondary); }
+}

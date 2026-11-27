@@ -1,0 +1,26 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.suvyom-accordion {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+
+  &--bordered {
+    border: 1px solid var(--color-border);
+  }
+
+  ::ng-deep suvyom-accordion-item + suvyom-accordion-item {
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+:host(.suvyom-accordion--disabled) {
+  opacity: 0.65;
+}

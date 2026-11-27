@@ -1,0 +1,58 @@
+<div class="suvyom-slider"
+     [class.suvyom-slider--vertical]="orientation() === 'vertical'"
+     [class.suvyom-slider--range]="isRange()"
+     [class.suvyom-slider--sm]="size() === 'sm'"
+     [class.suvyom-slider--lg]="size() === 'lg'"
+     [class.suvyom-slider--disabled]="disabled() || isDisabled()">
+  @if (label()) { <label class="suvyom-slider__label">{{ label() }}</label> }
+  <div class="suvyom-slider__layout">
+    <div class="suvyom-slider__track-wrap">
+      <div class="suvyom-slider__track">
+        <span class="suvyom-slider__fill"
+              [style.left.%]="isRange() ? lowerPercent() : 0"
+              [style.width.%]="isRange() ? upperPercent() - lowerPercent() : upperPercent()"></span>
+      </div>
+      @if (!isRange()) {
+        <input class="suvyom-slider__input" type="range"
+          [id]="inputId()" [min]="min()" [max]="max()" [step]="step()"
+          [value]="numericValue()" [disabled]="disabled() || isDisabled()"
+          [readOnly]="readonly()" [attr.aria-label]="ariaLabel() || label() || 'Value'"
+          [attr.aria-valuetext]="numericValue()"
+          (input)="onSingleInput($event)" (focus)="focusedIndex.set(0)" (blur)="onBlur()" />
+      } @else {
+        <input class="suvyom-slider__input suvyom-slider__input--range"
+          type="range" [id]="inputId() + '-min'" [min]="min()" [max]="max()" [step]="step()"
+          [value]="values()[0]" [disabled]="disabled() || isDisabled()"
+          [attr.aria-label]="(ariaLabel() || label() || 'Range') + ' minimum'"
+          (input)="onRangeInput(0, $event)" (focus)="focusedIndex.set(0)" (blur)="onBlur()" />
+        <input class="suvyom-slider__input suvyom-slider__input--range"
+          type="range" [id]="inputId() + '-max'" [min]="min()" [max]="max()" [step]="step()"
+          [value]="values()[1]" [disabled]="disabled() || isDisabled()"
+          [attr.aria-label]="(ariaLabel() || label() || 'Range') + ' maximum'"
+          (input)="onRangeInput(1, $event)" (focus)="focusedIndex.set(1)" (blur)="onBlur()" />
+      }
+      @if (showTooltip()) {
+        @if (isRange()) {
+          <span class="suvyom-slider__tooltip" [style.left.%]="lowerPercent()">{{ values()[0] }}</span>
+          <span class="suvyom-slider__tooltip" [style.left.%]="upperPercent()">{{ values()[1] }}</span>
+        } @else {
+          <span class="suvyom-slider__tooltip" [style.left.%]="upperPercent()">{{ numericValue() }}</span>
+        }
+      }
+      @if (showMarks()) {
+        <div class="suvyom-slider__marks">
+          @for (mark of marks(); track mark) {
+            <span class="suvyom-slider__mark" [style.left.%]="toPercent(mark)">
+              <i></i><small>{{ mark }}</small>
+            </span>
+          }
+        </div>
+      }
+    </div>
+    @if (showValue()) {
+      <output class="suvyom-slider__value">
+        @if (isRange()) { {{ values()[0] }} – {{ values()[1] }} } @else { {{ numericValue() }} }
+      </output>
+    }
+  </div>
+</div>

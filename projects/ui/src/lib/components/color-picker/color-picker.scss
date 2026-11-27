@@ -1,0 +1,120 @@
+:host {
+  display: inline-block;
+  min-width: 0;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.suvyom-color {
+  display: grid;
+  gap: var(--spacing-2, .5rem);
+}
+
+.suvyom-color__label {
+  color: var(--color-text);
+  font-size: var(--font-size-sm, .875rem);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+.suvyom-color__required {
+  color: var(--color-danger);
+  margin-inline-start: .2rem;
+}
+
+.suvyom-color__control {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2, .5rem);
+  min-height: 2.75rem;
+  padding: .375rem .625rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, .5rem);
+  background: var(--color-surface);
+}
+
+.suvyom-color__control:focus-within {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 18%, transparent);
+}
+
+.suvyom-color__swatch,
+.suvyom-color__preset {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm, .375rem);
+  background: var(--swatch-color);
+  cursor: pointer;
+}
+
+.suvyom-color__native {
+  width: 3rem;
+  height: 3rem;
+  margin: -.65rem;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.suvyom-color__text {
+  width: 6.5rem;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-family: var(--font-family-mono, monospace);
+  font-size: var(--font-size-sm, .875rem);
+}
+
+.suvyom-color__output {
+  margin-inline-start: auto;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs, .75rem);
+  white-space: nowrap;
+}
+
+.suvyom-color__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.suvyom-color__preset {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+}
+
+.suvyom-color__preset[aria-pressed="true"] {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.suvyom-color__message {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs, .75rem);
+}
+
+.suvyom-color__message--error {
+  color: var(--color-danger);
+}
+
+.suvyom-color--invalid .suvyom-color__control {
+  border-color: var(--color-danger);
+}
+
+.suvyom-color--disabled {
+  opacity: .55;
+}
+
+.suvyom-color[data-size="sm"] .suvyom-color__control {
+  min-height: 2.25rem;
+}
+
+.suvyom-color[data-size="lg"] .suvyom-color__control {
+  min-height: 3.25rem;
+}

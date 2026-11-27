@@ -1,0 +1,104 @@
+:root {
+  /* Indigo */
+  --color-indigo-50: #f1f2fc;
+  --color-indigo-100: #e1e4f8;
+  --color-indigo-200: #c4caf0;
+  --color-indigo-300: #a1abe5;
+  --color-indigo-400: #7f89d0;
+  --color-indigo-500: #5965b8;
+  --color-indigo-600: #4853a2;
+  --color-indigo-700: #39469b;
+  --color-indigo-800: #2e387c;
+  --color-indigo-900: #252b63;
+  --color-indigo-950: #171b42;
+
+  /* Neutral */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f8f9fc;
+  --color-neutral-100: #f0f2f7;
+  --color-neutral-200: #e2e5ec;
+  --color-neutral-300: #cbd0dc;
+  --color-neutral-400: #a2a9b8;
+  --color-neutral-500: #7c8495;
+  --color-neutral-600: #626b7d;
+  --color-neutral-700: #454d5e;
+  --color-neutral-800: #2e3545;
+  --color-neutral-900: #202638;
+  --color-neutral-950: #121622;
+
+  /* Green */
+  --color-green-50: #e9f8f0;
+  --color-green-500: #16a36a;
+  --color-green-600: #128456;
+
+  /* Red */
+  --color-red-50: #fff0f0;
+  --color-red-500: #dc4545;
+  --color-red-600: #bd3333;
+
+  /* Amber */
+  --color-amber-50: #fff7e8;
+  --color-amber-500: #d99520;
+  --color-amber-600: #b97912;
+
+  /* Blue */
+  --color-blue-50: #edf5ff;
+  --color-blue-500: #3282cf;
+  --color-blue-600: #2469ae;
+
+  /* Spacing */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+
+  /* Typography */
+  --font-family-sans: Inter, system-ui, sans-serif;
+  --font-family-mono: monospace;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Radius */
+  --radius-none: 0;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
+  --shadow-md: 0 4px 8px rgb(0 0 0 / 8%);
+  --shadow-lg: 0 10px 24px rgb(0 0 0 / 10%);
+
+  /* Z-index */
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1100;
+  --z-index-overlay: 1200;
+  --z-index-modal: 1300;
+  --z-index-tooltip: 1400;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+}

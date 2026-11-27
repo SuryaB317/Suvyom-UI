@@ -1,0 +1,265 @@
+
+:host {
+  display: block;
+  width: 100%;
+  color: var(--input-text, var(--color-text));
+}
+
+.suvyom-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+
+  &__label {
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    pointer-events: none;
+    transition:
+      color 160ms ease,
+      font-size 160ms ease,
+      transform 160ms ease,
+      top 160ms ease;
+
+    &--over {
+      position: static;
+      pointer-events: auto;
+    }
+  }
+
+  &__required {
+    margin-left: 0.125rem;
+    color: var(--color-danger);
+  }
+
+  &__control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    background: var(--input-background, var(--color-surface));
+    border: 1px solid var(--input-border, var(--color-border));
+    border-radius: var(--input-radius, var(--radius-md));
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      background-color 160ms ease;
+
+    &:focus-within {
+      border-color: var(--input-border-focus, var(--color-focus));
+      box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--input-border-focus, var(--color-focus)) 16%, transparent);
+    }
+  }
+
+  &__field {
+    display: block;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    color: var(--input-text, var(--color-text));
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font: inherit;
+    line-height: 1.5;
+
+    &::placeholder {
+      color: var(--color-text-muted);
+      opacity: 1;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &::-ms-reveal,
+    &::-ms-clear {
+      display: none;
+    }
+  }
+
+  &__leading,
+  &__trailing {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__message {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1.4;
+
+    &--helper {
+      color: var(--color-text-muted);
+    }
+
+    &--error {
+      color: var(--color-danger);
+    }
+  }
+
+  // Floating label: label remains above the input.
+  &--float-over {
+    gap: 0.375rem;
+  }
+
+  // Floating label: label starts inside and moves above the value.
+  &--float-in,
+  &--float-on {
+    .suvyom-input__control {
+      min-height: var(--input-height, 2.75rem);
+    }
+
+    .suvyom-input__field {
+      height: 100%;
+      padding: 0.75rem 0.875rem;
+    }
+
+    .suvyom-input__label:not(.suvyom-input__label--over) {
+      position: absolute;
+      top: 50%;
+      left: 0.875rem;
+      z-index: 1;
+      transform: translateY(-50%);
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+
+    &.suvyom-input--focused,
+    &.suvyom-input--has-value {
+      .suvyom-input__label:not(.suvyom-input__label--over) {
+        top: 0;
+        padding: 0 0.25rem;
+        color: var(--color-text-secondary);
+        background: var(--input-background, var(--color-surface));
+        font-size: 0.6875rem;
+      }
+    }
+  }
+
+  // PrimeNG-style "on": label overlaps the top border.
+  &--float-on {
+    .suvyom-input__label:not(.suvyom-input__label--over) {
+      left: 0.75rem;
+    }
+
+    &.suvyom-input--focused,
+    &.suvyom-input--has-value {
+      .suvyom-input__label:not(.suvyom-input__label--over) {
+        top: 0;
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  // PrimeNG-style "in": label moves to the upper part inside the control.
+  &--float-in {
+    &.suvyom-input--focused,
+    &.suvyom-input--has-value {
+      .suvyom-input__field {
+        padding-top: 1.125rem;
+        padding-bottom: 0.375rem;
+      }
+
+      .suvyom-input__label:not(.suvyom-input__label--over) {
+        top: 0.375rem;
+        transform: none;
+      }
+    }
+  }
+
+  // Size variants.
+  &--sm {
+    .suvyom-input__control {
+      min-height: 2.25rem;
+    }
+
+    .suvyom-input__field {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
+    .suvyom-input__leading,
+    .suvyom-input__trailing {
+      padding: 0 0.625rem;
+    }
+  }
+
+  &--md {
+    .suvyom-input__control {
+      min-height: 2.75rem;
+    }
+
+    .suvyom-input__field {
+      padding: 0.625rem 0.875rem;
+      font-size: 0.875rem;
+    }
+
+    .suvyom-input__leading,
+    .suvyom-input__trailing {
+      padding: 0 0.75rem;
+    }
+  }
+
+  &--lg {
+    .suvyom-input__control {
+      min-height: 3.25rem;
+    }
+
+    .suvyom-input__field {
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+    }
+
+    .suvyom-input__leading,
+    .suvyom-input__trailing {
+      padding: 0 0.875rem;
+    }
+  }
+
+  // Disabled state.
+  &--disabled {
+    .suvyom-input__control {
+      background: var(--color-surface-disabled);
+      border-color: var(--color-border);
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .suvyom-input__field {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  // Invalid state.
+  &--invalid {
+    .suvyom-input__control {
+      border-color: var(--color-danger);
+
+      &:focus-within {
+        box-shadow: 0 0 0 3px
+          color-mix(in srgb, var(--color-danger) 16%, transparent);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suvyom-input__control,
+  .suvyom-input__label {
+    transition: none;
+  }
+}

@@ -1,0 +1,55 @@
+
+<button
+  class="suvyom-button"
+  [class.suvyom-button--primary]="variant() === 'primary'"
+  [class.suvyom-button--secondary]="variant() === 'secondary'"
+  [class.suvyom-button--tertiary]="variant() === 'tertiary'"
+  [class.suvyom-button--outline]="variant() === 'outline'"
+  [class.suvyom-button--ghost]="variant() === 'ghost'"
+  [class.suvyom-button--link]="variant() === 'link'"
+  [class.suvyom-button--destructive]="variant() === 'destructive'"
+  [class.suvyom-button--xs]="size() === 'xs'"
+  [class.suvyom-button--sm]="size() === 'sm'"
+  [class.suvyom-button--md]="size() === 'md'"
+  [class.suvyom-button--lg]="size() === 'lg'"
+  [class.suvyom-button--xl]="size() === 'xl'"
+  [class.suvyom-button--full-width]="fullWidth()"
+  [disabled]="disabled() || loading()"
+  [type]="type()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  (click)="handleClick($event)"
+>
+  @if (loading()) {
+    <span
+      class="suvyom-button__spinner"
+      aria-hidden="true"
+    ></span>
+  }
+
+  <span class="suvyom-button__leading">
+    <ng-content select="[suvyomButtonLeading]" />
+  </span>
+
+  <span class="suvyom-button__content">
+    <ng-content />
+  </span>
+
+  <span class="suvyom-button__trailing">
+    <ng-content select="[suvyomButtonTrailing]" />
+  </span>
+
+
+
+
+</button>
+<span
+  class="suvyom-button__sr-only"
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+>
+  @if (loading()) {
+    {{ loadingText() }}
+  }
+</span>

@@ -1,0 +1,37 @@
+<div class="suvyom-color" [class.suvyom-color--disabled]="effectiveDisabled()"
+     [class.suvyom-color--invalid]="!!errorMessage()" [attr.data-size]="size()">
+  @if (label()) {
+    <label class="suvyom-color__label" [for]="inputId()">{{ label() }}
+      @if (required()) { <span aria-hidden="true" class="suvyom-color__required">*</span> }
+    </label>
+  }
+  <div class="suvyom-color__control">
+    <label class="suvyom-color__swatch" [for]="inputId()" [style.--swatch-color]="swatchStyle()"
+           [attr.aria-label]="ariaLabel()">
+      <input class="suvyom-color__native" type="color" [id]="inputId()" [name]="name()"
+             [value]="value()" [disabled]="effectiveDisabled()"
+             [required]="required()" (input)="onNativeChange($event)" (blur)="markTouched()">
+    </label>
+    @if (showTextInput()) {
+      <input class="suvyom-color__text" type="text" [value]="textValue()"
+             [disabled]="effectiveDisabled()" [attr.aria-label]="label() || 'Color value'"
+             spellcheck="false" maxlength="7"
+             (input)="onTextChange(($any($event.target)).value)" (blur)="markTouched()">
+    }
+    <output class="suvyom-color__output" aria-live="polite">{{ displayValue() }}</output>
+  </div>
+  @if (presets().length) {
+    <div class="suvyom-color__presets" role="group" aria-label="Preset colors">
+      @for (preset of presets(); track preset) {
+        <button type="button" class="suvyom-color__preset" [style.--swatch-color]="preset"
+                [attr.aria-label]="'Select ' + preset" [attr.aria-pressed]="value() === preset.toLowerCase()"
+                [disabled]="effectiveDisabled()" (click)="selectPreset(preset)"></button>
+      }
+    </div>
+  }
+  @if (errorMessage()) {
+    <span class="suvyom-color__message suvyom-color__message--error" role="alert">{{ errorMessage() }}</span>
+  } @else if (helperText()) {
+    <span class="suvyom-color__message">{{ helperText() }}</span>
+  }
+</div>

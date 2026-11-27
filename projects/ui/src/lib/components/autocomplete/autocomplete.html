@@ -1,0 +1,80 @@
+
+<div class="suvyom-autocomplete"
+     [class.suvyom-autocomplete--sm]="size() === 'sm'"
+     [class.suvyom-autocomplete--lg]="size() === 'lg'"
+     [class.suvyom-autocomplete--invalid]="invalid()">
+
+  @if (label()) {
+    <label class="suvyom-autocomplete__label" [for]="inputId()">
+      {{ label() }}
+      @if (required()) { <span aria-hidden="true">*</span> }
+    </label>
+  }
+
+  <div class="suvyom-autocomplete__control">
+    <input #searchInput
+      [id]="inputId()"
+      [name]="name()"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      [value]="query()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled() || isDisabled()"
+      [attr.aria-label]="ariaLabel() || label() || null"
+      [attr.aria-expanded]="open()"
+      [attr.aria-autocomplete]="'list'"
+      [attr.aria-controls]="inputId() + '-listbox'"
+      [attr.aria-activedescendant]="activeIndex() >= 0 ? inputId() + '-option-' + activeIndex() : null"
+      [attr.aria-invalid]="invalid()"
+      (input)="onQueryChange($event)"
+      (keydown)="onKeydown($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+    />
+
+    @if (loading()) {
+      <span class="suvyom-autocomplete__status" role="status" aria-label="Loading"></span>
+    } @else if (showClear() && query()) {
+      <button type="button" class="suvyom-autocomplete__clear"
+              aria-label="Clear selection" (click)="clear()"><suvyom-icon name="x" size="sm" /></button>
+    }
+  </div>
+
+  @if (open()) {
+    <div class="suvyom-autocomplete__panel"
+         [style.top.px]="panelPosition().top"
+         [style.left.px]="panelPosition().left"
+         [style.width.px]="panelPosition().width"
+         [style.max-height.px]="panelPosition().maxHeight">
+      @if (loading()) {
+        <div class="suvyom-autocomplete__message" role="status">Loading suggestions…</div>
+      } @else if (query().length < minLength()) {
+        <div class="suvyom-autocomplete__message">Type at least {{ minLength() }} character(s)</div>
+      } @else if (filteredOptions().length === 0) {
+        <div class="suvyom-autocomplete__message">{{ emptyMessage() }}</div>
+      } @else {
+        <ul [id]="inputId() + '-listbox'" role="listbox">
+          @for (option of filteredOptions(); track option.value; let i = $index) {
+            <li [id]="inputId() + '-option-' + i"
+                role="option"
+                [attr.aria-selected]="value() === option.value" [attr.aria-disabled]="option.disabled || null"
+                [class.is-active]="activeIndex() === i"
+                (mousedown)="$event.preventDefault(); selectOption(option)" [class.is-disabled]="option.disabled">
+              <span class="suvyom-autocomplete__option-label">{{ option.label }}</span>
+              @if (option.description) {
+                <span class="suvyom-autocomplete__option-description">{{ option.description }}</span>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+
+  @if (errorMessage() && invalid()) {
+    <p class="suvyom-autocomplete__message suvyom-autocomplete__message--error">{{ errorMessage() }}</p>
+  } @else if (helperText()) {
+    <p class="suvyom-autocomplete__message">{{ helperText() }}</p>
+  }
+</div>

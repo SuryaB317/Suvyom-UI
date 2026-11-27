@@ -1,0 +1,109 @@
+
+<div
+  class="suvyom-checkbox"
+  [class.suvyom-checkbox--sm]="size() === 'sm'"
+  [class.suvyom-checkbox--md]="size() === 'md'"
+  [class.suvyom-checkbox--lg]="size() === 'lg'"
+  [class.suvyom-checkbox--filled]="variant() === 'filled'"
+  [class.suvyom-checkbox--checked]="checked()"
+  [class.suvyom-checkbox--indeterminate]="indeterminate()"
+  [class.suvyom-checkbox--disabled]="isDisabled()"
+  [class.suvyom-checkbox--readonly]="readonly()"
+  [class.suvyom-checkbox--invalid]="isInvalid()"
+>
+  <label
+    class="suvyom-checkbox__label"
+    [for]="inputId()"
+  >
+    <span class="suvyom-checkbox__control">
+      <input
+        #nativeInput
+        class="suvyom-checkbox__native"
+        type="checkbox"
+        [id]="inputId()"
+        [name]="name() || null"
+        [checked]="checked()"
+        [indeterminate]="indeterminate()"
+        [disabled]="isDisabled()"
+        [required]="required()"
+        [attr.aria-label]="ariaLabel() || null"
+        [attr.aria-labelledby]="ariaLabelledBy() || null"
+        [attr.aria-describedby]="describedBy()"
+        [attr.aria-invalid]="isInvalid() ? 'true' : null"
+        [attr.aria-required]="required() ? 'true' : null"
+        [attr.aria-readonly]="readonly() ? 'true' : null"
+        (click)="onClick($event)"
+        (change)="onNativeChange($event)"
+        (blur)="onBlur()"
+      />
+
+      <span
+        class="suvyom-checkbox__indicator"
+        aria-hidden="true"
+      >
+        @if (indeterminate()) {
+          <svg viewBox="0 0 16 16" fill="none">
+            <path
+              d="M3.5 8H12.5"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 16 16" fill="none">
+            <path
+              d="M3.5 8.2L6.5 11.2L12.5 4.8"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        }
+      </span>
+    </span>
+
+    <span class="suvyom-checkbox__content">
+      @if (label()) {
+        <span class="suvyom-checkbox__text">
+          {{ label() }}
+
+          @if (required()) {
+            <span class="suvyom-checkbox__required" aria-hidden="true">
+              *
+            </span>
+          }
+        </span>
+      }
+
+      @if (description()) {
+        <span
+          class="suvyom-checkbox__description"
+          [id]="descriptionId()"
+        >
+          {{ description() }}
+        </span>
+      }
+
+      <ng-content />
+    </span>
+  </label>
+
+  @if (showError()) {
+    <span
+      class="suvyom-checkbox__message suvyom-checkbox__message--error"
+      [id]="messageId()"
+      role="alert"
+    >
+      {{ errorMessage() }}
+    </span>
+  } @else if (helperText()) {
+    <span
+      class="suvyom-checkbox__message"
+      [id]="messageId()"
+    >
+      {{ helperText() }}
+    </span>
+  }
+</div>

@@ -1,0 +1,79 @@
+
+<div
+  class="suvyom-input"
+  [class.suvyom-input--float-over]="floatLabel() === 'over'"
+  [class.suvyom-input--float-in]="floatLabel() === 'in'"
+  [class.suvyom-input--float-on]="floatLabel() === 'on'"
+  [class.suvyom-input--has-value]="hasValue()"
+  [class.suvyom-input--focused]="focused()"
+>
+  @if (label() && floatLabel() === 'over') {
+    <label class="suvyom-input__label suvyom-input__label--over" [for]="effectiveId()">
+      {{ label() }}
+      @if (required()) {
+        <span class="suvyom-input__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div class="suvyom-input__control">
+    <span class="suvyom-input__leading">
+      <ng-content select="[suvyomInputLeading]" />
+    </span>
+
+    <input
+      class="suvyom-input__field"
+      [id]="effectiveId()"
+      [type]="type()"
+      [name]="name() || null"
+      [value]="value()"
+      [placeholder]="
+        floatLabel() === 'in' || floatLabel() === 'on'
+          ? (isFloating() ? placeholder() : ' ')
+          : placeholder()
+      "
+      [autocomplete]="autocomplete()"
+      [disabled]="isDisabled()"
+      [readOnly]="readonly()"
+      [required]="required()"
+      [attr.aria-invalid]="invalid() || !!errorMessage() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="handleInput($event)"
+      (focus)="handleFocus()"
+      (blur)="handleBlur()"
+    />
+
+    @if (label() && (floatLabel() === 'in' || floatLabel() === 'on')) {
+      <label
+        class="suvyom-input__label"
+        [for]="effectiveId()"
+      >
+        {{ label() }}
+        @if (required()) {
+          <span class="suvyom-input__required" aria-hidden="true">*</span>
+        }
+      </label>
+    }
+
+    <span class="suvyom-input__trailing">
+      <ng-content select="[suvyomInputTrailing]" />
+    </span>
+  </div>
+
+  @if (errorMessage()) {
+    <span
+      class="suvyom-input__message suvyom-input__message--error"
+      [id]="effectiveId() + '-error'"
+      role="alert"
+    >
+      {{ errorMessage() }}
+    </span>
+  } @else if (helperText()) {
+    <span
+      class="suvyom-input__message suvyom-input__message--helper"
+      [id]="effectiveId() + '-helper'"
+    >
+      {{ helperText() }}
+    </span>
+  }
+</div>

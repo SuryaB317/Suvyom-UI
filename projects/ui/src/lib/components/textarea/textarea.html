@@ -1,0 +1,98 @@
+
+<div class="suvyom-textarea">
+  @if (label() && floatLabel() !== 'in') {
+    <label
+      class="suvyom-textarea__label"
+      [for]="inputId()"
+    >
+      {{ label() }}
+
+      @if (required()) {
+        <span class="suvyom-textarea__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div class="suvyom-textarea__field">
+    @if (label() && floatLabel() === 'in') {
+      <label
+        class="suvyom-textarea__floating-label"
+        [class.suvyom-textarea__floating-label--active]="focused() || hasValue"
+        [for]="inputId()"
+      >
+        {{ label() }}
+
+        @if (required()) {
+          <span aria-hidden="true">*</span>
+        }
+      </label>
+    }
+
+    <textarea
+      #textareaElement
+      class="suvyom-textarea__control"
+      [id]="inputId()"
+      [name]="name()"
+      [value]="value()"
+      [placeholder]="floatLabel() === 'in' ? '' : placeholder()"
+      [rows]="rows()"
+      [attr.minlength]="minlength()"
+      [attr.maxlength]="maxlength()"
+      [attr.autocomplete]="autocomplete()"
+      [attr.aria-label]="ariaLabel() || label() || placeholder() || 'Text area'"
+      [attr.aria-describedby]="describedBy"
+      [attr.aria-invalid]="invalid()"
+      [attr.aria-required]="required()"
+      [disabled]="disabled() || isDisabled()"
+      [readOnly]="readonly()"
+      [required]="required()"
+      [spellcheck]="spellcheck()"
+      [style.resize]="autoResize() ? 'none' : resize()"
+      (input)="onInput($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+    ></textarea>
+
+    @if (clearable() && hasValue && !readonly() && !disabled() && !isDisabled()) {
+      <button
+        type="button"
+        class="suvyom-textarea__clear"
+        aria-label="Clear text"
+        title="Clear text"
+        (click)="clearValue()"
+      >
+        <suvyom-icon name="x" size="sm" />
+      </button>
+    }
+  </div>
+
+  <div class="suvyom-textarea__footer">
+    <div class="suvyom-textarea__messages">
+      @if (invalid() && errorMessage()) {
+        <p
+          class="suvyom-textarea__message suvyom-textarea__message--error"
+          [id]="inputId() + '-error'"
+        >
+          {{ errorMessage() }}
+        </p>
+      } @else if (helperText()) {
+        <p
+          class="suvyom-textarea__message"
+          [id]="inputId() + '-helper'"
+        >
+          {{ helperText() }}
+        </p>
+      }
+    </div>
+
+    @if (showCount()) {
+      <span
+        class="suvyom-textarea__counter"
+        [class.suvyom-textarea__counter--limit]="maxlength() !== null && characterCount >= maxlength()!"
+        aria-live="polite"
+      >
+        {{ characterCount }}@if (maxlength() !== null) { / {{ maxlength() }} }
+      </span>
+    }
+  </div>
+</div>

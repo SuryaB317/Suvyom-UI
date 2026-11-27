@@ -1,0 +1,30 @@
+<div class="suvyom-rating"
+     [class.suvyom-rating--sm]="size() === 'sm'"
+     [class.suvyom-rating--lg]="size() === 'lg'"
+     [class.suvyom-rating--disabled]="disabled() || isDisabled()"
+     [class.suvyom-rating--readonly]="readonly()">
+  @if (label()) { <span class="suvyom-rating__label" [id]="inputId() + '-label'">{{ label() }}</span> }
+  <div class="suvyom-rating__control" role="radiogroup"
+       [attr.aria-label]="ariaLabel()"
+       [attr.aria-labelledby]="label() ? inputId() + '-label' : null"
+       (keydown)="onKeydown($event)">
+    @for (item of items(); track item) {
+      <button type="button" class="suvyom-rating__item"
+        [class.is-full]="fillFor(item) === 'full'"
+        [class.is-half]="fillFor(item) === 'half'"
+        [disabled]="disabled() || isDisabled() || readonly()"
+        [attr.aria-label]="item + (allowHalf() ? ' stars' : ' out of ' + max())"
+        [attr.aria-checked]="value() === item" role="radio"
+        (mouseenter)="hovered.set(item)" (mouseleave)="hovered.set(0)"
+        (focus)="hovered.set(item)" (blur)="hovered.set(0)"
+        (click)="setRating(item)">
+        @if (icon() === 'heart') { <span aria-hidden="true">♥</span> }
+        @else { <span aria-hidden="true">★</span> }
+      </button>
+    }
+  </div>
+  @if (showValue()) { <output class="suvyom-rating__value">{{ displayValue() }}</output> }
+  @if (allowClear() && value() > 0 && !readonly() && !disabled() && !isDisabled()) {
+    <button type="button" class="suvyom-rating__clear" (click)="setRating(0)">{{ cancelLabel() }}</button>
+  }
+</div>

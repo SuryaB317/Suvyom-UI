@@ -1,0 +1,5 @@
+export function isEmpty(
+  value: string | null | undefined,
+): boolean {
+  return value == null || value.trim().length === 0;
+}

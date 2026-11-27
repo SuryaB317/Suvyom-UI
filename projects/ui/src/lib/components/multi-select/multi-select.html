@@ -1,0 +1,124 @@
+
+<div class="suvyom-multi-select"
+     [class.suvyom-multi-select--sm]="size() === 'sm'"
+     [class.suvyom-multi-select--lg]="size() === 'lg'"
+     [class.suvyom-multi-select--invalid]="invalid()">
+
+  @if (label()) {
+    <label class="suvyom-multi-select__label" [id]="inputId() + '-label'">
+      {{ label() }}
+      @if (required()) { <span aria-hidden="true">*</span> }
+    </label>
+  }
+
+  <div
+    #trigger
+    class="suvyom-multi-select__trigger"
+    [id]="inputId()"
+    role="combobox"
+    tabindex="0"
+    [attr.aria-labelledby]="label() ? inputId() + '-label' : null"
+    [attr.aria-label]="ariaLabel() || (!label() ? placeholder() : null)"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="inputId() + '-listbox'"
+    aria-haspopup="listbox"
+    [attr.aria-disabled]="disabled() || isDisabled()"
+    (click)="toggle()"
+    (keydown)="onKeydown($event)">
+
+    <span class="suvyom-multi-select__value">
+      @if (value().length === 0) {
+        <span class="suvyom-multi-select__placeholder">{{ placeholder() }}</span>
+      } @else if (display() === 'chip') {
+        @for (option of selectedOptions().slice(0, maxSelectedLabels()); track option.value) {
+          <span class="suvyom-multi-select__chip">
+            {{ option.label }}
+            <button type="button" class="suvyom-multi-select__chip-remove"
+                    [attr.aria-label]="'Remove ' + option.label"
+                    [disabled]="disabled() || isDisabled()"
+                    (click)="removeOption(option, $event)">
+              <suvyom-icon name="x" size="xs" />
+            </button>
+          </span>
+        }
+        @if (value().length > maxSelectedLabels()) {
+          <span class="suvyom-multi-select__more">+{{ value().length - maxSelectedLabels() }}</span>
+        }
+      } @else {
+        {{ selectedOptions().map(o => o.label).join(', ') }}
+      }
+    </span>
+
+    <suvyom-icon name="chevron-down" size="sm" class="suvyom-multi-select__chevron" />
+  </div>
+
+  @if (open()) {
+    <div class="suvyom-multi-select__panel"
+         [style.top.px]="panelPosition().top"
+         [style.left.px]="panelPosition().left"
+         [style.width.px]="panelPosition().width"
+         [style.max-height.px]="panelPosition().maxHeight">
+      @if (filter()) {
+        <input #searchInput class="suvyom-multi-select__filter"
+          type="text" placeholder="Search options..."
+          [value]="query()"
+          (input)="query.set($any($event.target).value)"
+          aria-label="Filter options" />
+      }
+
+      @if (showSelectAll()) {
+        <button type="button" class="suvyom-multi-select__select-all"
+                (click)="toggleAll()">
+          <span class="suvyom-multi-select__checkbox"
+                [class.is-checked]="allVisibleSelected()"></span>
+          {{ allVisibleSelected() ? 'Clear visible selection' : 'Select all visible' }}
+        </button>
+      }
+
+      @if (loading()) {
+        <p class="suvyom-multi-select__message" role="status">Loading options…</p>
+      } @else if (filteredOptions().length === 0) {
+        <p class="suvyom-multi-select__message">{{ emptyMessage() }}</p>
+      } @else {
+        <div class="suvyom-multi-select__options" [id]="inputId() + '-listbox'" role="listbox" aria-multiselectable="true">
+          @for (group of groupedOptions(); track group[0]) {
+            @if (group[0]) {
+              <div class="suvyom-multi-select__group">{{ group[0] }}</div>
+            }
+
+            @for (option of group[1]; track option.value) {
+              <button type="button" role="option"
+                class="suvyom-multi-select__option"
+                [class.is-selected]="isSelected(option)"
+                [disabled]="option.disabled"
+                [attr.aria-selected]="isSelected(option)"
+                (click)="toggleOption(option)">
+                <span class="suvyom-multi-select__checkbox"
+                      [class.is-checked]="isSelected(option)">
+                  @if (isSelected(option)) { <suvyom-icon name="check" size="xs" /> }
+                </span>
+                <span class="suvyom-multi-select__option-content">
+                  <span>{{ option.label }}</span>
+                  @if (option.description) {
+                    <small>{{ option.description }}</small>
+                  }
+                </span>
+              </button>
+            }
+          }
+        </div>
+      }
+
+      @if (showClear() && value().length) {
+        <button type="button" class="suvyom-multi-select__clear"
+                (click)="clear()">Clear all</button>
+      }
+    </div>
+  }
+
+  @if (errorMessage() && invalid()) {
+    <p class="suvyom-multi-select__message suvyom-multi-select__message--error">{{ errorMessage() }}</p>
+  } @else if (helperText()) {
+    <p class="suvyom-multi-select__message">{{ helperText() }}</p>
+  }
+</div>
