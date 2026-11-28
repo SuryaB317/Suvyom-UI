@@ -12,7 +12,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 export type SuvyomInputTagsSize = 'sm' | 'md' | 'lg';
 
 @Component({
-  selector: 'suvyom-input-tags',
+  selector: 'suv-input-tags',
   standalone: true,
   templateUrl: './input-tags.html',
   styleUrl: './input-tags.scss',

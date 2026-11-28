@@ -23,7 +23,7 @@ export interface SuvyomMultiSelectOption {
 }
 
 @Component({
-  selector: 'suvyom-multi-select',
+  selector: 'suv-multi-select',
   standalone: true,
   imports: [SuvyomIcon],
   templateUrl: './multi-select.html',

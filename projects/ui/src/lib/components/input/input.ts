@@ -10,7 +10,7 @@ export type SuvyomFloatLabel = 'none' | 'over' | 'in' | 'on';
 let nextInputId = 0;
 
 @Component({
-  selector: 'suvyom-input',
+  selector: 'suv-input',
   standalone: true,
   templateUrl: './input.html',
   styleUrl: './input.scss',

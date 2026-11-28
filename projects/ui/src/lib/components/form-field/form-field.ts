@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  selector: 'suvyom-form-field',
+  selector: 'suv-form-field',
   standalone: true,
   templateUrl: './form-field.html',
   styleUrl: './form-field.scss',

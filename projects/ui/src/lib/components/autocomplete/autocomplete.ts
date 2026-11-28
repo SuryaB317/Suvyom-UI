@@ -21,7 +21,7 @@ export interface SuvyomAutocompleteOption {
 }
 
 @Component({
-  selector: 'suvyom-autocomplete',
+  selector: 'suv-autocomplete',
   standalone: true,
   imports: [SuvyomIcon],
   templateUrl: './autocomplete.html',

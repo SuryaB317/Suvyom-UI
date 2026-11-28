@@ -8,7 +8,7 @@ export type SuvyomPasswordSize = 'sm' | 'md' | 'lg';
 export type SuvyomPasswordStrength = 'weak' | 'fair' | 'good' | 'strong';
 
 @Component({
-  selector: 'suvyom-password',
+  selector: 'suv-password',
   standalone: true,
   templateUrl: './password.html',
   styleUrl: './password.scss',

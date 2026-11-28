@@ -8,49 +8,49 @@
   <section class="showcase__section">
     <h2>Variants</h2>
     <div class="showcase__row">
-      <suvyom-button>Primary</suvyom-button>
-      <suvyom-button variant="secondary">Secondary</suvyom-button>
-      <suvyom-button variant="tertiary">Tertiary</suvyom-button>
-      <suvyom-button variant="outline">Outline</suvyom-button>
-      <suvyom-button variant="ghost">Ghost</suvyom-button>
-      <suvyom-button variant="link">Link</suvyom-button>
-      <suvyom-button variant="destructive">Destructive</suvyom-button>
+      <suv-button>Primary</suv-button>
+      <suv-button variant="secondary">Secondary</suv-button>
+      <suv-button variant="tertiary">Tertiary</suv-button>
+      <suv-button variant="outline">Outline</suv-button>
+      <suv-button variant="ghost">Ghost</suv-button>
+      <suv-button variant="link">Link</suv-button>
+      <suv-button variant="destructive">Destructive</suv-button>
     </div>
   </section>
 
   <section class="showcase__section">
     <h2>Sizes</h2>
     <div class="showcase__row">
-      <suvyom-button size="xs">Extra Small</suvyom-button>
-      <suvyom-button size="sm">Small</suvyom-button>
-      <suvyom-button size="md">Medium</suvyom-button>
-      <suvyom-button size="lg">Large</suvyom-button>
-      <suvyom-button size="xl">Extra Large</suvyom-button>
+      <suv-button size="xs">Extra Small</suv-button>
+      <suv-button size="sm">Small</suv-button>
+      <suv-button size="md">Medium</suv-button>
+      <suv-button size="lg">Large</suv-button>
+      <suv-button size="xl">Extra Large</suv-button>
     </div>
   </section>
 <section>
   <h2>Buttons with icons</h2>
 
   <div>
-    <suvyom-button>
-      <suvyom-icon name="plus" suvyomButtonLeading />
+    <suv-button>
+      <suv-icon name="plus" suvyomButtonLeading />
       Add Item
-    </suvyom-button>
+    </suv-button>
 
-    <suvyom-button variant="secondary">
-      <suvyom-icon name="settings" suvyomButtonLeading />
+    <suv-button variant="secondary">
+      <suv-icon name="settings" suvyomButtonLeading />
       Settings
-    </suvyom-button>
+    </suv-button>
 
-    <suvyom-button variant="outline">
+    <suv-button variant="outline">
       Continue
-      <suvyom-icon name="chevron-down" suvyomButtonTrailing />
-    </suvyom-button>
+      <suv-icon name="chevron-down" suvyomButtonTrailing />
+    </suv-button>
 
-    <suvyom-button variant="destructive">
-      <suvyom-icon name="trash-2" suvyomButtonLeading />
+    <suv-button variant="destructive">
+      <suv-icon name="trash-2" suvyomButtonLeading />
       Delete
-    </suvyom-button>
+    </suv-button>
   </div>
 </section>
 
@@ -59,21 +59,21 @@
   <h2>States</h2>
 
   <div class="showcase__row">
-    <suvyom-button>Default</suvyom-button>
+    <suv-button>Default</suv-button>
 
-    <suvyom-button [disabled]="true">
+    <suv-button [disabled]="true">
       Disabled
-    </suvyom-button>
+    </suv-button>
 
-    <suvyom-button [loading]="true">
+    <suv-button [loading]="true">
       Loading
-    </suvyom-button>
+    </suv-button>
   </div>
 </section>
 
   <section class="showcase__section">
     <h2>Full Width</h2>
-    <suvyom-button [fullWidth]="true">Full Width Button</suvyom-button>
+    <suv-button [fullWidth]="true">Full Width Button</suv-button>
   </section>
 </main>
 
@@ -88,31 +88,31 @@
   <div class="playground-group">
     <h3>Basic Inputs</h3>
 
-    <suvyom-input
+    <suv-input
       label="Full name"
       placeholder="Enter your name"
     />
 
-    <suvyom-input
+    <suv-input
       type="email"
       label="Email address"
       placeholder="you@example.com"
       helperText="We'll never share your email."
     />
 
-    <suvyom-input
+    <suv-input
       type="password"
       label="Password"
       placeholder="Enter your password"
     />
 
-    <suvyom-input
+    <suv-input
       type="number"
       label="Age"
       placeholder="Enter your age"
     />
 
-    <suvyom-input
+    <suv-input
       type="search"
       label="Search"
       placeholder="Search..."
@@ -122,18 +122,18 @@
   <div class="playground-group">
     <h3>Floating Labels</h3>
 
-    <suvyom-input
+    <suv-input
       label="Over Label"
       floatLabel="over"
       placeholder="Enter a value"
     />
 
-    <suvyom-input
+    <suv-input
       label="In Label"
       floatLabel="in"
     />
 
-    <suvyom-input
+    <suv-input
       label="On Label"
       floatLabel="on"
     />
@@ -142,39 +142,39 @@
   <div class="playground-group">
     <h3>Sizes</h3>
 
-    <suvyom-input size="sm" label="Small Input" placeholder="Small" />
-    <suvyom-input size="md" label="Medium Input" placeholder="Medium" />
-    <suvyom-input size="lg" label="Large Input" placeholder="Large" />
+    <suv-input size="sm" label="Small Input" placeholder="Small" />
+    <suv-input size="md" label="Medium Input" placeholder="Medium" />
+    <suv-input size="lg" label="Large Input" placeholder="Large" />
   </div>
 
   <div class="playground-group">
     <h3>States</h3>
 
-    <suvyom-input
+    <suv-input
       label="Required Field"
       [required]="true"
       placeholder="Required"
     />
 
-    <suvyom-input
+    <suv-input
       label="Disabled Field"
       [disabled]="true"
       placeholder="Disabled"
     />
 
-    <suvyom-input
+    <suv-input
       label="Readonly Field"
       [readonly]="true"
       placeholder="Readonly"
     />
 
-    <suvyom-input
+    <suv-input
       label="Invalid Field"
       [invalid]="true"
       errorMessage="Please enter a valid value."
     />
 
-    <suvyom-input
+    <suv-input
       label="Helper Text"
       helperText="This is additional information about the field."
     />
@@ -183,19 +183,19 @@
   <div class="playground-group">
     <h3>Inputs with Icons</h3>
 
-    <suvyom-input
+    <suv-input
       label="Search"
       placeholder="Search..."
     >
-      <suvyom-icon name="search" suvyomInputLeading />
-    </suvyom-input>
+      <suv-icon name="search" suvyomInputLeading />
+    </suv-input>
 
-    <suvyom-input
+    <suv-input
       label="Settings"
       placeholder="Configure settings"
     >
-      <suvyom-icon name="settings" suvyomInputTrailing />
-    </suvyom-input>
+      <suv-icon name="settings" suvyomInputTrailing />
+    </suv-input>
   </div>
 </section>
 
@@ -209,57 +209,57 @@
   <div class="playground-group">
     <h3>Single Expansion</h3>
 
-    <suvyom-accordion mode="single">
-      <suvyom-accordion-item title="What is Suvyom?">
+    <suv-accordion mode="single">
+      <suv-accordion-item title="What is Suvyom?">
         Suvyom is a reusable Angular component library designed
         for building consistent and beautiful interfaces.
-      </suvyom-accordion-item>
+      </suv-accordion-item>
 
-      <suvyom-accordion-item title="Is it standalone?">
+      <suv-accordion-item title="Is it standalone?">
         Yes. Every component is independently reusable.
-      </suvyom-accordion-item>
+      </suv-accordion-item>
 
-      <suvyom-accordion-item title="Does it support dark mode?">
+      <suv-accordion-item title="Does it support dark mode?">
         Yes. Components use shared semantic theme tokens
         to support light and dark themes.
-      </suvyom-accordion-item>
-    </suvyom-accordion>
+      </suv-accordion-item>
+    </suv-accordion>
   </div>
 
   <div class="playground-group">
     <h3>Multiple Expansion</h3>
 
-    <suvyom-accordion mode="multiple">
-      <suvyom-accordion-item title="Getting Started">
+    <suv-accordion mode="multiple">
+      <suv-accordion-item title="Getting Started">
         Install Suvyom and import the standalone components
         you need into your Angular application.
-      </suvyom-accordion-item>
+      </suv-accordion-item>
 
-      <suvyom-accordion-item title="Customization">
+      <suv-accordion-item title="Customization">
         Customize the appearance using the shared design tokens.
-      </suvyom-accordion-item>
+      </suv-accordion-item>
 
-      <suvyom-accordion-item
+      <suv-accordion-item
         title="Disabled Item"
         [disabled]="true"
       >
         This accordion item cannot be expanded.
-      </suvyom-accordion-item>
-    </suvyom-accordion>
+      </suv-accordion-item>
+    </suv-accordion>
   </div>
 
   <div class="playground-group">
     <h3>Without Container Border</h3>
 
-    <suvyom-accordion [bordered]="false">
-      <suvyom-accordion-item title="First Section">
+    <suv-accordion [bordered]="false">
+      <suv-accordion-item title="First Section">
         Content for the first section.
-      </suvyom-accordion-item>
+      </suv-accordion-item>
 
-      <suvyom-accordion-item title="Second Section">
+      <suv-accordion-item title="Second Section">
         Content for the second section.
-      </suvyom-accordion-item>
-    </suvyom-accordion>
+      </suv-accordion-item>
+    </suv-accordion>
   </div>
 </section>
 <hr>
@@ -272,7 +272,7 @@
 
     <h3>Basic Hierarchical Selection</h3>
 
-    <suvyom-cascade-select
+    <suv-cascade-select
       [options]="locationOptions"
       optionLabel="name"
       optionValue="code"
@@ -284,7 +284,7 @@
 
     <h3>Different Sizes</h3>
 
-    <suvyom-cascade-select
+    <suv-cascade-select
       [options]="locationOptions"
       optionLabel="name"
       optionValue="code"
@@ -293,7 +293,7 @@
       placeholder="Small"
     />
 
-    <suvyom-cascade-select
+    <suv-cascade-select
       [options]="locationOptions"
       optionLabel="name"
       optionValue="code"
@@ -302,7 +302,7 @@
       placeholder="Medium"
     />
 
-    <suvyom-cascade-select
+    <suv-cascade-select
       [options]="locationOptions"
       optionLabel="name"
       optionValue="code"
@@ -313,7 +313,7 @@
 
     <h3>Filled Variant</h3>
 
-    <suvyom-cascade-select
+    <suv-cascade-select
       [options]="locationOptions"
       optionLabel="name"
       optionValue="code"
@@ -324,7 +324,7 @@
 
     <h3>Disabled</h3>
 
-    <suvyom-cascade-select
+    <suv-cascade-select
       [options]="locationOptions"
       optionLabel="name"
       optionValue="code"
@@ -335,14 +335,14 @@
 
     <h3>Loading</h3>
 
-    <suvyom-cascade-select
+    <suv-cascade-select
       [loading]="true"
       placeholder="Loading locations..."
     />
 
     <h3>Validation</h3>
 
-    <suvyom-cascade-select
+    <suv-cascade-select
       [options]="locationOptions"
       optionLabel="name"
       optionValue="code"
@@ -376,19 +376,19 @@
     <p>Basic checkbox states and interactions.</p>
 
     <div class="playground-group">
-      <suvyom-checkbox
+      <suv-checkbox
         label="Accept terms and conditions"
         description="You must accept the terms before continuing."
         [(checked)]="termsAccepted"
       />
 
-      <suvyom-checkbox
+      <suv-checkbox
         label="Newsletter subscription"
         helperText="Receive occasional product updates."
         [(checked)]="newsletterEnabled"
       />
 
-      <suvyom-checkbox
+      <suv-checkbox
         label="Marketing emails"
         [(checked)]="marketingEnabled"
       />
@@ -402,19 +402,19 @@
     <h2>Sizes</h2>
 
     <div class="playground-group">
-      <suvyom-checkbox
+      <suv-checkbox
         size="sm"
         label="Small checkbox"
         [(checked)]="compactOption"
       />
 
-      <suvyom-checkbox
+      <suv-checkbox
         size="md"
         label="Medium checkbox"
         [(checked)]="standardOption"
       />
 
-      <suvyom-checkbox
+      <suv-checkbox
         size="lg"
         label="Large checkbox"
         [(checked)]="largeOption"
@@ -427,13 +427,13 @@
     <h2>Variants</h2>
 
     <div class="playground-group">
-      <suvyom-checkbox
+      <suv-checkbox
         variant="outlined"
         label="Outlined checkbox"
         [checked]="true"
       />
 
-      <suvyom-checkbox
+      <suv-checkbox
         variant="filled"
         label="Filled checkbox"
         [checked]="true"
@@ -446,24 +446,24 @@
     <h2>States</h2>
 
     <div class="playground-group">
-      <suvyom-checkbox
+      <suv-checkbox
         label="Disabled unchecked"
         [disabled]="true"
       />
 
-      <suvyom-checkbox
+      <suv-checkbox
         label="Disabled checked"
         [checked]="true"
         [disabled]="true"
       />
 
-      <suvyom-checkbox
+      <suv-checkbox
         label="Readonly checkbox"
         [checked]="true"
         [readonly]="true"
       />
 
-      <suvyom-checkbox
+      <suv-checkbox
         label="Required checkbox"
         [required]="true"
       />
@@ -475,12 +475,12 @@
     <h2>Helper and Error Messages</h2>
 
     <div class="playground-group">
-      <suvyom-checkbox
+      <suv-checkbox
         label="Enable notifications"
         helperText="You can change this preference later."
       />
 
-      <suvyom-checkbox
+      <suv-checkbox
         label="Confirm your selection"
         [invalid]="true"
         errorMessage="Please confirm this option."
@@ -493,7 +493,7 @@
     <h2>Indeterminate and Dynamic Selection</h2>
 
     <div class="playground-group">
-      <suvyom-checkbox
+      <suv-checkbox
         label="Select all"
         [checked]="selectAll"
         [indeterminate]="isPartiallySelected"
@@ -503,7 +503,7 @@
 
     <div class="playground-group">
       @for (item of checkboxItems; track item.value) {
-        <suvyom-checkbox
+        <suv-checkbox
           [label]="item.label"
           [checked]="selectedItems.includes(item.value)"
           (checkedChange)="toggleItem(item.value, $event)"
@@ -518,7 +518,7 @@
   <section class="playground-section">
     <h2>Template-driven Forms</h2>
 
-    <suvyom-checkbox
+    <suv-checkbox
       label="Accept terms"
       name="templateTerms"
       [(ngModel)]="templateCheckbox"
@@ -531,7 +531,7 @@
   <section class="playground-section">
     <h2>Reactive Forms</h2>
 
-    <suvyom-checkbox
+    <suv-checkbox
       label="Enable feature"
       [formControl]="reactiveCheckbox"
     />
@@ -544,7 +544,7 @@
     <h2>Signal Forms</h2>
 
     <form>
-      <suvyom-checkbox
+      <suv-checkbox
         label="Accept terms"
         [formField]="signalCheckboxForm.acceptTerms"
       />
@@ -565,20 +565,20 @@
 
   <h3>Basic</h3>
   <div class="playground-group">
-    <suvyom-date-picker
+    <suv-date-picker
       label="Default date"
       placeholder="DD/MM/YYYY"
       [(value)]="selectedDate"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="US date format"
       dateFormat="MM/dd/yyyy"
       placeholder="MM/DD/YYYY"
       [(value)]="selectedDateUs"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="Short year"
       dateFormat="dd/MM/yy"
       placeholder="DD/MM/YY"
@@ -588,17 +588,17 @@
 
   <h3>Appearance</h3>
   <div class="playground-group">
-    <suvyom-date-picker
+    <suv-date-picker
       label="Outlined"
       variant="outlined"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="Filled"
       variant="filled"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="Underlined"
       variant="underlined"
     />
@@ -606,27 +606,27 @@
 
   <h3>Sizes</h3>
   <div class="playground-group">
-    <suvyom-date-picker label="Small" size="sm" />
-    <suvyom-date-picker label="Medium" size="md" />
-    <suvyom-date-picker label="Large" size="lg" />
+    <suv-date-picker label="Small" size="sm" />
+    <suv-date-picker label="Medium" size="md" />
+    <suv-date-picker label="Large" size="lg" />
   </div>
 
   <h3>Date and time</h3>
   <div class="playground-group">
-    <suvyom-date-picker
+    <suv-date-picker
       label="24-hour time"
       [showTime]="true"
       hourFormat="24"
       [(value)]="selectedDateTime"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="12-hour time"
       [showTime]="true"
       hourFormat="12"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="Time only"
       [timeOnly]="true"
       [showTime]="true"
@@ -634,7 +634,7 @@
       [(value)]="selectedTime"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="Time with seconds"
       [showTime]="true"
       [showSeconds]="true"
@@ -644,12 +644,12 @@
 
   <h3>Selection modes</h3>
   <div class="playground-group">
-    <suvyom-date-picker
+    <suv-date-picker
       label="Multiple dates"
       selectionMode="multiple"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="Date range"
       selectionMode="range"
     />
@@ -657,23 +657,23 @@
 
   <h3>States</h3>
   <div class="playground-group">
-    <suvyom-date-picker
+    <suv-date-picker
       label="Disabled"
       [disabled]="true"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="Read only"
       [readonly]="true"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="Invalid"
       [invalid]="true"
       errorMessage="Please select a valid date"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="With helper text"
       helperText="Choose your preferred date"
     />
@@ -681,17 +681,17 @@
 
   <h3>Other options</h3>
   <div class="playground-group">
-    <suvyom-date-picker
+    <suv-date-picker
       label="Long month heading"
       monthDisplayFormat="long"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="Inline calendar"
       [inline]="true"
     />
 
-    <suvyom-date-picker
+    <suv-date-picker
       label="Fluid"
       [fluid]="true"
     />
@@ -706,7 +706,7 @@
   <div class="playground-group">
     <div>
       <h3>Basic vertical</h3>
-      <suvyom-radio-group
+      <suv-radio-group
         label="Choose an account type"
         description="Select the account type that suits your needs."
         [options]="radioOptions"
@@ -717,7 +717,7 @@
 
     <div>
       <h3>Horizontal layout</h3>
-      <suvyom-radio-group
+      <suv-radio-group
         label="Billing cycle"
         layout="horizontal"
         [options]="planOptions"
@@ -728,7 +728,7 @@
 
     <div>
       <h3>Card variant</h3>
-      <suvyom-radio-group
+      <suv-radio-group
         label="Choose a plan"
         variant="card"
         [options]="cardOptions"
@@ -740,21 +740,21 @@
     <div>
       <h3>Sizes</h3>
 
-      <suvyom-radio-group
+      <suv-radio-group
         label="Small"
         size="sm"
         [options]="planOptions"
         name="smallRadio"
       />
 
-      <suvyom-radio-group
+      <suv-radio-group
         label="Medium"
         size="md"
         [options]="planOptions"
         name="mediumRadio"
       />
 
-      <suvyom-radio-group
+      <suv-radio-group
         label="Large"
         size="lg"
         [options]="planOptions"
@@ -764,7 +764,7 @@
 
     <div>
       <h3>Disabled</h3>
-      <suvyom-radio-group
+      <suv-radio-group
         label="Disabled options"
         [options]="cardOptions"
         [disabled]="true"
@@ -774,7 +774,7 @@
 
     <div>
       <h3>Validation</h3>
-      <suvyom-radio-group
+      <suv-radio-group
         label="Select a subscription"
         [options]="planOptions"
         [invalid]="true"
@@ -795,7 +795,7 @@
   <div class="playground-group">
     <div>
       <h3>Basic select</h3>
-      <suvyom-select
+      <suv-select
         label="Country"
         placeholder="Choose a country"
         [options]="selectOptions"
@@ -806,7 +806,7 @@
 
     <div>
       <h3>Searchable select</h3>
-      <suvyom-select
+      <suv-select
         label="Search country"
         placeholder="Search countries"
         [options]="selectOptions"
@@ -818,7 +818,7 @@
 
     <div>
       <h3>Multiple selection</h3>
-      <suvyom-select
+      <suv-select
         label="Select countries"
         placeholder="Choose countries"
         [options]="selectOptions"
@@ -832,7 +832,7 @@
 
     <div>
       <h3>Filled variant</h3>
-      <suvyom-select
+      <suv-select
         label="Filled select"
         variant="filled"
         [options]="selectOptions"
@@ -843,7 +843,7 @@
 
     <div>
       <h3>Underlined variant</h3>
-      <suvyom-select
+      <suv-select
         label="Underlined select"
         variant="underlined"
         [options]="selectOptions"
@@ -853,21 +853,21 @@
 
     <div>
       <h3>Sizes</h3>
-      <suvyom-select
+      <suv-select
         label="Small"
         size="sm"
         [options]="selectOptions"
         name="smallSelect"
       />
 
-      <suvyom-select
+      <suv-select
         label="Medium"
         size="md"
         [options]="selectOptions"
         name="mediumSelect"
       />
 
-      <suvyom-select
+      <suv-select
         label="Large"
         size="lg"
         [options]="selectOptions"
@@ -877,7 +877,7 @@
 
     <div>
       <h3>Disabled</h3>
-      <suvyom-select
+      <suv-select
         label="Disabled select"
         [options]="selectOptions"
         [disabled]="true"
@@ -887,7 +887,7 @@
 
     <div>
       <h3>Invalid state</h3>
-      <suvyom-select
+      <suv-select
         label="Required country"
         [options]="selectOptions"
         [invalid]="true"
@@ -899,7 +899,7 @@
 
     <div>
       <h3>Helper text and clear</h3>
-      <suvyom-select
+      <suv-select
         label="Country"
         [options]="selectOptions"
         [clearable]="true"
@@ -920,7 +920,7 @@
   <div class="playground-group">
     <div>
       <h3>Basic OTP</h3>
-      <suvyom-input-otp
+      <suv-input-otp
         [(ngModel)]="otpValue"
         [length]="6"
       />
@@ -929,7 +929,7 @@
 
     <div>
       <h3>Numeric OTP</h3>
-      <suvyom-input-otp
+      <suv-input-otp
         [(ngModel)]="otpNumericValue"
         type="number"
         [length]="4"
@@ -939,7 +939,7 @@
 
     <div>
       <h3>Masked OTP</h3>
-      <suvyom-input-otp
+      <suv-input-otp
         [(ngModel)]="otpMaskedValue"
         [length]="6"
         [mask]="true"
@@ -949,7 +949,7 @@
 
     <div>
       <h3>Invalid OTP</h3>
-      <suvyom-input-otp
+      <suv-input-otp
         [length]="6"
         [invalid]="true"
       />
@@ -957,7 +957,7 @@
 
     <div>
       <h3>Disabled OTP</h3>
-      <suvyom-input-otp
+      <suv-input-otp
         [length]="6"
         [disabled]="true"
       />
@@ -965,7 +965,7 @@
 
     <div>
       <h3>Alphanumeric OTP</h3>
-      <suvyom-input-otp
+      <suv-input-otp
         type="alphanumeric"
         [length]="6"
       />
@@ -977,7 +977,7 @@
   <div class="playground-group">
     <div>
       <h3>Basic Tags</h3>
-      <suvyom-input-tags
+      <suv-input-tags
         label="Technologies"
         placeholder="Add technologies..."
         [(ngModel)]="tagValues"
@@ -987,7 +987,7 @@
 
     <div>
       <h3>Maximum Tags</h3>
-      <suvyom-input-tags
+      <suv-input-tags
         label="Skills"
         [(ngModel)]="tagValuesLimited"
         [maxTags]="4"
@@ -996,7 +996,7 @@
 
     <div>
       <h3>Small Size</h3>
-      <suvyom-input-tags
+      <suv-input-tags
         label="Small Tags"
         size="sm"
       />
@@ -1004,7 +1004,7 @@
 
     <div>
       <h3>Large Size</h3>
-      <suvyom-input-tags
+      <suv-input-tags
         label="Large Tags"
         size="lg"
       />
@@ -1012,7 +1012,7 @@
 
     <div>
       <h3>Disabled</h3>
-      <suvyom-input-tags
+      <suv-input-tags
         label="Disabled Tags"
         [disabled]="true"
         [ngModel]="['Angular', 'React']"
@@ -1021,7 +1021,7 @@
 
     <div>
       <h3>Readonly</h3>
-      <suvyom-input-tags
+      <suv-input-tags
         label="Readonly Tags"
         [readonly]="true"
         [ngModel]="tagValuesReadonly"
@@ -1030,7 +1030,7 @@
 
     <div>
       <h3>Invalid</h3>
-      <suvyom-input-tags
+      <suv-input-tags
         label="Required Tags"
         [invalid]="true"
         [required]="true"
@@ -1040,7 +1040,7 @@
 
     <div>
       <h3>Custom Separators</h3>
-      <suvyom-input-tags
+      <suv-input-tags
         label="Keywords"
         [separators]="[',', ';']"
         placeholder="Separate with comma or semicolon..."
@@ -1058,7 +1058,7 @@
   <div class="playground-group">
     <div>
       <h3>Basic</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Description"
         placeholder="Enter your description..."
         [(ngModel)]="textareaValue"
@@ -1068,7 +1068,7 @@
 
     <div>
       <h3>Floating Label</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Message"
         floatLabel="in"
         [(ngModel)]="textareaMessage"
@@ -1078,7 +1078,7 @@
 
     <div>
       <h3>Auto Resize</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Your message"
         placeholder="Start typing..."
         [autoResize]="true"
@@ -1090,7 +1090,7 @@
 
     <div>
       <h3>Character Counter</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Short bio"
         placeholder="Write a short bio..."
         [maxlength]="150"
@@ -1101,7 +1101,7 @@
 
     <div>
       <h3>Filled Variant</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Filled"
         variant="filled"
         placeholder="Enter text..."
@@ -1110,7 +1110,7 @@
 
     <div>
       <h3>Underlined Variant</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Underlined"
         variant="underlined"
         placeholder="Enter text..."
@@ -1119,7 +1119,7 @@
 
     <div>
       <h3>Small</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Small textarea"
         size="sm"
         placeholder="Enter text..."
@@ -1128,7 +1128,7 @@
 
     <div>
       <h3>Large</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Large textarea"
         size="lg"
         placeholder="Enter text..."
@@ -1137,7 +1137,7 @@
 
     <div>
       <h3>Clearable</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Clearable"
         [clearable]="true"
         [ngModel]="'Text you can clear'"
@@ -1146,7 +1146,7 @@
 
     <div>
       <h3>Invalid</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Invalid textarea"
         [invalid]="true"
         errorMessage="This field is required."
@@ -1156,7 +1156,7 @@
 
     <div>
       <h3>Disabled</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Disabled"
         [disabled]="true"
         [ngModel]="'This field is disabled'"
@@ -1165,7 +1165,7 @@
 
     <div>
       <h3>Readonly</h3>
-      <suvyom-textarea
+      <suv-textarea
         label="Readonly"
         [readonly]="true"
         [ngModel]="'This field cannot be edited'"
@@ -1185,60 +1185,60 @@
   <div class="playground-group">
     <div>
       <h3>Basic</h3>
-      <suvyom-toggle-button
+      <suv-toggle-button
         [(ngModel)]="toggleButtonValue"
       >
         Toggle me
-      </suvyom-toggle-button>
+      </suv-toggle-button>
       <p>Value: {{ toggleButtonValue }}</p>
     </div>
 
     <div>
       <h3>Outline</h3>
-      <suvyom-toggle-button variant="outline">
+      <suv-toggle-button variant="outline">
         Outline toggle
-      </suvyom-toggle-button>
+      </suv-toggle-button>
     </div>
 
     <div>
       <h3>Ghost</h3>
-      <suvyom-toggle-button variant="ghost">
+      <suv-toggle-button variant="ghost">
         Ghost toggle
-      </suvyom-toggle-button>
+      </suv-toggle-button>
     </div>
 
     <div>
       <h3>Sizes</h3>
       <div class="playground-group">
-        <suvyom-toggle-button size="sm">Small</suvyom-toggle-button>
-        <suvyom-toggle-button size="md">Medium</suvyom-toggle-button>
-        <suvyom-toggle-button size="lg">Large</suvyom-toggle-button>
+        <suv-toggle-button size="sm">Small</suv-toggle-button>
+        <suv-toggle-button size="md">Medium</suv-toggle-button>
+        <suv-toggle-button size="lg">Large</suv-toggle-button>
       </div>
     </div>
 
     <div>
       <h3>Icon Toggle</h3>
-      <suvyom-toggle-button
+      <suv-toggle-button
         [(ngModel)]="toggleButtonBold"
         ariaLabel="Bold"
       >
-        <suvyom-icon name= 'check' size="sm" suvyomToggleLeading />
+        <suv-icon name= 'check' size="sm" suvyomToggleLeading />
         Bold
-      </suvyom-toggle-button>
+      </suv-toggle-button>
     </div>
 
     <div>
       <h3>Disabled</h3>
-      <suvyom-toggle-button [disabled]="true">
+      <suv-toggle-button [disabled]="true">
         Disabled
-      </suvyom-toggle-button>
+      </suv-toggle-button>
     </div>
 
     <div>
       <h3>Readonly</h3>
-      <suvyom-toggle-button [readonly]="true" [checked]="true">
+      <suv-toggle-button [readonly]="true" [checked]="true">
         Readonly
-      </suvyom-toggle-button>
+      </suv-toggle-button>
     </div>
   </div>
 </section>
@@ -1249,7 +1249,7 @@
   <div class="playground-group">
     <div>
       <h3>Basic</h3>
-      <suvyom-toggle-switch
+      <suv-toggle-switch
         label="Enable feature"
         [(ngModel)]="toggleSwitchValue"
       />
@@ -1258,7 +1258,7 @@
 
     <div>
       <h3>With Description</h3>
-      <suvyom-toggle-switch
+      <suv-toggle-switch
         label="Notifications"
         description="Receive updates and notifications."
         [(ngModel)]="toggleNotifications"
@@ -1267,7 +1267,7 @@
 
     <div>
       <h3>Dark Mode</h3>
-      <suvyom-toggle-switch
+      <suv-toggle-switch
         label="Dark mode"
         description="Use a darker appearance."
         [(ngModel)]="toggleDarkMode"
@@ -1279,15 +1279,15 @@
     <div>
       <h3>Sizes</h3>
       <div class="playground-group">
-        <suvyom-toggle-switch size="sm" label="Small" />
-        <suvyom-toggle-switch size="md" label="Medium" />
-        <suvyom-toggle-switch size="lg" label="Large" />
+        <suv-toggle-switch size="sm" label="Small" />
+        <suv-toggle-switch size="md" label="Medium" />
+        <suv-toggle-switch size="lg" label="Large" />
       </div>
     </div>
 
     <div>
       <h3>Disabled</h3>
-      <suvyom-toggle-switch
+      <suv-toggle-switch
         label="Disabled switch"
         [checked]="true"
         [disabled]="true"
@@ -1296,7 +1296,7 @@
 
     <div>
       <h3>Readonly</h3>
-      <suvyom-toggle-switch
+      <suv-toggle-switch
         label="Readonly switch"
         [checked]="true"
         [readonly]="true"
@@ -1305,7 +1305,7 @@
 
     <div>
       <h3>Invalid</h3>
-      <suvyom-toggle-switch
+      <suv-toggle-switch
         label="Required setting"
         [invalid]="true"
         [required]="true"
@@ -1322,7 +1322,7 @@
   <h2>Input Number</h2>
 
   <div class="playground-group">
-    <suvyom-input-number
+    <suv-input-number
       label="Quantity"
       [(ngModel)]="quantity"
       [min]="0"
@@ -1330,7 +1330,7 @@
       [step]="1"
     />
 
-    <suvyom-input-number
+    <suv-input-number
       label="Product price"
       [(ngModel)]="price"
       mode="currency"
@@ -1338,7 +1338,7 @@
       locale="en-IN"
     />
 
-    <suvyom-input-number
+    <suv-input-number
       label="Percentage"
       [(ngModel)]="percentage"
       suffix="%"
@@ -1346,7 +1346,7 @@
       [max]="100"
     />
 
-    <suvyom-input-number
+    <suv-input-number
       label="Amount with prefix"
       [(ngModel)]="currencyAmount"
       prefix="₹"
@@ -1354,22 +1354,22 @@
       [showButtons]="false"
     />
 
-    <suvyom-input-number label="Small" size="sm" />
-    <suvyom-input-number label="Large" size="lg" />
+    <suv-input-number label="Small" size="sm" />
+    <suv-input-number label="Large" size="lg" />
 
-    <suvyom-input-number
+    <suv-input-number
       label="Horizontal buttons"
       buttonLayout="horizontal"
     />
 
-    <suvyom-input-number
+    <suv-input-number
       label="Invalid number"
       [invalid]="true"
       errorMessage="Please enter a valid amount"
     />
 
-    <suvyom-input-number label="Disabled" [disabled]="true" />
-    <suvyom-input-number label="Read only" [readonly]="true" />
+    <suv-input-number label="Disabled" [disabled]="true" />
+    <suv-input-number label="Read only" [readonly]="true" />
   </div>
 </section>
 
@@ -1378,45 +1378,45 @@
   <h2>Autocomplete</h2>
 
   <div class="playground-group">
-    <suvyom-autocomplete
+    <suv-autocomplete
       label="Select a country"
       [options]="autocompleteOptions"
       [(ngModel)]="multiSelectedCountry"
       placeholder="Search countries..."
     />
 
-    <suvyom-autocomplete
+    <suv-autocomplete
       label="Country with helper"
       [options]="autocompleteOptions"
       helperText="Start typing to see suggestions"
     />
 
-    <suvyom-autocomplete
+    <suv-autocomplete
       label="Minimum two characters"
       [options]="autocompleteOptions"
       [minLength]="2"
     />
 
-    <suvyom-autocomplete
+    <suv-autocomplete
       label="Invalid autocomplete"
       [options]="autocompleteOptions"
       [invalid]="true"
       errorMessage="Please select a country"
     />
 
-    <suvyom-autocomplete
+    <suv-autocomplete
       label="Small"
       size="sm"
       [options]="autocompleteOptions"
     />
 
-    <suvyom-autocomplete
+    <suv-autocomplete
       label="Large"
       size="lg"
       [options]="autocompleteOptions"
     />
 
-    <suvyom-autocomplete
+    <suv-autocomplete
       label="Disabled"
       [options]="autocompleteOptions"
       [disabled]="true"
@@ -1429,56 +1429,56 @@
   <h2>MultiSelect</h2>
 
   <div class="playground-group">
-    <suvyom-multi-select
+    <suv-multi-select
       label="Technologies"
       [options]="multiSelectOptions"
       [(ngModel)]="selectedTechnologies"
     />
 
-    <suvyom-multi-select
+    <suv-multi-select
       label="Comma display"
       [options]="multiSelectOptions"
       display="comma"
     />
 
-    <suvyom-multi-select
+    <suv-multi-select
       label="Without filtering"
       [options]="multiSelectOptions"
       [filter]="false"
     />
 
-    <suvyom-multi-select
+    <suv-multi-select
       label="Selection limit"
       [options]="multiSelectOptions"
       [selectionLimit]="2"
     />
 
-    <suvyom-multi-select
+    <suv-multi-select
       label="Maximum selected labels"
       [options]="multiSelectOptions"
       [maxSelectedLabels]="1"
     />
 
-    <suvyom-multi-select
+    <suv-multi-select
       label="Invalid"
       [options]="multiSelectOptions"
       [invalid]="true"
       errorMessage="Select at least one technology"
     />
 
-    <suvyom-multi-select
+    <suv-multi-select
       label="Small"
       size="sm"
       [options]="multiSelectOptions"
     />
 
-    <suvyom-multi-select
+    <suv-multi-select
       label="Large"
       size="lg"
       [options]="multiSelectOptions"
     />
 
-    <suvyom-multi-select
+    <suv-multi-select
       label="Disabled"
       [options]="multiSelectOptions"
       [disabled]="true"
@@ -1498,7 +1498,7 @@
   <div class="playground-group">
     <div>
       <h3>Basic</h3>
-      <suvyom-color-picker
+      <suv-color-picker
         label="Choose a color"
         [(ngModel)]="selectedColor"
       />
@@ -1507,7 +1507,7 @@
 
     <div>
       <h3>RGB Display</h3>
-      <suvyom-color-picker
+      <suv-color-picker
         label="Brand color"
         format="rgb"
         [(ngModel)]="selectedColorRgb"
@@ -1516,7 +1516,7 @@
 
     <div>
       <h3>With Presets</h3>
-      <suvyom-color-picker
+      <suv-color-picker
         label="Theme color"
         [presets]="presetColors"
         [(ngModel)]="selectedColor"
@@ -1525,14 +1525,14 @@
 
     <div>
       <h3>Sizes</h3>
-      <suvyom-color-picker size="sm" label="Small" />
-      <suvyom-color-picker size="md" label="Medium" />
-      <suvyom-color-picker size="lg" label="Large" />
+      <suv-color-picker size="sm" label="Small" />
+      <suv-color-picker size="md" label="Medium" />
+      <suv-color-picker size="lg" label="Large" />
     </div>
 
     <div>
       <h3>Helper Text</h3>
-      <suvyom-color-picker
+      <suv-color-picker
         label="Accent color"
         helperText="Choose an accent color for your interface."
       />
@@ -1540,7 +1540,7 @@
 
     <div>
       <h3>Disabled</h3>
-      <suvyom-color-picker
+      <suv-color-picker
         label="Disabled color"
         [disabled]="true"
       />
@@ -1557,7 +1557,7 @@
   <div class="playground-group">
     <div>
       <h3>Single File</h3>
-      <suvyom-file-upload
+      <suv-file-upload
         label="Upload document"
         accept=".pdf,.doc,.docx"
         helperText="PDF or Word documents only."
@@ -1567,7 +1567,7 @@
 
     <div>
       <h3>Multiple Files</h3>
-      <suvyom-file-upload
+      <suv-file-upload
         label="Upload attachments"
         [multiple]="true"
         [maxFiles]="5"
@@ -1582,7 +1582,7 @@
 
     <div>
       <h3>Images Only</h3>
-      <suvyom-file-upload
+      <suv-file-upload
         label="Upload images"
         accept="image/png,image/jpeg,image/webp"
         [multiple]="true"
@@ -1592,7 +1592,7 @@
 
     <div>
       <h3>Disabled</h3>
-      <suvyom-file-upload
+      <suv-file-upload
         label="Disabled upload"
         [disabled]="true"
       />
@@ -1600,7 +1600,7 @@
 
     <div>
       <h3>Required</h3>
-      <suvyom-file-upload
+      <suv-file-upload
         label="Required attachment"
         [required]="true"
         helperText="Please attach the required document."
@@ -1618,89 +1618,89 @@
   <div class="playground-group">
     <div>
       <h3>Basic</h3>
-      <suvyom-form-field
+      <suv-form-field
         label="Full name"
         inputId="playground-full-name"
       >
-        <suvyom-input
+        <suv-input
           inputId="playground-full-name"
           placeholder="Enter your name"
         />
-      </suvyom-form-field>
+      </suv-form-field>
     </div>
 
     <div>
       <h3>With Hint</h3>
-      <suvyom-form-field
+      <suv-form-field
         label="Email address"
         inputId="playground-email"
         hint="We'll never share your email address."
       >
-        <suvyom-input
+        <suv-input
           inputId="playground-email"
           type="email"
           placeholder="name@example.com"
         />
-      </suvyom-form-field>
+      </suv-form-field>
     </div>
 
     <div>
       <h3>Required</h3>
-      <suvyom-form-field
+      <suv-form-field
         label="Username"
         inputId="playground-username"
         [required]="true"
       >
-        <suvyom-input
+        <suv-input
           inputId="playground-username"
           placeholder="Enter username"
         />
-      </suvyom-form-field>
+      </suv-form-field>
     </div>
 
     <div>
       <h3>Optional</h3>
-      <suvyom-form-field
+      <suv-form-field
         label="Company"
         inputId="playground-company"
         [optional]="true"
         hint="You can leave this field empty."
       >
-        <suvyom-input
+        <suv-input
           inputId="playground-company"
           placeholder="Company name"
         />
-      </suvyom-form-field>
+      </suv-form-field>
     </div>
 
     <div>
       <h3>Error State</h3>
-      <suvyom-form-field
+      <suv-form-field
         label="Email address"
         inputId="playground-error-email"
         error="Please enter a valid email address."
         [invalid]="true"
       >
-        <suvyom-input
+        <suv-input
           inputId="playground-error-email"
           type="email"
           placeholder="Invalid email"
           [invalid]="true"
         />
-      </suvyom-form-field>
+      </suv-form-field>
     </div>
 
     <div>
       <h3>Disabled</h3>
-      <suvyom-form-field
+      <suv-form-field
         label="Account ID"
         [disabled]="true"
       >
-        <suvyom-input
+        <suv-input
           placeholder="ACC-1024"
           [disabled]="true"
         />
-      </suvyom-form-field>
+      </suv-form-field>
     </div>
   </div>
 </section>

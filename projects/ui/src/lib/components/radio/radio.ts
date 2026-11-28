@@ -10,7 +10,7 @@ export type SuvyomRadioSize = 'sm' | 'md' | 'lg';
 export type SuvyomRadioVariant = 'standard' | 'card';
 
 @Component({
-  selector: 'suvyom-radio',
+  selector: 'suv-radio',
   standalone: true,
   templateUrl: './radio.html',
   styleUrl: './radio.scss',

@@ -11,7 +11,7 @@ import { SuvyomAccordion } from './accordion';
 let nextAccordionItemId = 0;
 
 @Component({
-  selector: 'suvyom-accordion-item',
+  selector: 'suv-accordion-item',
   standalone: true,
   templateUrl: './accordion-item.html',
   styleUrl: './accordion-item.scss',

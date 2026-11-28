@@ -47,14 +47,14 @@
 
     @if (showClear() && value() !== null && !readonly()) {
       <button type="button" class="suvyom-input-number__clear"
-              aria-label="Clear value" (click)="clear()"><suvyom-icon name="x" size="sm" /></button>
+              aria-label="Clear value" (click)="clear()"><suv-icon name="x" size="sm" /></button>
     }
 
     @if (showButtons()) {
       <div class="suvyom-input-number__buttons">
         <button type="button" aria-label="Increase value"
                 [disabled]="isDisabled() || disabled() || readonly() || (max() !== null && value() !== null && value()! >= max()!)"
-                (click)="increment()"><suvyom-icon name="plus" size="sm" /></button>
+                (click)="increment()"><suv-icon name="plus" size="sm" /></button>
         <button type="button" aria-label="Decrease value"
                 [disabled]="isDisabled() || disabled() || readonly() || (min() !== null && value() !== null && value()! <= min()!)"
                 (click)="decrement()"><span class="suvyom-input-number__minus-icon" aria-hidden="true"></span></button>

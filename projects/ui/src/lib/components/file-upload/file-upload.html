@@ -34,7 +34,7 @@
     (dragleave)="onDragLeave($event)"
     (drop)="onDrop($event)"
   >
-    <span class="suvyom-upload__icon"><suvyom-icon name="upload-cloud" size="xl" /></span>
+    <span class="suvyom-upload__icon"><suv-icon name="upload-cloud" size="xl" /></span>
     <span class="suvyom-upload__prompt"
       >Drag and drop {{ multiple() ? 'files' : 'a file' }} here</span
     >
@@ -53,7 +53,7 @@
     <ul class="suvyom-upload__list" aria-label="Selected files">
       @for (file of files(); track trackFile($index, file)) {
         <li class="suvyom-upload__file">
-          <span class="suvyom-upload__file-icon"><suvyom-icon name="file" size="lg" /></span>
+          <span class="suvyom-upload__file-icon"><suv-icon name="file" size="lg" /></span>
           <span class="suvyom-upload__file-info">
             <span class="suvyom-upload__file-name">{{ file.name }}</span>
             <span class="suvyom-upload__file-size">{{ fileSize(file) }}</span>
@@ -65,7 +65,7 @@
             [attr.aria-label]="'Remove ' + file.name"
             (click)="removeFile($index)"
           >
-            <suvyom-icon name="x" size="sm" />
+            <suv-icon name="x" size="sm" />
           </button>
         </li>
       }

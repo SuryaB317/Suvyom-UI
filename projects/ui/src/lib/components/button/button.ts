@@ -10,7 +10,7 @@ export type ButtonVariant = ComponentVariant | 'destructive';
 export type ButtonType = 'button' | 'submit' | 'reset';
 
 @Component({
-  selector: 'suvyom-button',
+  selector: 'suv-button',
   standalone: true,
   imports: [],
   templateUrl: './button.html',

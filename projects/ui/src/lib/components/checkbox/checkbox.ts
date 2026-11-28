@@ -17,7 +17,7 @@ export type SuvyomCheckboxVariant = 'outlined' | 'filled';
 let nextCheckboxId = 0;
 
 @Component({
-  selector: 'suvyom-checkbox',
+  selector: 'suv-checkbox',
   standalone: true,
   templateUrl: './checkbox.html',
   styleUrl: './checkbox.scss',

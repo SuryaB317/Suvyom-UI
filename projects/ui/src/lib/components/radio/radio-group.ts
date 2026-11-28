@@ -29,7 +29,7 @@ export type SuvyomRadioLayout = 'horizontal' | 'vertical';
 let radioGroupId = 0;
 
 @Component({
-  selector: 'suvyom-radio-group',
+  selector: 'suv-radio-group',
   standalone: true,
   imports: [SuvyomRadio],
   templateUrl: './radio-group.html',

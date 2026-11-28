@@ -36,7 +36,7 @@
     [class.suvyom-radio-group__options--cards]="variant() === 'card'"
   >
     @for (option of options(); track option.value; let i = $index) {
-      <suvyom-radio
+      <suv-radio
         [id]="optionId(i)"
         [name]="name()"
         [value]="option.value"

@@ -9,7 +9,7 @@ import {
 export type SuvyomAccordionMode = 'single' | 'multiple';
 
 @Component({
-  selector: 'suvyom-accordion',
+  selector: 'suv-accordion',
   standalone: true,
   templateUrl: './accordion.html',
   styleUrl: './accordion.scss',

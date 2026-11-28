@@ -161,7 +161,7 @@ const ICON_REGISTRY: Record<SuvyomIconName, Type<LucideIconBase>> = {
 };
 
 @Component({
-  selector: 'suvyom-icon',
+  selector: 'suv-icon',
   standalone: true,
   imports: [NgComponentOutlet],
   templateUrl: './icons.html',

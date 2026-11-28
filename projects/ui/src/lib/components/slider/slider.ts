@@ -7,7 +7,7 @@ export type SuvyomSliderValue = number | [number, number];
 export type SuvyomSliderOrientation = 'horizontal' | 'vertical';
 
 @Component({
-  selector: 'suvyom-slider',
+  selector: 'suv-slider',
   standalone: true,
   templateUrl: './slider.html',
   styleUrl: './slider.scss',

@@ -12,7 +12,7 @@ export type SuvyomToggleButtonSize = 'sm' | 'md' | 'lg';
 export type SuvyomToggleButtonVariant = 'default' | 'outline' | 'ghost';
 
 @Component({
-  selector: 'suvyom-toggle-button',
+  selector: 'suv-toggle-button',
   standalone: true,
   templateUrl: './toggle-button.html',
   styleUrl: './toggle-button.scss',

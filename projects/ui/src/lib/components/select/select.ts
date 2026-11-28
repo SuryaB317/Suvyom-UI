@@ -35,7 +35,7 @@ export interface SuvyomSelectOption {
 let selectId = 0;
 
 @Component({
-  selector: 'suvyom-select',
+  selector: 'suv-select',
   standalone: true,
   templateUrl: './select.html',
   styleUrl: './select.scss',

@@ -16,7 +16,7 @@ export type SuvyomOtpType = 'number' | 'alphanumeric';
 export type SuvyomOtpSize = 'sm' | 'md' | 'lg';
 
 @Component({
-  selector: 'suvyom-input-otp',
+  selector: 'suv-input-otp',
   standalone: true,
   templateUrl: './input-otp.html',
   styleUrl: './input-otp.scss',

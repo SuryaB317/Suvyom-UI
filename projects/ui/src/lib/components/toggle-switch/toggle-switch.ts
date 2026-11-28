@@ -12,7 +12,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 export type SuvyomToggleSwitchSize = 'sm' | 'md' | 'lg';
 
 @Component({
-  selector: 'suvyom-toggle-switch',
+  selector: 'suv-toggle-switch',
   standalone: true,
   templateUrl: './toggle-switch.html',
   styleUrl: './toggle-switch.scss',

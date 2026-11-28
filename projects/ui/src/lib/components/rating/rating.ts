@@ -4,7 +4,7 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Component({
-  selector: 'suvyom-rating',
+  selector: 'suv-rating',
   standalone: true,
   templateUrl: './rating.html',
   styleUrl: './rating.scss',

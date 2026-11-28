@@ -30,7 +30,7 @@ export type SuvyomDateValue =
 type TimePart = 'hour' | 'minute' | 'second';
 
 @Component({
-  selector: 'suvyom-date-picker',
+  selector: 'suv-date-picker',
   standalone: true,
   templateUrl: './date-picker.html',
   styleUrl: './date-picker.scss',

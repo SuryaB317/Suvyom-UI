@@ -37,7 +37,7 @@
                     [attr.aria-label]="'Remove ' + option.label"
                     [disabled]="disabled() || isDisabled()"
                     (click)="removeOption(option, $event)">
-              <suvyom-icon name="x" size="xs" />
+              <suv-icon name="x" size="xs" />
             </button>
           </span>
         }
@@ -49,7 +49,7 @@
       }
     </span>
 
-    <suvyom-icon name="chevron-down" size="sm" class="suvyom-multi-select__chevron" />
+    <suv-icon name="chevron-down" size="sm" class="suvyom-multi-select__chevron" />
   </div>
 
   @if (open()) {
@@ -95,7 +95,7 @@
                 (click)="toggleOption(option)">
                 <span class="suvyom-multi-select__checkbox"
                       [class.is-checked]="isSelected(option)">
-                  @if (isSelected(option)) { <suvyom-icon name="check" size="xs" /> }
+                  @if (isSelected(option)) { <suv-icon name="check" size="xs" /> }
                 </span>
                 <span class="suvyom-multi-select__option-content">
                   <span>{{ option.label }}</span>

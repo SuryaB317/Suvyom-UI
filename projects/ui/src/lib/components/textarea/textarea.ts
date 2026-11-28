@@ -21,7 +21,7 @@ export type SuvyomTextareaResize = 'none' | 'both' | 'horizontal' | 'vertical';
 let textareaId = 0;
 
 @Component({
-  selector: 'suvyom-textarea',
+  selector: 'suv-textarea',
   standalone: true,
   imports: [SuvyomIcon],
   templateUrl: './textarea.html',

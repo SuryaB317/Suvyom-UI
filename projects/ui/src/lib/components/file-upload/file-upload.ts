@@ -9,7 +9,7 @@ import { SuvyomIcon } from '../icons/icons';
 export type SuvyomFileValue = File | File[] | null;
 
 @Component({
-  selector: 'suvyom-file-upload',
+  selector: 'suv-file-upload',
   standalone: true,
   imports: [CommonModule, SuvyomIcon],
   templateUrl: './file-upload.html',

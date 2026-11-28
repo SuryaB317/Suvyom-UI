@@ -13,7 +13,7 @@ export type SuvyomInputNumberSize = 'sm' | 'md' | 'lg';
 export type SuvyomNumberMode = 'decimal' | 'currency';
 
 @Component({
-  selector: 'suvyom-input-number',
+  selector: 'suv-input-number',
   standalone: true,
   imports: [SuvyomIcon],
   templateUrl: './input-number.html',

@@ -10,7 +10,7 @@ export interface SuvyomCascadeOption {
 }
 
 @Component({
-  selector: 'suvyom-cascade-select',
+  selector: 'suv-cascade-select',
   standalone: true,
   templateUrl: './cascade-select.html',
   styleUrl: './cascade-select.scss',

@@ -8,7 +8,7 @@ export type SuvyomColorFormat = 'hex' | 'rgb' | 'hsl';
 export type SuvyomColorSize = 'sm' | 'md' | 'lg';
 
 @Component({
-  selector: 'suvyom-color-picker',
+  selector: 'suv-color-picker',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './color-picker.html',
