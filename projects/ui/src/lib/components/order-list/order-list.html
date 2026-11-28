@@ -1,0 +1,108 @@
+
+<div
+  class="suvyom-order-list"
+  [class.suvyom-order-list--disabled]="disabled()"
+  [class.suvyom-order-list--controls-right]="controlsPosition() === 'right'"
+>
+  @if (header()) {
+    <div class="suvyom-order-list__header">
+      {{ header() }}
+    </div>
+  }
+
+  <div class="suvyom-order-list__content">
+
+    <div class="suvyom-order-list__controls">
+      <button
+        type="button"
+        class="suvyom-order-list__control"
+        aria-label="Move to top"
+        title="Move to top"
+        [disabled]="!canMoveTop()"
+        (click)="moveTop()"
+      >
+        <span aria-hidden="true">⇈</span>
+      </button>
+
+      <button
+        type="button"
+        class="suvyom-order-list__control"
+        aria-label="Move previous"
+        title="Move previous"
+        [disabled]="!canMovePrevious()"
+        (click)="movePrevious()"
+      >
+        <span aria-hidden="true">↑</span>
+      </button>
+
+      <button
+        type="button"
+        class="suvyom-order-list__control"
+        aria-label="Move next"
+        title="Move next"
+        [disabled]="!canMoveNext()"
+        (click)="moveNext()"
+      >
+        <span aria-hidden="true">↓</span>
+      </button>
+
+      <button
+        type="button"
+        class="suvyom-order-list__control"
+        aria-label="Move to bottom"
+        title="Move to bottom"
+        [disabled]="!canMoveBottom()"
+        (click)="moveBottom()"
+      >
+        <span aria-hidden="true">⇊</span>
+      </button>
+    </div>
+
+    <div
+      class="suvyom-order-list__list-container"
+      role="listbox"
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-multiselectable]="selectionMode() === 'multiple'"
+      [attr.aria-disabled]="disabled()"
+    >
+     @for (item of value(); track $index; let i = $index) {
+  <div
+    class="suvyom-order-list__item"
+    [class.suvyom-order-list__item--selected]="isSelected(item)"
+    [class.suvyom-order-list__item--disabled]="disabled()"
+    [class.suvyom-order-list__item--dragging]="draggedIndex() === i"
+    [class.suvyom-order-list__item--draggable]="dragDrop() && !disabled()"
+    [attr.draggable]="dragDrop() && !disabled() ? 'true' : null"
+    [attr.aria-selected]="isSelected(item)"
+    [attr.tabindex]="disabled() ? -1 : 0"
+    role="option"
+    (click)="selectItemWithMouse(item, $event)"
+    (keydown.enter)="selectItem(item)"
+    (keydown.space)="selectItem(item); $event.preventDefault()"
+    (dragstart)="onDragStart(i, $event)"
+    (dragover)="onDragOver($event)"
+    (drop)="onDrop(i, $event)"
+    (dragend)="onDragEnd()"
+  >
+    @if (itemTemplate(); as template) {
+      <ng-container
+        [ngTemplateOutlet]="template"
+        [ngTemplateOutletContext]="{
+          $implicit: item,
+          index: i,
+          selected: isSelected(item)
+        }"
+      />
+    } @else {
+      {{ item }}
+    }
+  </div>
+} @empty {
+  <div class="suvyom-order-list__empty">
+    No items available
+  </div>
+}
+    </div>
+
+  </div>
+</div>

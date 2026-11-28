@@ -1,0 +1,197 @@
+:host {
+  display: inline-block;
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  overflow: visible;
+  z-index: 1;
+}
+
+.suvyom-speed-dial {
+  --suvyom-speed-dial-primary: var(--primary-color, #4f46e5);
+  --suvyom-speed-dial-action-bg: var(--surface-card, #fff);
+  --suvyom-speed-dial-action-color: var(--text-color, #1f2937);
+  --suvyom-speed-dial-border: var(--border-color, #e5e7eb);
+  --suvyom-speed-dial-shadow: 0 3px 10px rgb(0 0 0 / 12%);
+
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  overflow: visible;
+
+  &--open {
+    z-index: 1002;
+
+    .suvyom-speed-dial__action-wrapper {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform:
+        translate(
+          calc(-50% + var(--suvyom-speed-dial-x)),
+          calc(-50% + var(--suvyom-speed-dial-y))
+        )
+        scale(1);
+    }
+  }
+
+  &--disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  &__button {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--suvyom-speed-dial-primary);
+    color: #fff;
+    box-shadow: var(--suvyom-speed-dial-shadow);
+    cursor: pointer;
+    transition:
+      transform 250ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+
+    suv-icon {
+      display: inline-flex;
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    &:hover:not(:disabled) {
+      filter: brightness(0.95);
+      box-shadow: 0 5px 14px rgb(0 0 0 / 18%);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--primary-200, #c7d2fe);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &--rotated {
+      transform: rotate(45deg);
+    }
+  }
+
+  &__actions {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  &__action-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.25);
+    transition:
+      transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 180ms ease,
+      visibility 180ms ease;
+    transition-delay: var(--suvyom-speed-dial-delay, 0ms);
+  }
+
+  &__action-wrapper--disabled {
+    opacity: 0.5;
+  }
+
+  &__action {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--suvyom-speed-dial-border);
+    border-radius: 50%;
+    background: var(--suvyom-speed-dial-action-bg);
+    color: var(--suvyom-speed-dial-action-color);
+    box-shadow: var(--suvyom-speed-dial-shadow);
+    cursor: pointer;
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      transform 150ms ease;
+
+    suv-icon {
+      display: inline-flex;
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--suvyom-speed-dial-primary);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--primary-200, #c7d2fe);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  &__tooltip {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 0.625rem);
+    padding: 0.375rem 0.625rem;
+    border-radius: var(--border-radius-sm, 4px);
+    background: var(--surface-900, #1e293b);
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition:
+      opacity 150ms ease,
+      visibility 150ms ease;
+  }
+
+  &__action:hover &__tooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &__mask {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgb(0 0 0 / 30%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suvyom-speed-dial,
+  .suvyom-speed-dial * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

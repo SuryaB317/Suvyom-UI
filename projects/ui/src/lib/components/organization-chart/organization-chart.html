@@ -1,0 +1,94 @@
+
+<div
+  class="suvyom-organization-chart"
+  [class.suvyom-organization-chart--vertical]="layout() === 'vertical'"
+  [class.suvyom-organization-chart--horizontal]="layout() === 'horizontal'"
+  [class.suvyom-organization-chart--no-connector]="!connector()"
+  [class.suvyom-organization-chart--disabled]="disabled()"
+  [attr.aria-label]="ariaLabel()"
+>
+  <ng-template #renderNodes let-nodes let-parentPath="path">
+    <div class="suvyom-organization-chart__nodes">
+      @for (node of nodes; track node.key ?? $index; let i = $index) {
+        <div class="suvyom-organization-chart__node-wrapper">
+          <div
+            class="suvyom-organization-chart__node"
+            [class.suvyom-organization-chart__node--selected]="isSelected(node)"
+            [class.suvyom-organization-chart__node--disabled]="node.disabled"
+            [class]="node.styleClass || ''"
+            [style]="node.style || null"
+          >
+            <button
+              type="button"
+              class="suvyom-organization-chart__node-content"
+              [disabled]="disabled() || node.disabled"
+              [attr.aria-selected]="isSelected(node)"
+              [attr.aria-expanded]="hasChildren(node) ? isExpanded(node, parentPath, i) : null"
+              (click)="selectNode(node)"
+            >
+              @if (nodeTemplate(); as template) {
+                <ng-container
+                  [ngTemplateOutlet]="template"
+                  [ngTemplateOutletContext]="{
+                    $implicit: node,
+                    index: i,
+                    selected: isSelected(node),
+                    expanded: isExpanded(node, parentPath, i)
+                  }"
+                />
+              } @else {
+                <span class="suvyom-organization-chart__node-label">
+                  {{ node.label }}
+                </span>
+              }
+            </button>
+
+            @if (hasChildren(node) && collapsible()) {
+              <button
+                type="button"
+                class="suvyom-organization-chart__toggler"
+                [disabled]="disabled() || node.disabled"
+                [attr.aria-label]="
+                  isExpanded(node, parentPath, i)
+                    ? 'Collapse ' + (node.label || 'node')
+                    : 'Expand ' + (node.label || 'node')
+                "
+                [attr.aria-expanded]="isExpanded(node, parentPath, i)"
+                (click)="toggleNode(node, parentPath, i)"
+              >
+                <span aria-hidden="true">
+                  {{ isExpanded(node, parentPath, i) ? '−' : '+' }}
+                </span>
+              </button>
+            }
+          </div>
+
+          @if (
+            hasChildren(node) &&
+            isExpanded(node, parentPath, i)
+          ) {
+            <ng-container
+              [ngTemplateOutlet]="renderNodes"
+              [ngTemplateOutletContext]="{
+                $implicit: node.children,
+                path: getNodeKey(node, parentPath, i)
+              }"
+            />
+          }
+        </div>
+      } @empty {
+        <div class="suvyom-organization-chart__empty">
+          No organization data available
+        </div>
+      }
+    </div>
+  </ng-template>
+
+  <ng-container
+    [ngTemplateOutlet]="renderNodes"
+    [ngTemplateOutletContext]="{
+      $implicit: value(),
+      path: 'root'
+    }"
+  />
+</div>

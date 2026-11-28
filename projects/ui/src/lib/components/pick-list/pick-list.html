@@ -1,0 +1,186 @@
+
+<div
+  class="suvyom-pick-list"
+  [class.suvyom-pick-list--responsive]="responsive()"
+  [class.suvyom-pick-list--disabled]="disabled()"
+  role="group"
+  [attr.aria-label]="ariaLabel()"
+>
+  <!-- Source list -->
+  <section class="suvyom-pick-list__panel">
+    <header class="suvyom-pick-list__header">
+      {{ sourceHeader() }}
+      <span class="suvyom-pick-list__count">
+        {{ source().length }}
+      </span>
+    </header>
+
+    @if (filter()) {
+      <div class="suvyom-pick-list__filter">
+        <input
+          type="search"
+          [value]="sourceFilter()"
+          [placeholder]="filterPlaceholder()"
+          [disabled]="disabled()"
+          aria-label="Filter available items"
+          (input)="onFilterInput($event, 'source')"
+        />
+      </div>
+    }
+
+    <ul class="suvyom-pick-list__list" role="listbox"
+        aria-multiselectable="true"
+        aria-label="Available items">
+
+      @for (item of filteredSource(); track $index; let i = $index) {
+        <li
+          class="suvyom-pick-list__item"
+          [class.suvyom-pick-list__item--selected]="isSelected(item, 'source')"
+          [attr.aria-selected]="isSelected(item, 'source')"
+          [attr.aria-disabled]="disabled()"
+          role="option"
+          tabindex="0"
+          (click)="toggleSelection(item, 'source', $event)"
+          (keydown.enter)="toggleSelection(item, 'source')"
+          (keydown.space)="toggleSelection(item, 'source'); $event.preventDefault()"
+        >
+          @if (itemTemplate(); as template) {
+            <ng-container
+              [ngTemplateOutlet]="template"
+              [ngTemplateOutletContext]="{
+                $implicit: item,
+                index: i,
+                selected: isSelected(item, 'source'),
+                list: 'source'
+              }"
+            />
+          } @else {
+            {{ getItemLabel(item) }}
+          }
+        </li>
+      } @empty {
+        <li class="suvyom-pick-list__empty">
+          {{ sourceFilter() ? 'No matching items' : sourceEmptyMessage() }}
+        </li>
+      }
+    </ul>
+
+    @if (showReorderControls()) {
+      <footer class="suvyom-pick-list__reorder">
+        <button type="button" title="Move to top" aria-label="Move source item to top"
+          [disabled]="!canReorderSource()"
+          (click)="moveToTop('source')">⇈</button>
+        <button type="button" title="Move up" aria-label="Move source item up"
+          [disabled]="!canReorderSource()"
+          (click)="moveUp('source')">↑</button>
+        <button type="button" title="Move down" aria-label="Move source item down"
+          [disabled]="!canReorderSource()"
+          (click)="moveDown('source')">↓</button>
+        <button type="button" title="Move to bottom" aria-label="Move source item to bottom"
+          [disabled]="!canReorderSource()"
+          (click)="moveToBottom('source')">⇊</button>
+      </footer>
+    }
+  </section>
+
+  <!-- Transfer controls -->
+  @if (showMoveControls()) {
+  <div class="suvyom-pick-list__controls" aria-label="Transfer controls">
+      <button type="button" title="Move all to selected" aria-label="Move all to selected"
+        [disabled]="!canMoveAllToTarget()"
+        (click)="moveAllToTarget()">≫</button>
+
+      <button type="button" title="Move selected to selected" aria-label="Move selected to selected"
+        [disabled]="!canMoveToTarget()"
+        (click)="moveSelectedToTarget()">›</button>
+
+      <button type="button" title="Move selected to available" aria-label="Move selected to available"
+        [disabled]="!canMoveToSource()"
+        (click)="moveSelectedToSource()">‹</button>
+
+      <button type="button" title="Move all to available" aria-label="Move all to available"
+        [disabled]="!canMoveAllToSource()"
+        (click)="moveAllToSource()">≪</button>
+    </div>
+
+
+  }
+
+  <!-- Target list -->
+  <section class="suvyom-pick-list__panel">
+    <header class="suvyom-pick-list__header">
+      {{ targetHeader() }}
+      <span class="suvyom-pick-list__count">
+        {{ target().length }}
+      </span>
+    </header>
+
+    @if (filter()) {
+      <div class="suvyom-pick-list__filter">
+        <input
+          type="search"
+          [value]="targetFilter()"
+          [placeholder]="filterPlaceholder()"
+          [disabled]="disabled()"
+          aria-label="Filter selected items"
+          (input)="onFilterInput($event, 'target')"
+        />
+      </div>
+    }
+
+    <ul class="suvyom-pick-list__list" role="listbox"
+        aria-multiselectable="true"
+        aria-label="Selected items">
+
+      @for (item of filteredTarget(); track $index; let i = $index) {
+        <li
+          class="suvyom-pick-list__item"
+          [class.suvyom-pick-list__item--selected]="isSelected(item, 'target')"
+          [attr.aria-selected]="isSelected(item, 'target')"
+          [attr.aria-disabled]="disabled()"
+          role="option"
+          tabindex="0"
+          (click)="toggleSelection(item, 'target', $event)"
+          (keydown.enter)="toggleSelection(item, 'target')"
+          (keydown.space)="toggleSelection(item, 'target'); $event.preventDefault()"
+        >
+          @if (itemTemplate(); as template) {
+            <ng-container
+              [ngTemplateOutlet]="template"
+              [ngTemplateOutletContext]="{
+                $implicit: item,
+                index: i,
+                selected: isSelected(item, 'target'),
+                list: 'target'
+              }"
+            />
+          } @else {
+            {{ getItemLabel(item) }}
+          }
+        </li>
+      } @empty {
+        <li class="suvyom-pick-list__empty">
+          {{ targetFilter() ? 'No matching items' : targetEmptyMessage() }}
+        </li>
+      }
+    </ul>
+
+    @if (showReorderControls()) {
+       <footer class="suvyom-pick-list__reorder">
+        <button type="button" title="Move to top" aria-label="Move target item to top"
+          [disabled]="!canReorderTarget()"
+          (click)="moveToTop('target')">⇈</button>
+        <button type="button" title="Move up" aria-label="Move target item up"
+          [disabled]="!canReorderTarget()"
+          (click)="moveUp('target')">↑</button>
+        <button type="button" title="Move down" aria-label="Move target item down"
+          [disabled]="!canReorderTarget()"
+          (click)="moveDown('target')">↓</button>
+        <button type="button" title="Move to bottom" aria-label="Move target item to bottom"
+          [disabled]="!canReorderTarget()"
+          (click)="moveToBottom('target')">⇊</button>
+      </footer>
+
+    }
+  </section>
+</div>

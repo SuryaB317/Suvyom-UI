@@ -1,3 +1,16 @@
+import {  SuvyomSpeedDial, SuvyomSpeedDialItem } from './../../../ui/src/lib/components/speed-dial/speed-dial';
+import { SuvyomTimeline, SuvyomTimelineAlign, SuvyomTimelineItem } from './../../../ui/src/lib/components/timeline/timeline';
+import { SuvyomTreeTable, SuvyomTreeTableColumn, SuvyomTreeTableNode } from './../../../ui/src/lib/components/tree-table/tree-table';
+import { SuvyomTree } from './../../../ui/src/lib/components/tree/tree';
+import { SuvyomTable } from './../../../ui/src/lib/components/table/table';
+import { SuvyomPickList, SuvyomPickListMoveEvent } from './../../../ui/src/lib/components/pick-list/pick-list';
+import { SuvyomPageEvent, SuvyomPaginator } from './../../../ui/src/lib/components/paginator/paginator';
+import { SuvyomOrganizationChart, SuvyomOrganizationChartNode } from './../../../ui/src/lib/components/organization-chart/organization-chart';
+import { SuvyomOrderList, SuvyomOrderListReorderEvent } from './../../../ui/src/lib/components/order-list/order-list';
+import { SuvyomDataViewItem } from './../../../ui/src/lib/components/data-view/data-view-item.directive';
+import { SuvyomDataViewHeader } from './../../../ui/src/lib/components/data-view/data-view-header.directive';
+import { SuvyomDataViewFooter } from './../../../ui/src/lib/components/data-view/data-view-footer.directive';
+import { SuvyomDataViewEmpty } from './../../../ui/src/lib/components/data-view/data-view-empty.directive';
 import { SuvyomFormField } from './../../../ui/src/lib/components/form-field/form-field';
 import { SuvyomColorPicker } from './../../../ui/src/lib/components/color-picker/color-picker';
 import { SuvyomFileUpload } from './../../../ui/src/lib/components/file-upload/file-upload';
@@ -24,12 +37,24 @@ import { Component, input, signal } from '@angular/core';
 import { SuvyomAccordion } from '../../../ui/src/lib/components/accordion/accordion';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { form, FormField, required } from '@angular/forms/signals';
+import { SuvyomDataView } from '../../../ui/src/lib/components/data-view/data-view';
+import { CommonModule } from '@angular/common';
+
+interface Products {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  quantity: number;
+  status: string;
+}
 
 @Component({
   imports: [SuvyomButton, SuvyomIcon, SuvyomInput, SuvyomAccordion, SuvyomCascadeSelect, SuvyomDatePicker, SuvyomAccordionItem, SuvyomCheckbox, FormsModule,
-    ReactiveFormsModule,
-    FormField, SuvyomRadioGroup, SuvyomSelect, SuvyomInputOtp, SuvyomInputTags, SuvyomTextarea, SuvyomToggleSwitch, SuvyomToggleButton,
-  SuvyomInputNumber, SuvyomAutocomplete, SuvyomMultiSelect,SuvyomColorPicker, SuvyomFileUpload, SuvyomFormField,],
+    ReactiveFormsModule, CommonModule, FormField, SuvyomRadioGroup, SuvyomSelect, SuvyomInputOtp, SuvyomInputTags, SuvyomTextarea, SuvyomToggleSwitch, SuvyomToggleButton,
+    SuvyomInputNumber, SuvyomAutocomplete, SuvyomMultiSelect, SuvyomColorPicker, SuvyomFileUpload, SuvyomFormField,
+    SuvyomDataViewItem, SuvyomDataViewHeader, SuvyomDataViewFooter, SuvyomDataViewEmpty, SuvyomPaginator,SuvyomPickList
+    , SuvyomDataView, SuvyomOrderList, SuvyomOrganizationChart, SuvyomTable, SuvyomTree, SuvyomTreeTable, SuvyomTimeline, SuvyomSpeedDial ],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -287,4 +312,499 @@ onFilesChanged(files: File | File[] | null): void {
   console.log('Selected files:', files);
 }
 
+
+
+products = [
+  {
+    name: 'Laptop',
+    description: 'High performance laptop',
+    price: 75000,
+  },
+  {
+    name: 'Keyboard',
+    description: 'Mechanical keyboard',
+    price: 4500,
+  },
+  {
+    name: 'Monitor',
+    description: '27 inch monitor',
+    price: 18000,
+  },
+];
+
+layout: 'list' | 'grid' = 'grid';
+
+first = 0;
+rows = 10;
+
+sortOptions = [
+  { label: 'Name', field: 'name', order: 1 as const },
+  { label: 'Price: Low to High', field: 'price', order: 1 as const },
+  { label: 'Price: High to Low', field: 'price', order: -1 as const },
+];
+
+orderItems = [
+  'Angular',
+  'React',
+  'Vue',
+  'Svelte',
+  'Solid'
+];
+
+orderProducts = [
+  'Laptop',
+  'Mobile',
+  'Keyboard',
+  'Mouse',
+  'Monitor'
+];
+
+selectedOrderItems: string[] = [];
+selectedProducts: string[] = [];
+
+onOrderChange(event: SuvyomOrderListReorderEvent): void {
+  console.log('Reordered:', event.value);
+  console.log('Previous positions:', event.from);
+  console.log('New positions:', event.to);
 }
+
+
+organization: SuvyomOrganizationChartNode[] = [
+  {
+    key: 'ceo',
+    label: 'CEO',
+    data: { role: 'Chief Executive Officer' },
+    children: [
+      {
+        key: 'cto',
+        label: 'CTO',
+        data: { role: 'Technology' },
+        children: [
+          {
+            key: 'frontend',
+            label: 'Frontend Team',
+            data: { role: 'Engineering' }
+          },
+          {
+            key: 'backend',
+            label: 'Backend Team',
+            data: { role: 'Engineering' }
+          }
+        ]
+      },
+      {
+        key: 'cfo',
+        label: 'CFO',
+        data: { role: 'Finance' },
+        children: [
+          {
+            key: 'accounting',
+            label: 'Accounting',
+            data: { role: 'Finance Team' }
+          },
+          {
+            key: 'payroll',
+            label: 'Payroll',
+            data: { role: 'Finance Team' }
+          }
+        ]
+      },
+      {
+        key: 'coo',
+        label: 'COO',
+        data: { role: 'Operations' },
+        children: [
+          {
+            key: 'hr',
+            label: 'Human Resources',
+            data: { role: 'HR Team' }
+          }
+        ]
+      }
+    ]
+  }
+];
+
+selectedNodes: SuvyomOrganizationChartNode[] = [];
+
+onNodeSelected(node: SuvyomOrganizationChartNode): void {
+  console.log('Selected:', node);
+}
+
+onNodeExpanded(node: SuvyomOrganizationChartNode): void {
+  console.log('Expanded:', node);
+}
+
+onNodeCollapsed(node: SuvyomOrganizationChartNode): void {
+  console.log('Collapsed:', node);
+}
+
+
+firstLarge = 0;
+rowsLarge = 10;
+
+firstSimple = 0;
+rowsSimple = 10;
+
+onPageChange(event: SuvyomPageEvent): void {
+  console.log('First record index:', event.first);
+  console.log('Rows per page:', event.rows);
+  console.log('Current page:', event.page);
+  console.log('Total pages:', event.pageCount);
+}
+
+  availableFrameworks = [
+    'Angular',
+    'React',
+    'Vue',
+    'Svelte',
+    'Solid',
+    'Next.js',
+    'Nuxt'
+  ];
+
+  selectedFrameworks = [
+    'TypeScript'
+  ];
+
+  availableProducts = [
+    { name: 'Laptop', category: 'Electronics' },
+    { name: 'Keyboard', category: 'Accessories' },
+    { name: 'Monitor', category: 'Electronics' },
+    { name: 'Mouse', category: 'Accessories' }
+  ];
+
+  selectedProductss = [
+    { name: 'Headphones', category: 'Audio' }
+  ];
+
+  onFrameworkMove(event: SuvyomPickListMoveEvent): void {
+    console.log('Items moved:', event);
+  }
+
+
+
+
+
+
+
+  readonly tableColumns = [
+    { field: 'id', header: 'ID', sortable: true, filterable: true },
+    { field: 'name', header: 'Product', sortable: true, filterable: true },
+    { field: 'category', header: 'Category', sortable: true, filterable: true },
+    { field: 'price', header: 'Price', sortable: true, filterable: true },
+    { field: 'quantity', header: 'Quantity', sortable: true, filterable: true },
+    { field: 'status', header: 'Status', sortable: true, filterable: true }
+  ];
+
+  productsTab: Products[] = [
+    { id: 1, name: 'Laptop', category: 'Electronics', price: 75000, quantity: 12, status: 'Available' },
+    { id: 2, name: 'Wireless Mouse', category: 'Accessories', price: 1200, quantity: 45, status: 'Available' },
+    { id: 3, name: 'Mechanical Keyboard', category: 'Accessories', price: 4500, quantity: 8, status: 'Low Stock' },
+    { id: 4, name: 'Monitor', category: 'Electronics', price: 18000, quantity: 15, status: 'Available' },
+    { id: 5, name: 'USB Hub', category: 'Accessories', price: 900, quantity: 0, status: 'Out of Stock' },
+    { id: 6, name: 'Webcam', category: 'Electronics', price: 3200, quantity: 22, status: 'Available' },
+    { id: 7, name: 'Headphones', category: 'Audio', price: 2800, quantity: 5, status: 'Low Stock' },
+    { id: 8, name: 'Microphone', category: 'Audio', price: 5500, quantity: 10, status: 'Available' },
+    { id: 9, name: 'Laptop Stand', category: 'Accessories', price: 1500, quantity: 18, status: 'Available' },
+    { id: 10, name: 'External SSD', category: 'Storage', price: 8500, quantity: 7, status: 'Low Stock' },
+    { id: 11, name: 'Graphics Tablet', category: 'Electronics', price: 12000, quantity: 4, status: 'Low Stock' },
+    { id: 12, name: 'USB Cable', category: 'Accessories', price: 350, quantity: 60, status: 'Available' }
+  ];
+
+  selectedProductstable: Products[] = [];
+
+  onRowSelect(event: unknown): void {
+    console.log('Row selected:', event);
+  }
+
+  onRowUnselect(event: unknown): void {
+    console.log('Row unselected:', event);
+  }
+
+  onSelectionChange(selection: Products[]): void {
+    this.selectedProductstable = selection;
+    console.log('Selection changed:', selection);
+  }
+
+  onTableSort(event: unknown): void {
+    console.log('Table sorted:', event);
+  }
+
+  onTableFilter(event: unknown): void {
+    console.log('Table filtered:', event);
+  }
+
+  onTablePage(event: unknown): void {
+    console.log('Page changed:', event);
+  }
+
+
+readonly treeNodes: any[] = [
+  {
+    key: 'documents',
+    label: 'Documents',
+    icon: 'folder',
+    children: [
+      {
+        key: 'projects',
+        label: 'Projects',
+        icon: 'folder',
+        children: [
+          {
+            key: 'project-a',
+            label: 'Project A',
+            icon: 'file-text',
+          },
+          {
+            key: 'project-b',
+            label: 'Project B',
+            icon: 'file-text',
+          },
+        ],
+      },
+      {
+        key: 'reports',
+        label: 'Reports',
+        icon: 'folder',
+        children: [
+          {
+            key: 'annual-report',
+            label: 'Annual Report',
+            icon: 'file-text',
+          },
+          {
+            key: 'monthly-report',
+            label: 'Monthly Report',
+            icon: 'file-text',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'images',
+    label: 'Images',
+    icon: 'folder',
+    children: [
+      {
+        key: 'image-1',
+        label: 'Image 1',
+        icon: 'image',
+      },
+      {
+        key: 'image-2',
+        label: 'Image 2',
+        icon: 'image',
+      },
+    ],
+  },
+  {
+    key: 'settings',
+    label: 'Settings',
+    icon: 'settings',
+    disabled: true,
+  },
+];
+
+selectedTreeNodes: any[] = [];
+
+readonly treeExpandedKeys: Record<string, boolean> = {
+  documents: true,
+};
+
+
+treeTableColumns: SuvyomTreeTableColumn [] = [
+  { field: 'name', header: 'Name', sortable: true, minWidth: '240px' },
+  { field: 'size', header: 'Size', sortable: true },
+  { field: 'type', header: 'Type', sortable: true },
+  { field: 'modified', header: 'Last Modified', sortable: true }
+];
+
+treeTableData: SuvyomTreeTableNode[] = [
+  {
+    key: 'documents',
+    data: {
+      name: 'Documents',
+      size: '—',
+      type: 'Folder',
+      modified: 'Nov 20, 2026'
+    },
+    expanded: true,
+    children: [
+      {
+        key: 'reports',
+        data: {
+          name: 'Reports',
+          size: '—',
+          type: 'Folder',
+          modified: 'Nov 18, 2026'
+        },
+        children: [
+          {
+            key: 'annual-report',
+            data: {
+              name: 'Annual Report.pdf',
+              size: '2.4 MB',
+              type: 'PDF',
+              modified: 'Nov 15, 2026'
+            }
+          },
+          {
+            key: 'financial-report',
+            data: {
+              name: 'Financial Report.xlsx',
+              size: '1.8 MB',
+              type: 'Excel',
+              modified: 'Nov 12, 2026'
+            }
+          }
+        ]
+      },
+      {
+        key: 'presentations',
+        data: {
+          name: 'Presentations',
+          size: '—',
+          type: 'Folder',
+          modified: 'Nov 19, 2026'
+        },
+        children: [
+          {
+            key: 'product-demo',
+            data: {
+              name: 'Product Demo.pptx',
+              size: '5.2 MB',
+              type: 'PowerPoint',
+              modified: 'Nov 19, 2026'
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    key: 'images',
+    data: {
+      name: 'Images',
+      size: '—',
+      type: 'Folder',
+      modified: 'Nov 21, 2026'
+    },
+    children: [
+      {
+        key: 'logo',
+        data: {
+          name: 'Logo.png',
+          size: '420 KB',
+          type: 'Image',
+          modified: 'Nov 21, 2026'
+        }
+      }
+    ]
+  }
+];
+
+selectedTreeTableNodes: SuvyomTreeTableNode[] = [];
+
+
+
+timelineEvents: SuvyomTimelineItem[] = [
+  {
+    id: 1,
+    title: 'Project Started',
+    date: 'November 10, 2026',
+    content: 'The project was officially initiated.'
+  },
+  {
+    id: 2,
+    title: 'Design Completed',
+    date: 'November 15, 2026',
+    content: 'The initial design and component architecture were completed.',
+    icon: 'check',
+    color: '#16a34a'
+  },
+  {
+    id: 3,
+    title: 'Development',
+    date: 'November 20, 2026',
+    content: 'Core components are being developed and tested.',
+    icon: 'settings',
+    color: '#4f46e5'
+  },
+  {
+    id: 4,
+    title: 'Release',
+    date: 'December 10, 2026',
+    content: 'Planned first release of the component library.',
+    icon: 'star',
+    color: '#d97706'
+  }
+];
+
+orderEvents: SuvyomTimelineItem[] = [
+  {
+    id: 1,
+    title: 'Order Placed',
+    date: '10:30 AM',
+    content: 'Your order has been received.',
+    icon: 'check',
+    color: '#16a34a'
+  },
+  {
+    id: 2,
+    title: 'Processing',
+    date: '11:00 AM',
+    content: 'Your order is being prepared.',
+    icon: 'settings',
+    color: '#4f46e5'
+  },
+  {
+    id: 3,
+    title: 'Shipped',
+    date: '02:30 PM',
+    content: 'Your order has been shipped.',
+    icon: 'upload',
+    color: '#d97706'
+  },
+  {
+    id: 4,
+    title: 'Delivered',
+    date: 'Expected tomorrow',
+    content: 'Your package will arrive soon.',
+    icon: 'check',
+    color: '#16a34a'
+  }
+];
+
+
+
+speedDialItems: SuvyomSpeedDialItem[] = [
+  {
+    id: 1,
+    label: 'New',
+    icon: 'plus',
+    command: () => console.log('New clicked')
+  },
+  {
+    id: 2,
+    label: 'Edit',
+    icon: 'pencil',
+    command: () => console.log('Edit clicked')
+  },
+  {
+    id: 3,
+    label: 'Delete',
+    icon: 'trash-2',
+    command: () => console.log('Delete clicked')
+  },
+  {
+    id: 4,
+    label: 'Share',
+    icon: 'external-link',
+    command: () => console.log('Share clicked')
+  }
+];
+
+}
+

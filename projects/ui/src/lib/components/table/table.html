@@ -1,0 +1,221 @@
+
+<div
+  class="suvyom-table"
+  [class.suvyom-table--striped]="stripedRows()"
+  [class.suvyom-table--gridlines]="showGridlines()"
+  [class.suvyom-table--disabled]="disabled()"
+  [class.suvyom-table--responsive]="responsive()"
+  [attr.aria-label]="ariaLabel()"
+>
+  <!-- Toolbar -->
+  @if (filterable()) {
+    <div class="suvyom-table__toolbar">
+      <div class="suvyom-table__global-filter">
+        <suv-icon name="search" size="sm" />
+
+        <input
+          type="search"
+          placeholder="Search..."
+          [value]="globalFilter()"
+          [disabled]="disabled()"
+          aria-label="Search table"
+          (input)="onGlobalFilterInput($event)"
+        />
+
+        @if (globalFilter()) {
+          <suv-button
+            variant="ghost"
+            size="sm"
+            aria-label="Clear search"
+            [disabled]="disabled()"
+            (click)="setGlobalFilter('')"
+          >
+            <suv-icon name="x" size="sm" />
+          </suv-button>
+        }
+      </div>
+
+      <suv-button
+        variant="outline"
+        size="sm"
+        [disabled]="disabled()"
+        (click)="clearFilters()"
+      >
+        Clear filters
+      </suv-button>
+    </div>
+  }
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="suvyom-table__state" role="status">
+      <suv-icon name="loader-circle" size="lg" />
+      <span>{{ loadingMessage() }}</span>
+    </div>
+  } @else {
+    <div class="suvyom-table__wrapper">
+      <table
+        class="suvyom-table__table"
+        [attr.aria-label]="ariaLabel()"
+      >
+        <thead>
+          <tr>
+            @if (selectionMode() === 'multiple') {
+              <th class="suvyom-table__selection-column">
+                <suv-checkbox
+  [checked]="allRowsSelected()"
+  [indeterminate]="someRowsSelected()"
+  [disabled]="disabled() || paginatedValue().length === 0"
+  ariaLabel="Select all rows on current page"
+  (changed)="toggleSelectAll($event)"
+/>
+              </th>
+            }
+
+            @for (column of visibleColumns(); track column.field) {
+              <th
+                [style.width]="column.width ?? null"
+                [style.min-width]="column.minWidth ?? null"
+                [class.suvyom-table__column--sortable]="
+                  sortable() && column.sortable !== false
+                "
+                [class.suvyom-table__column--sorted]="
+                  sortField() === column.field
+                "
+                [style.text-align]="column.align ?? 'left'"
+                [attr.aria-sort]="
+                  sortField() === column.field
+                    ? (sortOrder() === 1 ? 'ascending' : 'descending')
+                    : 'none'
+                "
+              >
+                <div class="suvyom-table__column-header">
+                  <suv-button
+                    variant="ghost"
+                    size="sm"
+                    class="suvyom-table__sort-button"
+                    [disabled]="
+                      disabled() ||
+                      !sortable() ||
+                      column.sortable === false
+                    "
+                    (click)="sortBy(column.field)"
+                  >
+                    {{ column.header }}
+
+                    @if (sortField() === column.field) {
+                      <suv-icon
+                        [name]="
+                          sortOrder() === 1
+                            ? 'chevron-up'
+                            : 'chevron-down'
+                        "
+                        size="sm"
+                      />
+                    } @else if (sortable() && column.sortable !== false) {
+                      <suv-icon
+                        name="chevron-up-down"
+                        size="sm"
+                      />
+                    }
+                  </suv-button>
+                </div>
+              </th>
+            }
+          </tr>
+
+          <!-- Column filters -->
+          @if (filterable()) {
+            <tr class="suvyom-table__filter-row">
+              @if (selectionMode() === 'multiple') {
+                <th></th>
+              }
+
+              @for (column of visibleColumns(); track column.field) {
+                <th>
+                  @if (column.filterable !== false) {
+                    <input
+                      type="search"
+                      class="suvyom-table__column-filter"
+                      [placeholder]="'Filter ' + column.header"
+                      [value]="columnFilters()[column.field] ?? ''"
+                      [disabled]="disabled()"
+                      [attr.aria-label]="'Filter ' + column.header"
+                      (input)="onColumnFilterInput($event, column.field)"
+                    />
+                  }
+                </th>
+              }
+            </tr>
+          }
+        </thead>
+
+        <tbody>
+          @for (
+            row of paginatedValue();
+            track trackByRow($index, row);
+            let i = $index
+          ) {
+            <tr
+              [class.suvyom-table__row--selected]="isSelected(row)"
+              [class.suvyom-table__row--selectable]="
+                selectionMode() !== 'none'
+              "
+              [attr.aria-selected]="
+                selectionMode() !== 'none' ? isSelected(row) : null
+              "
+              (click)="toggleRowSelection(row, first() + i)"
+            >
+              @if (selectionMode() === 'multiple') {
+                <td class="suvyom-table__selection-column">
+                  <suv-checkbox
+                    [checked]="isSelected(row)"
+                    [disabled]="disabled()"
+                    [attr.aria-label]="'Select row ' + (first() + i + 1)"
+                    (click)="$event.stopPropagation()"
+                    (checkedChange)="
+                      toggleRowSelection(row, first() + i)
+                    "
+                  />
+                </td>
+              }
+
+              @for (column of visibleColumns(); track column.field) {
+                <td [style.text-align]="column.align ?? 'left'">
+                  {{ getFieldValue(row, column.field) }}
+                </td>
+              }
+            </tr>
+          } @empty {
+            <tr>
+              <td
+                class="suvyom-table__empty"
+                [attr.colspan]="
+                  visibleColumns().length +
+                  (selectionMode() === 'multiple' ? 1 : 0)
+                "
+              >
+                <suv-icon name="info" size="lg" />
+                <span>{{ emptyMessage() }}</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- Paginator -->
+  @if (paginator() && !loading()) {
+    <div class="suvyom-table__footer">
+      <suv-paginator
+        [totalRecords]="totalRecords()"
+        [(first)]="first"
+        [(rows)]="rows"
+        [rowsPerPageOptions]="rowsPerPageOptions()"
+        [disabled]="disabled()"
+        (onPageChange)="changePage($event)"
+      />
+    </div>
+  }
+</div>

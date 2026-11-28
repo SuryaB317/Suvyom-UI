@@ -1,0 +1,108 @@
+
+<div
+  class="suvyom-paginator"
+  [class.suvyom-paginator--disabled]="disabled()"
+  [attr.aria-label]="ariaLabel()"
+>
+  @if (showCurrentPageReport()) {
+    <div class="suvyom-paginator__report">
+      {{ pageReport() }}
+    </div>
+  }
+
+  <div class="suvyom-paginator__actions">
+
+    @if (showRowsPerPage()) {
+      <div class="suvyom-paginator__rows">
+        <label class="suvyom-paginator__rows-label">
+          Rows per page
+        </label>
+
+<suv-select
+  [options]="rowsOptions()"
+  [value]="rows()"
+  [disabled]="disabled()"
+  ariaLabel="Rows per page"
+  (valueChange)="changeRows($event)"
+/>
+      </div>
+    }
+
+    <div class="suvyom-paginator__navigation">
+
+      @if (showFirstLastIcon()) {
+        <button
+          type="button"
+          class="suvyom-paginator__button"
+          aria-label="First page"
+          title="First page"
+          [disabled]="disabled() || isFirstPage()"
+          (click)="goToFirstPage()"
+        >
+          «
+        </button>
+      }
+
+      <button
+        type="button"
+        class="suvyom-paginator__button"
+        aria-label="Previous page"
+        title="Previous page"
+        [disabled]="disabled() || isFirstPage()"
+        (click)="goToPreviousPage()"
+      >
+        ‹
+      </button>
+
+      @if (showPageLinks()) {
+        @for (item of pageItems(); track $index) {
+          @if (item === 'ellipsis') {
+            <span
+              class="suvyom-paginator__ellipsis"
+              aria-hidden="true"
+            >
+              …
+            </span>
+          } @else {
+            <button
+              type="button"
+              class="suvyom-paginator__button suvyom-paginator__page"
+              [class.suvyom-paginator__page--active]="currentPage() === item"
+              [attr.aria-label]="'Page ' + item"
+              [attr.aria-current]="currentPage() === item ? 'page' : null"
+              [disabled]="disabled()"
+              (click)="goToPage(item)"
+            >
+              {{ item }}
+            </button>
+          }
+        }
+      }
+
+      <button
+        type="button"
+        class="suvyom-paginator__button"
+        aria-label="Next page"
+        title="Next page"
+        [disabled]="disabled() || isLastPage()"
+        (click)="goToNextPage()"
+      >
+        ›
+      </button>
+
+      @if (showFirstLastIcon()) {
+        <button
+          type="button"
+          class="suvyom-paginator__button"
+          aria-label="Last page"
+          title="Last page"
+          [disabled]="disabled() || isLastPage()"
+          (click)="goToLastPage()"
+        >
+          »
+        </button>
+      }
+
+    </div>
+  </div>
+</div>

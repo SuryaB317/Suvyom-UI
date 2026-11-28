@@ -1,0 +1,248 @@
+
+<section
+  class="suvyom-data-view"
+  [class.suvyom-data-view--grid]="layout() === 'grid'"
+  [class.suvyom-data-view--list]="layout() === 'list'"
+  [attr.aria-busy]="loading()"
+>
+  <!-- Header -->
+  @if (headerTemplate(); as header) {
+    <div class="suvyom-data-view__header">
+      <ng-container
+        [ngTemplateOutlet]="header.template"
+      />
+    </div>
+  }
+
+  <!-- Toolbar -->
+  <div class="suvyom-data-view__toolbar">
+
+    <div class="suvyom-data-view__toolbar-start">
+      @if (showLayoutSwitcher()) {
+        <div
+          class="suvyom-data-view__layout-switcher"
+          role="group"
+          aria-label="Choose layout"
+        >
+          <button
+            type="button"
+            [class.is-active]="layout() === 'list'"
+            [attr.aria-pressed]="layout() === 'list'"
+            aria-label="List layout"
+            (click)="setLayout('list')"
+          >
+            List
+          </button>
+
+          <button
+            type="button"
+            [class.is-active]="layout() === 'grid'"
+            [attr.aria-pressed]="layout() === 'grid'"
+            aria-label="Grid layout"
+            (click)="setLayout('grid')"
+          >
+            Grid
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="suvyom-data-view__toolbar-end">
+      @if (sortOptions().length > 0) {
+        <label class="suvyom-data-view__sort">
+          <span>Sort by</span>
+
+          <select
+            [value]="sort()?.field ?? ''"
+            (change)="onSortChange($event)"
+          >
+            <option value="">Default</option>
+
+            @for (option of sortOptions(); track option.field) {
+              <option [value]="option.field">
+                {{ option.label }}
+              </option>
+            }
+          </select>
+        </label>
+      }
+    </div>
+  </div>
+
+  <!-- Top paginator -->
+  @if (showPaginatorTop()) {
+    <div class="suvyom-data-view__paginator">
+      <div class="suvyom-data-view__paginator-start">
+        @if (showCurrentPageReport()) {
+          <span class="suvyom-data-view__page-report">
+            {{ currentPageReport() }}
+          </span>
+        }
+      </div>
+
+      <div class="suvyom-data-view__paginator-end">
+        <label class="suvyom-data-view__rows">
+          <span>Rows</span>
+
+          <select
+            [value]="rows()"
+            (change)="onRowsChange($event)"
+          >
+            @for (option of rowsPerPageOptions(); track option) {
+              <option [value]="option">
+                {{ option }}
+              </option>
+            }
+          </select>
+        </label>
+
+        <button
+          type="button"
+          aria-label="Previous page"
+          [disabled]="currentPage() <= 1"
+          (click)="previousPage()"
+        >
+          Previous
+        </button>
+
+        <span class="suvyom-data-view__page-number">
+          {{ currentPage() }} / {{ pageCount() }}
+        </span>
+
+        <button
+          type="button"
+          aria-label="Next page"
+          [disabled]="currentPage() >= pageCount()"
+          (click)="nextPage()"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Content -->
+  <div class="suvyom-data-view__content">
+
+    @if (loading()) {
+      <div
+        class="suvyom-data-view__loading"
+        role="status"
+        aria-live="polite"
+      >
+        <span class="suvyom-data-view__spinner"></span>
+        <span>Loading...</span>
+      </div>
+    }
+
+    @else if (value().length === 0) {
+      <div class="suvyom-data-view__empty">
+        @if (emptyTemplate(); as empty) {
+          <ng-container
+            [ngTemplateOutlet]="empty.template"
+          />
+        } @else {
+          {{ emptyMessage() }}
+        }
+      </div>
+    }
+
+    @else {
+      <div
+        class="suvyom-data-view__items"
+        role="list"
+        [style.grid-template-columns]="
+          layout() === 'grid' ? gridTemplateColumns() : null
+        "
+      >
+        @for (
+          item of displayedItems();
+          track trackItem($index, item);
+          let i = $index
+        ) {
+          <div
+            class="suvyom-data-view__item"
+            role="listitem"
+          >
+            @if (itemTemplate(); as itemTpl) {
+              <ng-container
+                [ngTemplateOutlet]="itemTpl.template"
+                [ngTemplateOutletContext]="{
+                  $implicit: item,
+                  index: first() + i,
+                  first: i === 0,
+                  last: i === displayedItems().length - 1,
+                  even: i % 2 === 0,
+                  odd: i % 2 !== 0
+                }"
+              />
+            } @else {
+              <pre>{{ item | json }}</pre>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Bottom paginator -->
+  @if (showPaginatorBottom()) {
+    <div class="suvyom-data-view__paginator">
+      <div class="suvyom-data-view__paginator-start">
+        @if (showCurrentPageReport()) {
+          <span class="suvyom-data-view__page-report">
+            {{ currentPageReport() }}
+          </span>
+        }
+      </div>
+
+      <div class="suvyom-data-view__paginator-end">
+        <label class="suvyom-data-view__rows">
+          <span>Rows</span>
+
+          <select
+            [value]="rows()"
+            (change)="onRowsChange($event)"
+          >
+            @for (option of rowsPerPageOptions(); track option) {
+              <option [value]="option">
+                {{ option }}
+              </option>
+            }
+          </select>
+        </label>
+
+        <button
+          type="button"
+          aria-label="Previous page"
+          [disabled]="currentPage() <= 1"
+          (click)="previousPage()"
+        >
+          Previous
+        </button>
+
+        <span class="suvyom-data-view__page-number">
+          {{ currentPage() }} / {{ pageCount() }}
+        </span>
+
+        <button
+          type="button"
+          aria-label="Next page"
+          [disabled]="currentPage() >= pageCount()"
+          (click)="nextPage()"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Footer -->
+  @if (footerTemplate(); as footer) {
+    <div class="suvyom-data-view__footer">
+      <ng-container
+        [ngTemplateOutlet]="footer.template"
+      />
+    </div>
+  }
+</section>

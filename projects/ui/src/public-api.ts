@@ -39,3 +39,20 @@ export * from './lib/components/rating/rating';
 export * from './lib/components/color-picker/color-picker';
 export * from './lib/components/file-upload/file-upload';
 export * from './lib/components/form-field/form-field';
+export * from './lib/components/data-view/data-view';
+export * from './lib/components/data-view/data-view.types';
+export * from './lib/components/order-list/order-list';
+export * from './lib/components/organization-chart/organization-chart';
+export * from './lib/components/paginator/paginator';
+export * from './lib/components/pick-list/pick-list';
+export * from './lib/components/table/table';
+export * from './lib/components/tree/tree';
+export * from './lib/components/tree-table/tree-table';
+export * from './lib/components/timeline/timeline';
+export * from './lib/components/speed-dial/speed-dial';
+
+export * from './lib/components/data-view/data-view-item.directive';
+export * from './lib/components/data-view/data-view-header.directive';
+export * from './lib/components/data-view/data-view-footer.directive';
+export * from './lib/components/data-view/data-view-empty.directive';
+

@@ -1,0 +1,174 @@
+
+<div
+  class="suvyom-tree"
+  [class.suvyom-tree--disabled]="disabled()"
+  [attr.aria-label]="ariaLabel()"
+>
+  @if (filterable()) {
+    <div class="suvyom-tree__filter">
+      <suv-icon name="search" size="sm" />
+
+      <input
+        type="search"
+        [placeholder]="filterPlaceholder()"
+        [value]="filterValue()"
+        [disabled]="disabled()"
+        aria-label="Filter tree nodes"
+        (input)="setFilter($any($event.target).value)"
+      />
+
+      @if (filterValue()) {
+        <suv-button
+          variant="ghost"
+          size="xs"
+          aria-label="Clear filter"
+          [disabled]="disabled()"
+          (click)="clearFilter()"
+        >
+          <suv-icon name="x" size="sm" />
+        </suv-button>
+      }
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="suvyom-tree__state" role="status">
+      <suv-icon name="loader-circle" size="lg" />
+      <span>{{ loadingMessage() }}</span>
+    </div>
+  } @else if (filteredNodes().length === 0) {
+    <div class="suvyom-tree__state">
+      <suv-icon name="info" size="lg" />
+      <span>{{ emptyMessage() }}</span>
+    </div>
+  } @else {
+    <ng-template
+      #renderNodes
+      let-nodes
+      let-level="level"
+    >
+      <ul
+        class="suvyom-tree__nodes"
+        [attr.role]="level === 0 ? 'tree' : 'group'"
+        [attr.aria-label]="level === 0 ? ariaLabel() : null"
+      >
+        @for (
+          node of nodes;
+          track trackByNode($index, node)
+        ) {
+          <li
+            class="suvyom-tree__item"
+            role="treeitem"
+            [attr.aria-expanded]="
+              !isLeaf(node) ? isExpanded(node) : null
+            "
+            [attr.aria-selected]="
+              selectionMode() !== 'none'
+                ? isNodeSelected(node)
+                : null
+            "
+            [attr.aria-disabled]="
+              disabled() || disabledNode(node)
+                ? 'true'
+                : null
+            "
+          >
+            <div
+              class="suvyom-tree__node"
+              [class.suvyom-tree__node--selected]="
+                isNodeSelected(node)
+              "
+              [class.suvyom-tree__node--disabled]="
+                disabled() || disabledNode(node)
+              "
+              [style.padding-left.rem]="level * 1.25"
+              (click)="selectNode(node)"
+            >
+              @if (!isLeaf(node)) {
+                <suv-button
+                  variant="ghost"
+                  size="xs"
+                  class="suvyom-tree__toggle"
+                  [disabled]="disabled() || disabledNode(node)"
+                  [attr.aria-label]="
+                    (isExpanded(node) ? 'Collapse ' : 'Expand ') +
+                    node.label
+                  "
+                  (click)="toggleNode(node, $event)"
+                >
+                  <suv-icon
+                    [name]="
+                      isExpanded(node)
+                        ? 'chevron-down'
+                        : 'chevron-right'
+                    "
+                    size="sm"
+                  />
+                </suv-button>
+              } @else {
+                <span class="suvyom-tree__toggle-placeholder"></span>
+              }
+
+              @if (selectionMode() === 'checkbox') {
+                <suv-checkbox
+                  [checked]="isNodeSelected(node)"
+                  [indeterminate]="isNodeIndeterminate(node)"
+                  [disabled]="
+                    disabled() ||
+                    disabledNode(node) ||
+                    node.selectable === false
+                  "
+                  [ariaLabel]="'Select ' + node.label"
+                  (click)="$event.stopPropagation()"
+                  (changed)="toggleNodeSelection(node, $event)"
+                />
+              }
+
+              @if (showNodeIcons() && node.icon) {
+                <suv-icon
+                  [name]="node.icon"
+                  size="sm"
+                  class="suvyom-tree__node-icon"
+                />
+              }
+
+              @if (nodeTemplate()) {
+                <ng-container
+                  [ngTemplateOutlet]="nodeTemplate()"
+                  [ngTemplateOutletContext]="{
+                    $implicit: node
+                  }"
+                />
+              } @else {
+                <span class="suvyom-tree__label">
+                  {{ node.label }}
+                </span>
+              }
+            </div>
+
+            @if (
+              !isLeaf(node) &&
+              isExpanded(node)
+            ) {
+              <ng-container
+                [ngTemplateOutlet]="renderNodes"
+                [ngTemplateOutletContext]="{
+                  $implicit: node.children,
+                  level: level + 1
+                }"
+              />
+            }
+          </li>
+        }
+      </ul>
+    </ng-template>
+
+    <ng-container
+      [ngTemplateOutlet]="renderNodes"
+      [ngTemplateOutletContext]="{
+        $implicit: filteredNodes(),
+        level: 0
+      }"
+    />
+  }
+</div>

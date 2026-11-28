@@ -1,0 +1,155 @@
+<div
+  class="suvyom-timeline"
+  [class.suvyom-timeline--vertical]="orientation() === 'vertical'"
+  [class.suvyom-timeline--horizontal]="orientation() === 'horizontal'"
+  [class.suvyom-timeline--left]="align() === 'left'"
+  [class.suvyom-timeline--right]="align() === 'right'"
+  [class.suvyom-timeline--alternate]="align() === 'alternate'"
+  [class.suvyom-timeline--opposite]="opposite()"
+  [class.suvyom-timeline--disabled]="disabled()"
+  [attr.aria-label]="ariaLabel()"
+  role="list"
+>
+  @for (item of value(); track getItemKey(item, $index); let i = $index) {
+    <div
+      class="suvyom-timeline__event"
+      [class.suvyom-timeline__event--last]="i === value().length - 1"
+      [class]="getItemClass(item)"
+      role="listitem"
+    >
+      @if (orientation() === 'vertical') {
+        @if (opposite()) {
+          <div class="suvyom-timeline__opposite">
+            @if (oppositeTemplate()) {
+              <ng-container
+                [ngTemplateOutlet]="oppositeTemplate()!"
+                [ngTemplateOutletContext]="{ $implicit: item, index: i }"
+              />
+            } @else {
+              {{ item.date }}
+            }
+          </div>
+        }
+
+        <div class="suvyom-timeline__separator">
+          @if (showMarkers()) {
+            <span
+              class="suvyom-timeline__marker"
+              [class.suvyom-timeline__marker--sm]="markerSize() === 'sm'"
+              [class.suvyom-timeline__marker--md]="markerSize() === 'md'"
+              [class.suvyom-timeline__marker--lg]="markerSize() === 'lg'"
+              [ngStyle]="getMarkerStyle(item)"
+            >
+              @if (markerTemplate()) {
+                <ng-container
+                  [ngTemplateOutlet]="markerTemplate()!"
+                  [ngTemplateOutletContext]="{ $implicit: item, index: i }"
+                />
+              } @else if (item.icon) {
+                <suv-icon [name]="item.icon" />
+              }
+            </span>
+          }
+
+          @if (showConnector() && i !== value().length - 1) {
+            <span
+              class="suvyom-timeline__connector"
+              [class.suvyom-timeline__connector--solid]="connector() === 'solid'"
+              [class.suvyom-timeline__connector--dashed]="connector() === 'dashed'"
+              [class.suvyom-timeline__connector--dotted]="connector() === 'dotted'"
+              [class.suvyom-timeline__connector--hidden]="connector() === 'none'"
+            ></span>
+          }
+        </div>
+
+        <div class="suvyom-timeline__content">
+          @if (contentTemplate()) {
+            <ng-container
+              [ngTemplateOutlet]="contentTemplate()!"
+              [ngTemplateOutletContext]="{ $implicit: item, index: i }"
+            />
+          } @else {
+            @if (item.title) {
+              <div class="suvyom-timeline__title">{{ item.title }}</div>
+            }
+
+            @if (item.date && !opposite()) {
+              <div class="suvyom-timeline__date">{{ item.date }}</div>
+            }
+
+            @if (item.content) {
+              <div class="suvyom-timeline__description">{{ item.content }}</div>
+            }
+          }
+        </div>
+      } @else {
+        <div class="suvyom-timeline__horizontal-event">
+          <div class="suvyom-timeline__horizontal-top">
+            @if (opposite()) {
+              @if (oppositeTemplate()) {
+                <ng-container
+                  [ngTemplateOutlet]="oppositeTemplate()!"
+                  [ngTemplateOutletContext]="{ $implicit: item, index: i }"
+                />
+              } @else {
+                {{ item.date }}
+              }
+            }
+          </div>
+
+          <div class="suvyom-timeline__horizontal-separator">
+            @if (showMarkers()) {
+              <span
+                class="suvyom-timeline__marker"
+                [class.suvyom-timeline__marker--sm]="markerSize() === 'sm'"
+                [class.suvyom-timeline__marker--md]="markerSize() === 'md'"
+                [class.suvyom-timeline__marker--lg]="markerSize() === 'lg'"
+                [ngStyle]="getMarkerStyle(item)"
+              >
+                @if (markerTemplate()) {
+                  <ng-container
+                    [ngTemplateOutlet]="markerTemplate()!"
+                    [ngTemplateOutletContext]="{ $implicit: item, index: i }"
+                  />
+                } @else if (item.icon) {
+                  <suv-icon [name]="item.icon" />
+                }
+              </span>
+            }
+
+            @if (showConnector() && i !== value().length - 1) {
+              <span
+                class="suvyom-timeline__horizontal-connector"
+                [class.suvyom-timeline__connector--solid]="connector() === 'solid'"
+                [class.suvyom-timeline__connector--dashed]="connector() === 'dashed'"
+                [class.suvyom-timeline__connector--dotted]="connector() === 'dotted'"
+                [class.suvyom-timeline__connector--hidden]="connector() === 'none'"
+              ></span>
+            }
+          </div>
+
+          <div class="suvyom-timeline__horizontal-content">
+            @if (contentTemplate()) {
+              <ng-container
+                [ngTemplateOutlet]="contentTemplate()!"
+                [ngTemplateOutletContext]="{ $implicit: item, index: i }"
+              />
+            } @else {
+              @if (item.title) {
+                <div class="suvyom-timeline__title">{{ item.title }}</div>
+              }
+
+              @if (item.date && !opposite()) {
+                <div class="suvyom-timeline__date">{{ item.date }}</div>
+              }
+
+              @if (item.content) {
+                <div class="suvyom-timeline__description">{{ item.content }}</div>
+              }
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

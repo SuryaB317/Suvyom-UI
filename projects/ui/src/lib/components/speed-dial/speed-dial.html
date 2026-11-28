@@ -1,0 +1,76 @@
+<div
+  class="suvyom-speed-dial"
+  [class.suvyom-speed-dial--open]="visible()"
+  [class.suvyom-speed-dial--disabled]="disabled()"
+  [class.suvyom-speed-dial--linear]="type() === 'linear'"
+  [class.suvyom-speed-dial--circle]="type() === 'circle'"
+  [class.suvyom-speed-dial--semi-circle]="type() === 'semi-circle'"
+  [class.suvyom-speed-dial--quarter-circle]="type() === 'quarter-circle'"
+  [class.suvyom-speed-dial--horizontal]="direction() === 'left' || direction() === 'right'"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+>
+  @if (mask() && visible()) {
+    <div
+      class="suvyom-speed-dial__mask"
+      aria-hidden="true"
+      (click)="close()"
+    ></div>
+  }
+
+  <div class="suvyom-speed-dial__actions" role="menu">
+    @for (item of visibleItems; track getItemKey(item, $index); let i = $index) {
+      <div
+        class="suvyom-speed-dial__action-wrapper"
+        [style]="getActionStyle(i)"
+        [class.suvyom-speed-dial__action-wrapper--disabled]="item.disabled"
+      >
+        @if (itemTemplate()) {
+          <ng-container
+            [ngTemplateOutlet]="itemTemplate()!"
+            [ngTemplateOutletContext]="{ $implicit: item, index: i }"
+          />
+        } @else {
+          <button
+            type="button"
+            class="suvyom-speed-dial__action"
+            [class]="item.styleClass || ''"
+            [ngStyle]="item.style || null"
+            [disabled]="disabled() || item.disabled"
+            [attr.aria-label]="item.label"
+            [attr.title]="item.tooltip || item.label"
+            role="menuitem"
+            tabindex="-1"
+            (click)="onActionClick(item, i); $event.stopPropagation()"
+          >
+            <suv-icon [name]="item.icon" />
+            <span class="suvyom-speed-dial__tooltip">
+              {{ item.tooltip || item.label }}
+            </span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <button
+    type="button"
+    class="suvyom-speed-dial__button"
+    [class]="buttonClassName()"
+    [class.suvyom-speed-dial__button--rotated]="
+      rotateAnimation() && visible()
+    "
+    [ngStyle]="buttonStyle()"
+    [disabled]="disabled()"
+    [attr.aria-label]="visible() ? 'Close quick actions' : ariaLabel()"
+    [attr.aria-expanded]="visible()"
+    aria-haspopup="menu"
+    (click)="toggle(); $event.stopPropagation()"
+  >
+    @if (buttonTemplate()) {
+      <ng-container [ngTemplateOutlet]="buttonTemplate()!" />
+    } @else {
+      <suv-icon [name]="visible() ? hideIcon() : showIcon()" />
+    }
+  </button>
+</div>

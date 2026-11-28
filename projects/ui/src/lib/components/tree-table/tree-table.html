@@ -1,0 +1,131 @@
+<div
+  class="suvyom-tree-table"
+  [class.suvyom-tree-table--disabled]="disabled()"
+  [class.suvyom-tree-table--striped]="stripedRows()"
+  [class.suvyom-tree-table--gridlines]="showGridlines()"
+>
+  @if (loading()) {
+    <div class="suvyom-tree-table__loading" role="status">
+      <suv-icon name="loader-circle" />
+      <span>{{ loadingMessage() }}</span>
+    </div>
+  }
+
+  <div class="suvyom-tree-table__viewport">
+    <table [attr.aria-label]="ariaLabel()">
+      <thead>
+        <tr>
+          @if (selectionMode() === 'multiple') {
+            <th class="suvyom-tree-table__selection-column">
+              <suv-checkbox
+                [checked]="allVisibleSelected()"
+                [indeterminate]="someVisibleSelected()"
+                [disabled]="disabled() || visibleRows().length === 0"
+                ariaLabel="Select all visible rows"
+                (changed)="toggleSelectAll($event)"
+              />
+            </th>
+          }
+
+          @for (column of columns(); track column.field; let i = $index) {
+            <th
+              [style.width]="column.width || null"
+              [style.min-width]="column.minWidth || null"
+              [class.suvyom-tree-table__th--sortable]="sortable() && column.sortable !== false"
+              [class.suvyom-tree-table__th--center]="column.align === 'center'"
+              [class.suvyom-tree-table__th--right]="column.align === 'right'"
+            >
+              <button
+                type="button"
+                class="suvyom-tree-table__sort-button"
+                [disabled]="disabled() || !sortable() || column.sortable === false"
+                (click)="sortBy(column)"
+              >
+                <span>{{ column.header }}</span>
+
+                @if (sortField() === column.field) {
+                  <suv-icon
+                    [name]="sortOrder() === 1 ? 'chevron-up' : 'chevron-down'"
+                  />
+                } @else if (sortable() && column.sortable !== false) {
+                  <suv-icon name="chevron-up-down" />
+                }
+              </button>
+            </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (!loading() && visibleRows().length === 0) {
+          <tr>
+            <td
+              class="suvyom-tree-table__empty"
+              [attr.colspan]="columns().length + (selectionMode() === 'multiple' ? 1 : 0)"
+            >
+              {{ emptyMessage() }}
+            </td>
+          </tr>
+        }
+
+        @for (row of visibleRows(); track getNodeKey(row.node) || row.index) {
+          <tr
+            class="suvyom-tree-table__row"
+            [class.suvyom-tree-table__row--selected]="isSelected(row.node)"
+            [class.suvyom-tree-table__row--disabled]="row.node.disabled"
+            (click)="selectionMode() !== 'none' && toggleSelection(row.node, row.index)"
+          >
+            @if (selectionMode() === 'multiple') {
+              <td class="suvyom-tree-table__selection-cell">
+                <suv-checkbox
+                  [checked]="isSelected(row.node)"
+                  [disabled]="!isSelectable(row.node)"
+                  [ariaLabel]="'Select row ' + (row.index + 1)"
+                  (click)="$event.stopPropagation()"
+                  (changed)="toggleSelection(row.node, row.index, $event)"
+                />
+              </td>
+            }
+
+            @for (column of columns(); track column.field; let i = $index) {
+              <td
+                [class.suvyom-tree-table__cell--center]="column.align === 'center'"
+                [class.suvyom-tree-table__cell--right]="column.align === 'right'"
+              >
+                @if (i === 0) {
+                  <div
+                    class="suvyom-tree-table__tree-cell"
+                    [style.padding-left.px]="row.level * 24"
+                  >
+                    @if (hasChildren(row.node) && (row.level > 0 || showRootToggler())) {
+                      <button
+                        type="button"
+                        class="suvyom-tree-table__toggler"
+                        [disabled]="disabled() || row.node.disabled"
+                        [attr.aria-label]="isExpanded(row.node) ? 'Collapse row' : 'Expand row'"
+                        [attr.aria-expanded]="isExpanded(row.node)"
+                        (click)="toggleNode(row.node, row.index); $event.stopPropagation()"
+                      >
+                        <suv-icon
+                          [name]="isExpanded(row.node) ? 'chevron-down' : 'chevron-right'"
+                        />
+                      </button>
+                    } @else {
+                      <span class="suvyom-tree-table__toggler-placeholder"></span>
+                    }
+
+                    <span class="suvyom-tree-table__cell-content">
+                      {{ getCellValue(row.node, column.field) ?? '—' }}
+                    </span>
+                  </div>
+                } @else {
+                  {{ getCellValue(row.node, column.field) ?? '—' }}
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
