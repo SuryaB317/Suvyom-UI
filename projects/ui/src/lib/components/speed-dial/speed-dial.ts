@@ -69,7 +69,6 @@ export class SuvyomSpeedDial {
   readonly trigger = input<SuvyomSpeedDialTrigger>('click');
 
   readonly radius = input(80);
-  readonly transitionDelay = input(30);
 
   readonly mask = input(false);
   readonly disabled = input(false);
@@ -90,6 +89,12 @@ export class SuvyomSpeedDial {
   readonly onAction = output<SuvyomSpeedDialActionEvent>();
   readonly onShow = output<void>();
   readonly onHide = output<void>();
+
+  readonly transitionDuration = input(250); // milliseconds
+readonly transitionDelay = input(30);     // milliseconds
+readonly transitionTimingFunction = input(
+  'cubic-bezier(0.2, 0.8, 0.2, 1)'
+);
 
   readonly itemTemplate =
     contentChild<TemplateRef<SuvyomSpeedDialTemplateContext>>('itemTemplate');
@@ -223,11 +228,16 @@ export class SuvyomSpeedDial {
       y = Math.sin(radians) * radius;
     }
 
-    return {
-      '--suvyom-speed-dial-x': `${x}px`,
-      '--suvyom-speed-dial-y': `${y}px`,
-      '--suvyom-speed-dial-delay': `${index * Math.max(0, this.transitionDelay())}ms`
-    };
+   return {
+  '--suvyom-speed-dial-x': `${x}px`,
+  '--suvyom-speed-dial-y': `${y}px`,
+  '--suvyom-speed-dial-delay':
+    `${index * Math.max(0, this.transitionDelay())}ms`,
+  '--suvyom-speed-dial-duration':
+    `${Math.max(0, this.transitionDuration())}ms`,
+  '--suvyom-speed-dial-timing':
+    this.transitionTimingFunction()
+};
   }
 
   getItemKey(item: SuvyomSpeedDialItem, index: number): string | number {

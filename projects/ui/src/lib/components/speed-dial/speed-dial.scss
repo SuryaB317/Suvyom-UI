@@ -4,7 +4,7 @@
   width: 3rem;
   height: 3rem;
   overflow: visible;
-  z-index: 1;
+  z-index: auto;
 }
 
 .suvyom-speed-dial {
@@ -102,10 +102,15 @@
     visibility: hidden;
     pointer-events: none;
     transform: translate(-50%, -50%) scale(0.25);
-    transition:
-      transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      opacity 180ms ease,
-      visibility 180ms ease;
+    &__action-wrapper {
+  transition:
+    transform var(--suvyom-speed-dial-duration, 250ms)
+      var(--suvyom-speed-dial-timing),
+    opacity var(--suvyom-speed-dial-duration, 250ms) ease,
+    visibility var(--suvyom-speed-dial-duration, 250ms) ease;
+
+  transition-delay: var(--suvyom-speed-dial-delay, 0ms);
+}
     transition-delay: var(--suvyom-speed-dial-delay, 0ms);
   }
 
@@ -183,7 +188,7 @@
   &__mask {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: 0;
     background: rgb(0 0 0 / 30%);
   }
 }

@@ -34,13 +34,13 @@
           <button
             type="button"
             class="suvyom-speed-dial__action"
-            [class]="item.styleClass || ''"
+            [class]="'suvyom-speed-dial__button ' + buttonClassName()"
             [ngStyle]="item.style || null"
             [disabled]="disabled() || item.disabled"
             [attr.aria-label]="item.label"
             [attr.title]="item.tooltip || item.label"
             role="menuitem"
-            tabindex="-1"
+            [attr.tabindex]="visible() ? 0 : -1"
             (click)="onActionClick(item, i); $event.stopPropagation()"
           >
             <suv-icon [name]="item.icon" />

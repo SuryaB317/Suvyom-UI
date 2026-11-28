@@ -2242,7 +2242,7 @@
 </section>
 
 <!-- Circle -->
-<section class="demo-section">
+<section class="demo-section flex justify-content aligh-items">
   <h3>Circle</h3>
 
   <div class="speed-dial-demo">
@@ -2258,7 +2258,7 @@
 <section class="demo-section">
   <h3>Semi-circle</h3>
 
-  <div class="speed-dial-demo">
+  <div class="speed-dial-demo flex justify-content aligh-items">
     <suv-speed-dial
       [items]="speedDialItems"
       type="semi-circle"
@@ -2269,7 +2269,7 @@
 </section>
 
 <!-- Quarter-circle -->
-<section class="demo-section">
+<section class="demo-section flex justify-content aligh-items">
   <h3>Quarter-circle</h3>
 
   <div class="speed-dial-demo">
@@ -2319,4 +2319,25 @@
       [disabled]="true"
     />
   </div>
+
+  <suv-speed-dial
+  [items]="speedDialItems"
+  type="circle"
+  [transitionDuration]="800"
+  [transitionDelay]="100"
+  transitionTimingFunction="ease-in-out"
+/>
+
+<suv-speed-dial
+  [items]="speedDialItems"
+  [transitionDuration]="100"
+  [transitionDelay]="10"
+/>
+
+<suv-speed-dial
+  [items]="speedDialItems"
+  [transitionDuration]="1000"
+  [transitionDelay]="150"
+  transitionTimingFunction="ease-out"
+/>
 </section>
