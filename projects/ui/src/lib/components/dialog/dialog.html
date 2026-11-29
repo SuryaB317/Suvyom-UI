@@ -1,0 +1,85 @@
+
+@if (open()) {
+  <div
+    class="suvyom-dialog"
+    [class.suvyom-dialog--modal]="modal()"
+    [class.suvyom-dialog--non-modal]="!modal()"
+    [class.suvyom-dialog--top-left]="position() === 'top-left'"
+    [class.suvyom-dialog--top-center]="position() === 'top-center'"
+    [class.suvyom-dialog--top-right]="position() === 'top-right'"
+    [class.suvyom-dialog--center-left]="position() === 'center-left'"
+    [class.suvyom-dialog--center]="position() === 'center'"
+    [class.suvyom-dialog--center-right]="position() === 'center-right'"
+    [class.suvyom-dialog--bottom-left]="position() === 'bottom-left'"
+    [class.suvyom-dialog--bottom-center]="position() === 'bottom-center'"
+    [class.suvyom-dialog--bottom-right]="position() === 'bottom-right'"
+    [class.suvyom-dialog--headless]="headless()"
+    (click)="onBackdropClick($event)"
+  >
+    <section
+      class="suvyom-dialog__panel"
+      [class.suvyom-dialog__panel--draggable]="draggable()"
+      [class.suvyom-dialog__panel--resizable]="resizable()"
+      [class.suvyom-dialog__panel--scrollable]="scrollable()"
+      [style.width]="width()"
+      [style.height]="height()"
+      [style.min-width]="minWidth()"
+      [style.max-width]="maxWidth()"
+      [style.min-height]="minHeight()"
+      [style.max-height]="maxHeight()"
+      [style.--drag-x.px]="dragX()"
+      [style.--drag-y.px]="dragY()"
+      role="dialog"
+      [attr.aria-modal]="modal() ? 'true' : null"
+      [attr.aria-label]="ariaLabel() || null"
+      [attr.aria-labelledby]="!ariaLabel() && title() ? 'suvyom-dialog-title' : null"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+    >
+      @if (headless()) {
+        <ng-content></ng-content>
+      } @else {
+        <header
+          class="suvyom-dialog__header"
+          (pointerdown)="onHeaderPointerDown($event)"
+        >
+          <div class="suvyom-dialog__heading">
+            <ng-content select="[suv-dialog-header]"></ng-content>
+
+            @if (title()) {
+              <h2 class="suvyom-dialog__title" id="suvyom-dialog-title">
+                {{ title() }}
+              </h2>
+            }
+
+            @if (subtitle()) {
+              <p class="suvyom-dialog__subtitle">
+                {{ subtitle() }}
+              </p>
+            }
+          </div>
+
+          @if (showCloseButton()) {
+            <button
+              type="button"
+              class="suvyom-dialog__close"
+              aria-label="Close dialog"
+              [disabled]="!dismissible()"
+              (click)="close()"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          }
+        </header>
+
+        <div class="suvyom-dialog__content">
+          <ng-content></ng-content>
+        </div>
+
+        <footer class="suvyom-dialog__footer">
+          <ng-content select="[suv-dialog-footer]"></ng-content>
+        </footer>
+      }
+    </section>
+  </div>
+}

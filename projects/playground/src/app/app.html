@@ -2806,3 +2806,705 @@
   <suv-step label="Second">Second content</suv-step>
   <suv-step label="Third">Third content</suv-step>
 </suv-stepper>
+
+
+<hr>
+<hr>
+
+<section class="playground-section">
+  <h2>Basic Drawer</h2>
+
+  <suv-button (click)="drawerOpen = true">
+    Open Drawer
+  </suv-button>
+
+  <suv-drawer
+    title="Account Settings"
+    subtitle="Manage your account preferences"
+    [(open)]="drawerOpen"
+    position="right"
+    size="420px"
+  >
+    <p>Update your account details and preferences here.</p>
+    <p>You can place forms, lists, or any other content inside the drawer.</p>
+
+    <div suv-drawer-footer class="drawer-actions">
+      <suv-button variant="outline" (click)="drawerOpen = false">
+        Cancel
+      </suv-button>
+
+      <suv-button (click)="drawerOpen = false">
+        Save Changes
+      </suv-button>
+    </div>
+  </suv-drawer>
+</section>
+
+<section class="playground-section">
+  <h2>Drawer Positions</h2>
+
+  <div class="drawer-position-actions">
+    <suv-button (click)="leftDrawerOpen = true">Left</suv-button>
+    <suv-button (click)="drawerOpen = true">Right</suv-button>
+    <suv-button (click)="topDrawerOpen = true">Top</suv-button>
+    <suv-button (click)="bottomDrawerOpen = true">Bottom</suv-button>
+  </div>
+
+  <suv-drawer
+    title="Left Drawer"
+    [(open)]="leftDrawerOpen"
+    position="left"
+    size="320px"
+  >
+    <p>This drawer opens from the left side.</p>
+  </suv-drawer>
+
+  <suv-drawer
+    title="Top Drawer"
+    [(open)]="topDrawerOpen"
+    position="top"
+    size="280px"
+  >
+    <p>This drawer opens from the top.</p>
+  </suv-drawer>
+
+  <suv-drawer
+    title="Bottom Drawer"
+    [(open)]="bottomDrawerOpen"
+    position="bottom"
+    size="280px"
+  >
+    <p>This drawer opens from the bottom.</p>
+  </suv-drawer>
+</section>
+
+<section class="playground-section">
+  <h2>Non-modal Drawer</h2>
+
+  <suv-button (click)="drawerOpen = true">
+    Open Non-modal Drawer
+  </suv-button>
+
+  <suv-drawer
+    title="Non-modal Drawer"
+    [(open)]="drawerOpen"
+    [modal]="false"
+    [closeOnEscape]="true"
+    size="360px"
+  >
+    <p>This drawer does not display a backdrop.</p>
+  </suv-drawer>
+
+  <suv-drawer [(open)]="drawerOpen">
+  Drawer content
+</suv-drawer>
+<suv-drawer
+  [(open)]="drawerOpen"
+  [modal]="false"
+  [closeOnBackdrop]="true"
+>
+  Drawer content
+</suv-drawer>
+<suv-drawer
+  [(open)]="drawerOpen"
+  [closeOnBackdrop]="false"
+>
+  Drawer content
+</suv-drawer>
+</section>
+
+<hr>
+<hr>
+<hr>
+
+<section class="playground-section">
+  <h2>Basic Confirmation</h2>
+
+  <suv-button
+    color="danger"
+    (click)="deleteDialogOpen = true"
+  >
+    Delete Record
+  </suv-button>
+
+  <suv-confirm-dialog
+    [(open)]="deleteDialogOpen"
+    title="Delete Record?"
+    message="Are you sure you want to delete this record?"
+    description="This action cannot be undone."
+    severity="danger"
+    icon="trash-2"
+    confirmLabel="Delete"
+    cancelLabel="Cancel"
+    (confirmed)="onDeleteConfirmed()"
+  />
+</section>
+
+<section class="playground-section">
+  <h2>Warning Confirmation</h2>
+
+  <suv-button
+    color="warning"
+    (click)="discardDialogOpen = true"
+  >
+    Discard Changes
+  </suv-button>
+
+  <suv-confirm-dialog
+    [(open)]="discardDialogOpen"
+    title="Discard Changes?"
+    message="You have unsaved changes."
+    description="Your changes will be permanently lost."
+    severity="warning"
+    icon="alert-triangle"
+    confirmLabel="Discard"
+    cancelLabel="Keep Editing"
+    (confirmed)="onDiscardConfirmed()"
+  />
+</section>
+
+<section class="playground-section">
+  <h2>Success Confirmation</h2>
+
+  <suv-button
+    color="success"
+    (click)="successDialogOpen = true"
+  >
+    Publish
+  </suv-button>
+
+  <suv-confirm-dialog
+  [(open)]="dialogOpen"
+  title="Delete Item?"
+  message="This action cannot be undone."
+  severity="danger"
+  position="top-right"
+  icon="trash-2"
+/>
+
+  <div class="custom-confirm">
+    <h2>Delete this project?</h2>
+    <p>This will permanently delete the project and its data.</p>
+
+    <div class="custom-confirm__actions">
+      <suv-button
+        variant="outline"
+        (click)="headlessDialogOpen = false"
+      >
+        Cancel
+      </suv-button>
+
+      <suv-button
+        color="danger"
+        (click)="headlessDialogOpen = false"
+      >
+        Delete
+      </suv-button>
+    </div>
+  </div>
+  <suv-confirm-dialog
+    [(open)]="successDialogOpen"
+    title="Publish Content?"
+    message="Are you ready to publish this content?"
+    severity="success"
+    icon="circle-check"
+    confirmLabel="Publish"
+    cancelLabel="Cancel"
+  />
+
+
+<!-- Basic Confirmation -->
+<section class="playground-section">
+  <h2>Basic Confirmation</h2>
+
+  <suv-button
+    color="danger"
+    (click)="confirmDialogOpen = true"
+  >
+    Open Delete Confirmation
+  </suv-button>
+
+  <suv-confirm-dialog
+    [(open)]="confirmDialogOpen"
+    title="Delete Record?"
+    message="Are you sure you want to delete this record?"
+    description="This action cannot be undone."
+    severity="danger"
+    icon="trash-2"
+    confirmLabel="Delete"
+    cancelLabel="Cancel"
+    (confirmed)="confirmDialogOpen = false"
+  />
+</section>
+
+<!-- Positioning -->
+<section class="playground-section">
+  <h2>Dialog Positioning</h2>
+
+  <div class="playground-actions">
+    <suv-button
+      (click)="positionDialogOpen = true"
+    >
+      Open Top Right Dialog
+    </suv-button>
+  </div>
+
+  <suv-confirm-dialog
+    [(open)]="positionDialogOpen"
+    title="Position Example"
+    message="This confirmation dialog appears at the top-right."
+    severity="warning"
+    icon="alert-triangle"
+    position="top-right"
+    confirmLabel="Continue"
+    cancelLabel="Cancel"
+  />
+</section>
+
+<!-- Headless -->
+<section class="playground-section">
+  <h2>Headless Confirmation</h2>
+
+  <suv-button
+    color="primary"
+    (click)="headlessDialogOpen = true"
+  >
+    Open Custom Confirmation
+  </suv-button>
+
+  <suv-confirm-dialog
+    [(open)]="headlessDialogOpen"
+    [headless]="true"
+    position="center"
+    ariaLabel="Custom delete confirmation"
+  >
+    <div class="custom-confirm">
+      <div class="custom-confirm__content">
+        <h3>Delete this project?</h3>
+        <p>
+          This will permanently delete the project and all its data.
+        </p>
+      </div>
+
+      <div class="custom-confirm__actions">
+        <suv-button
+          variant="outline"
+          (click)="headlessDialogOpen = false"
+        >
+          Cancel
+        </suv-button>
+
+        <suv-button
+          color="danger"
+          (click)="headlessDialogOpen = false"
+        >
+          Delete Project
+        </suv-button>
+      </div>
+    </div>
+  </suv-confirm-dialog>
+</section>
+
+</section>
+<hr>
+<hr>
+<hr>
+
+<section class="playground-section">
+  <h2>Dialog</h2>
+  <p>General-purpose dialog examples.</p>
+
+  <div class="playground-actions">
+    <suv-button (click)="basicDialogOpen = true">
+      Basic Dialog
+    </suv-button>
+
+    <suv-button
+      color="success"
+      (click)="positionDialogOpen = true"
+    >
+      Top Right Dialog
+    </suv-button>
+
+    <suv-button
+      color="warning"
+      (click)="headlessDialogOpen = true"
+    >
+      Headless Dialog
+    </suv-button>
+
+    <suv-button
+      color="secondary"
+      (click)="draggableDialogOpen = true"
+    >
+      Draggable Dialog
+    </suv-button>
+
+    <suv-button
+      color="secondary"
+      (click)="resizableDialogOpen = true"
+    >
+      Resizable Dialog
+    </suv-button>
+  </div>
+
+  <!-- Basic dialog -->
+  <suv-dialog
+    [(open)]="basicDialogOpen"
+    title="Account Settings"
+    subtitle="Manage your account preferences"
+    width="550px"
+    (closed)="basicDialogOpen = false"
+  >
+    <div class="dialog-demo-content">
+      <p>
+        Update your account details and preferences here.
+      </p>
+
+      <label for="dialog-name">Display name</label>
+      <input
+        id="dialog-name"
+        type="text"
+        placeholder="Enter your name"
+      />
+
+      <label for="dialog-email">Email address</label>
+      <input
+        id="dialog-email"
+        type="email"
+        placeholder="Enter your email"
+      />
+    </div>
+
+    <div suv-dialog-footer>
+      <suv-button
+        variant="outline"
+        color="secondary"
+        (click)="basicDialogOpen = false"
+      >
+        Cancel
+      </suv-button>
+
+      <suv-button (click)="basicDialogOpen = false">
+        Save Changes
+      </suv-button>
+    </div>
+  </suv-dialog>
+
+  <!-- Positioned dialog -->
+  <suv-dialog
+    [(open)]="positionDialogOpen"
+    title="Notification"
+    position="top-right"
+    width="360px"
+  >
+    <p>
+      This dialog appears at the top-right of the viewport.
+    </p>
+
+    <div suv-dialog-footer>
+      <suv-button (click)="positionDialogOpen = false">
+        Got it
+      </suv-button>
+    </div>
+  </suv-dialog>
+
+  <!-- Headless dialog -->
+  <suv-dialog
+    [(open)]="headlessDialogOpen"
+    [headless]="true"
+    ariaLabel="Custom dialog example"
+    width="400px"
+  >
+    <div class="custom-dialog">
+      <h3>Custom Dialog</h3>
+      <p>
+        Build your own dialog content without the default header,
+        content or footer layout.
+      </p>
+
+      <suv-button (click)="headlessDialogOpen = false">
+        Close
+      </suv-button>
+    </div>
+  </suv-dialog>
+
+  <!-- Draggable dialog -->
+  <suv-dialog
+    [(open)]="draggableDialogOpen"
+    title="Draggable Dialog"
+    [draggable]="true"
+    width="420px"
+  >
+    <p>
+      Drag this dialog using its header to reposition it.
+    </p>
+
+    <div suv-dialog-footer>
+      <suv-button (click)="draggableDialogOpen = false">
+        Close
+      </suv-button>
+    </div>
+  </suv-dialog>
+
+  <!-- Resizable dialog -->
+  <suv-dialog
+    [(open)]="resizableDialogOpen"
+    title="Resizable Dialog"
+    [resizable]="true"
+    width="450px"
+    height="300px"
+  >
+    <p>
+      Resize this dialog using the bottom-right corner.
+    </p>
+  </suv-dialog>
+</section>
+
+<hr>
+<hr>
+<hr>
+
+<section class="playground-section">
+  <h2>Confirm Popup</h2>
+  <p>Compact confirmation popups anchored to their trigger buttons.</p>
+
+  <div class="confirm-popup-demo">
+    <suv-confirm-popup
+      message="Are you sure you want to proceed?"
+      severity="warning"
+      confirmLabel="Save"
+      cancelLabel="Cancel"
+      (confirmed)="onPopupSave()"
+    >
+      <button type="button" class="demo-trigger">
+        Save
+      </button>
+    </suv-confirm-popup>
+
+    <suv-confirm-popup
+      message="Are you sure you want to delete this item?"
+      description="This action cannot be undone."
+      severity="danger"
+      confirmLabel="Delete"
+      cancelLabel="Cancel"
+      (confirmed)="onPopupDelete()"
+    >
+      <button type="button" class="demo-trigger demo-trigger--danger">
+        Delete
+      </button>
+    </suv-confirm-popup>
+
+    <suv-confirm-popup
+      message="Publish these changes?"
+      severity="success"
+      placement="top"
+      confirmLabel="Publish"
+      (confirmed)="onPopupPublish()"
+    >
+      <suv-button type="button" class="demo-trigger">
+        Publish
+      </suv-button>
+    </suv-confirm-popup>
+  </div>
+</section>
+<hr>
+<hr>
+
+<section class="playground-section">
+  <h2>Popover</h2>
+  <p>Floating content panels with flexible positioning and triggers.</p>
+
+  <div class="popover-demo">
+
+    <!-- Basic popover -->
+    <suv-popover placement="bottom">
+      <button suv-popover-trigger type="button" class="demo-trigger">
+        Basic Popover
+      </button>
+
+      <div suv-popover-header>
+        <strong>Account information</strong>
+      </div>
+
+      <p>
+        This is a basic popover with custom projected content.
+      </p>
+    </suv-popover>
+
+    <!-- Different placement -->
+    <suv-popover placement="top" align="center">
+      <button suv-popover-trigger type="button" class="demo-trigger">
+        Top Placement
+      </button>
+
+      <strong suv-popover-header>Top Popover</strong>
+
+      <p>
+        This popover opens above its trigger.
+      </p>
+    </suv-popover>
+
+    <!-- Hover trigger -->
+    <suv-popover trigger="hover" placement="right">
+      <button suv-popover-trigger type="button" class="demo-trigger">
+        Hover Me
+      </button>
+
+      <p>
+        This popover opens when you hover over the trigger.
+      </p>
+    </suv-popover>
+
+    <!-- Custom footer -->
+    <suv-popover placement="bottom" width="300px">
+      <button suv-popover-trigger type="button" class="demo-trigger">
+        With Footer
+      </button>
+
+      <strong suv-popover-header>Delete information</strong>
+
+      <p>
+        This is a custom popover with header, content and footer.
+      </p>
+
+      <div suv-popover-footer>
+        <suv-button  variant="outline" color="secondary">
+          Cancel
+        </suv-button>
+
+        <suv-button  color="danger">
+          Delete
+        </suv-button>
+      </div>
+    </suv-popover>
+
+    <!-- Without arrow -->
+    <suv-popover placement="bottom" [showArrow]="false">
+      <button suv-popover-trigger type="button" class="demo-trigger">
+        Without Arrow
+      </button>
+
+      <p>
+        A floating panel without the pointer arrow.
+      </p>
+    </suv-popover>
+
+    <!-- Automatic positioning -->
+    <suv-popover placement="auto" align="center">
+      <button suv-popover-trigger type="button" class="demo-trigger">
+        Auto Placement
+      </button>
+
+      <p>
+        The popover automatically selects a suitable side.
+      </p>
+    </suv-popover>
+
+  </div>
+</section>
+
+<hr>
+<hr>
+
+<section class="component-demo">
+  <h3>Tooltip placements</h3>
+
+  <div class="demo-row">
+    <suv-tooltip
+      content="This tooltip appears above the trigger."
+      placement="top"
+    >
+      <suv-button>Top</suv-button>
+    </suv-tooltip>
+
+    <suv-tooltip
+      content="This tooltip appears below the trigger."
+      placement="bottom"
+    >
+      <suv-button>Bottom</suv-button>
+    </suv-tooltip>
+
+    <suv-tooltip
+      content="This tooltip appears to the left."
+      placement="left"
+    >
+      <suv-button>Left</suv-button>
+    </suv-tooltip>
+
+    <suv-tooltip
+      content="This tooltip appears to the right."
+      placement="right"
+    >
+      <suv-button>Right</suv-button>
+    </suv-tooltip>
+  </div>
+</section>
+
+<section class="component-demo">
+  <h3>Automatic placement</h3>
+
+  <suv-tooltip
+    content="The tooltip automatically selects a suitable placement."
+    placement="auto"
+  >
+    <suv-button>Automatic placement</suv-button>
+  </suv-tooltip>
+</section>
+
+<section class="component-demo">
+  <h3>Trigger options</h3>
+
+  <div class="demo-row">
+    <suv-tooltip
+      content="Appears on hover and keyboard focus."
+      triggerMode="hover"
+    >
+      <suv-button>Hover</suv-button>
+    </suv-tooltip>
+
+    <suv-tooltip
+      content="Appears when the trigger receives focus."
+      triggerMode="focus"
+    >
+      <suv-button>Focus</suv-button>
+    </suv-tooltip>
+
+    <suv-tooltip
+      content="Click the button to toggle this tooltip."
+      triggerMode="click"
+    >
+      <suv-button>Click</suv-button>
+    </suv-tooltip>
+  </div>
+</section>
+
+<section class="component-demo">
+  <h3>Arrow and delay options</h3>
+
+  <div class="demo-row">
+    <suv-tooltip
+      content="This tooltip has no arrow."
+      [showArrow]="false"
+    >
+      <suv-button>No arrow</suv-button>
+    </suv-tooltip>
+
+    <suv-tooltip
+      content="This tooltip has a longer display delay."
+      [showDelay]="800"
+      [hideDelay]="300"
+    >
+      <suv-button>Delayed tooltip</suv-button>
+    </suv-tooltip>
+  </div>
+
+  <suv-tooltip
+  content="Saved successfully!"
+  backgroundColor="#15803d"
+  textColor="#ffffff"
+  borderColor="#15803d"
+>
+  <suv-button>Save</suv-button>
+</suv-tooltip>
+</section>

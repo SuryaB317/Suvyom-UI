@@ -1,0 +1,46 @@
+
+<div
+  #triggerElementRef
+  class="suvyom-popover__trigger"
+  [class.suvyom-popover__trigger--interactive]="trigger() !== 'manual'"
+  (click)="onTriggerClick()"
+  (pointerenter)="onTriggerEnter()"
+  (pointerleave)="onTriggerLeave()"
+>
+  <ng-content select="[suv-popover-trigger]"></ng-content>
+</div>
+@if (open()) {
+  <div
+    #panel
+    class="suvyom-popover__panel"
+    [class.suvyom-popover__panel--top]="actualPlacement() === 'top'"
+    [class.suvyom-popover__panel--bottom]="actualPlacement() === 'bottom'"
+    [class.suvyom-popover__panel--left]="actualPlacement() === 'left'"
+    [class.suvyom-popover__panel--right]="actualPlacement() === 'right'"
+    [class.suvyom-popover__panel--with-arrow]="showArrow()"
+    [style.top.px]="popupTop()"
+    [style.left.px]="popupLeft()"
+    [style.width]="width()"
+    [style.max-width]="maxWidth()"
+    [style.max-height]="maxHeight()"
+    [style.--suvyom-popover-arrow-offset.px]="arrowOffset()"
+    (pointerenter)="onPanelEnter()"
+    (pointerleave)="onPanelLeave()"
+  >
+    @if (showArrow()) {
+      <span class="suvyom-popover__arrow"></span>
+    }
+
+    <header class="suvyom-popover__header">
+      <ng-content select="[suv-popover-header]"></ng-content>
+    </header>
+
+    <div class="suvyom-popover__content">
+      <ng-content></ng-content>
+    </div>
+
+    <footer class="suvyom-popover__footer">
+      <ng-content select="[suv-popover-footer]"></ng-content>
+    </footer>
+  </div>
+}

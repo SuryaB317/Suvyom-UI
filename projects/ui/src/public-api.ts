@@ -57,6 +57,13 @@ export * from './lib/components/panel/panel';
 export * from './lib/components/splitter/splitter';
 export * from './lib/components/tabs/tabs';
 export * from './lib/components/stepper/stepper';
+export * from './lib/components/drawer/drawer';
+export * from './lib/components/confirm-dialog/confirm-dialog';
+export * from './lib/components/dialog/dialog';
+export * from './lib/components/confirm-popup/confirm-popup'
+export * from './lib/components/popover/popover';
+export * from './lib/components/tooltip/tooltip';
+
 
 export * from './lib/components/data-view/data-view-item.directive';
 export * from './lib/components/data-view/data-view-header.directive';

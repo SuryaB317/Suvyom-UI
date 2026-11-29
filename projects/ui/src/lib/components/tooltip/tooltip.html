@@ -1,0 +1,52 @@
+
+<span
+  class="suvyom-tooltip"
+  (pointerenter)="onPointerEnter()"
+  (pointerleave)="onPointerLeave()"
+  (focusin)="onFocusIn()"
+  (focusout)="onFocusOut()"
+  (click)="onTriggerClick()"
+>
+  <span
+    #triggerElementRef
+    class="suvyom-tooltip__trigger"
+    [attr.aria-describedby]="visible() ? tooltipId : null"
+  >
+    <ng-content></ng-content>
+  </span>
+
+  @if (visible() && !disabled() && content()) {
+    <span
+      #tooltipElementRef
+      class="suvyom-tooltip__panel"
+      [id]="tooltipId"
+      role="tooltip"
+      [class.suvyom-tooltip--top]="actualPlacement() === 'top'"
+      [class.suvyom-tooltip--bottom]="actualPlacement() === 'bottom'"
+      [class.suvyom-tooltip--left]="actualPlacement() === 'left'"
+      [class.suvyom-tooltip--right]="actualPlacement() === 'right'"
+      [style.background-color]="backgroundColor() || null"
+[style.color]="textColor() || null"
+[style.border-color]="borderColor() || null"
+[style.background-color]="backgroundColor() || null"
+[style.border-color]="borderColor() || null"
+      [style.top.px]="positionTop()"
+      [style.left.px]="positionLeft()"
+      [style.max-width]="maxWidth()"
+      (pointerenter)="onPointerEnter()"
+      (pointerleave)="onPointerLeave()"
+    >
+      @if (showArrow()) {
+        <span
+          class="suvyom-tooltip__arrow"
+          [style.--suvyom-tooltip-arrow-offset.px]="arrowOffset()"
+          aria-hidden="true"
+        ></span>
+      }
+
+      <span class="suvyom-tooltip__content">
+        {{ content() }}
+      </span>
+    </span>
+  }
+</span>

@@ -1,3 +1,9 @@
+import { SuvyomTooltip } from './../../../ui/src/lib/components/tooltip/tooltip';
+import { SuvyomPopover } from './../../../ui/src/lib/components/popover/popover';
+import { SuvyomConfirmPopup } from './../../../ui/src/lib/components/confirm-popup/confirm-popup';
+import { SuvyomDialog } from './../../../ui/src/lib/components/dialog/dialog';
+import { SuvyomConfirmDialog } from './../../../ui/src/lib/components/confirm-dialog/confirm-dialog';
+import { SuvyomDrawer } from './../../../ui/src/lib/components/drawer/drawer';
 import { SuvyomStep, SuvyomStepper } from './../../../ui/src/lib/components/stepper/stepper';
 import { SuvyomTab, SuvyomTabs } from './../../../ui/src/lib/components/tabs/tabs';
 import { SuvyomSplitter } from './../../../ui/src/lib/components/splitter/splitter';
@@ -64,7 +70,7 @@ interface Products {
     SuvyomDataViewItem, SuvyomDataViewHeader, SuvyomDataViewFooter, SuvyomDataViewEmpty, SuvyomPaginator,SuvyomPickList
     , SuvyomDataView, SuvyomOrderList, SuvyomOrganizationChart, SuvyomTable, SuvyomTree, SuvyomTreeTable, SuvyomTimeline, SuvyomSpeedDial,
   SuvyomCard, SuvyomDivider,  SuvyomFieldset, SuvyomPanel, SuvyomSplitter, SuvyomTabs, SuvyomTab,
-SuvyomStep, SuvyomStepper ],
+SuvyomStep, SuvyomStepper, SuvyomDrawer, SuvyomConfirmDialog, SuvyomDialog, SuvyomConfirmPopup,SuvyomPopover, SuvyomTooltip  ],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -819,5 +825,52 @@ settingsCollapsed = false;
 splitterSize = 40;
 activeTabIndex  = 1;
 activeStep = 0;
+
+   drawerOpen = false;
+  leftDrawerOpen = false;
+  rightDrawerOpen = false;
+  topDrawerOpen = false;
+  bottomDrawerOpen = false;
+  nonModalDrawerOpen = false;
+
+  deleteDialogOpen = false;
+  discardDialogOpen = false;
+  successDialogOpen = false;
+  isDeleting = false;
+
+  onDeleteConfirmed(): void {
+    // Perform your delete operation here.
+    console.log('Delete confirmed');
+    this.deleteDialogOpen = false;
+  }
+
+  onDiscardConfirmed(): void {
+    console.log('Changes discarded');
+    this.discardDialogOpen = false;
+  }
+
+  dialogOpen= false;
+  confirmDialogOpen = false;
+positionDialogOpen = false;
+headlessDialogOpen = false;
+
+basicDialogOpen = false;
+positionDialogOpenn = false;
+headlessDialogOpenn = false;
+draggableDialogOpen = false;
+resizableDialogOpen = false;
+
+onPopupSave(): void {
+  console.log('Save confirmed');
+}
+
+onPopupDelete(): void {
+  console.log('Delete confirmed');
+}
+
+onPopupPublish(): void {
+  console.log('Publish confirmed');
+}
+
 }
 

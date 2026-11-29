@@ -1,0 +1,144 @@
+
+<ng-content></ng-content>
+
+@if (open()) {
+  <div
+    #panel
+    class="suvyom-confirm-popup__panel"
+    [class.suvyom-confirm-popup__panel--top]="actualPlacement() === 'top'"
+    [class.suvyom-confirm-popup__panel--bottom]="actualPlacement() === 'bottom'"
+    [class.suvyom-confirm-popup__panel--left]="actualPlacement() === 'left'"
+    [class.suvyom-confirm-popup__panel--right]="actualPlacement() === 'right'"
+    [class.suvyom-confirm-popup__panel--primary]="severity() === 'primary'"
+    [class.suvyom-confirm-popup__panel--success]="severity() === 'success'"
+    [class.suvyom-confirm-popup__panel--warning]="severity() === 'warning'"
+    [class.suvyom-confirm-popup__panel--danger]="severity() === 'danger'"
+    [style.top.px]="popupTop()"
+    [style.left.px]="popupLeft()"
+    [style.--suvyom-popup-arrow-offset.px]="arrowOffset()"
+    role="alertdialog"
+    aria-modal="false"
+    (click)="onPanelClick($event)"
+  >
+    <span class="suvyom-confirm-popup__arrow"></span>
+
+    <div class="suvyom-confirm-popup__body">
+      @if (showIcon()) {
+        <span
+          class="suvyom-confirm-popup__icon"
+          aria-hidden="true"
+        >
+          @switch (severity()) {
+            @case ('danger') {
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 3 2.8 19h18.4L12 3Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M12 9v4m0 3h.01"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            }
+            @case ('warning') {
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 3 2.8 19h18.4L12 3Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M12 9v4m0 3h.01"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            }
+            @case ('success') {
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="9"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="m8 12 2.5 2.5L16 9"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+            @default {
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="9"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M12 11v5m0-8h.01"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            }
+          }
+        </span>
+      }
+
+      <div class="suvyom-confirm-popup__text">
+        <p class="suvyom-confirm-popup__message">
+          {{ message() }}
+        </p>
+
+        @if (description()) {
+          <p class="suvyom-confirm-popup__description">
+            {{ description() }}
+          </p>
+        }
+
+        <ng-content select="[suv-confirm-popup-content]"></ng-content>
+      </div>
+    </div>
+
+    <div class="suvyom-confirm-popup__actions">
+      @if (showCancel()) {
+        <button
+          type="button"
+          class="suvyom-confirm-popup__button suvyom-confirm-popup__button--cancel"
+          [disabled]="loading()"
+          (click)="cancel()"
+        >
+          {{ cancelLabel() }}
+        </button>
+      }
+
+      <button
+        type="button"
+        class="suvyom-confirm-popup__button suvyom-confirm-popup__button--confirm"
+        [disabled]="disabled() || loading()"
+        (click)="confirm()"
+      >
+        @if (loading()) {
+          <span class="suvyom-confirm-popup__spinner"></span>
+        } @else {
+          {{ confirmLabel() }}
+        }
+      </button>
+    </div>
+  </div>
+}

@@ -33,6 +33,8 @@ export class SuvyomButton {
 
   readonly fullWidth = input(false);
 
+  readonly color = input();
+
   /**
    * Accessible name for icon-only buttons.
    * Also allows consumers to override the projected text name.

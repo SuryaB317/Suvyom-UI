@@ -1,0 +1,247 @@
+
+:host {
+  display: contents;
+}
+
+.suvyom-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  padding: 1rem;
+  overflow: auto;
+  background: rgb(0 0 0 / 0.45);
+  animation: suvyom-dialog-backdrop-in 160ms ease-out;
+
+  &--non-modal {
+    pointer-events: none;
+    background: transparent;
+
+    .suvyom-dialog__panel {
+      pointer-events: auto;
+    }
+  }
+
+  &--top-left {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  &--top-center {
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  &--top-right {
+    align-items: flex-start;
+    justify-content: flex-end;
+  }
+
+  &--center-left {
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  &--center {
+    align-items: center;
+    justify-content: center;
+  }
+
+  &--center-right {
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  &--bottom-left {
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  &--bottom-center {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  &--bottom-right {
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+
+  &--headless {
+    .suvyom-dialog__panel {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  &__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 2rem);
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    transform: translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0);
+    animation: suvyom-dialog-panel-in 180ms ease-out;
+
+    &--draggable {
+      .suvyom-dialog__header {
+        cursor: move;
+        user-select: none;
+        touch-action: none;
+      }
+    }
+
+    &--resizable {
+      resize: both;
+      overflow: auto;
+    }
+
+    &--scrollable {
+      .suvyom-dialog__content {
+        overflow-y: auto;
+      }
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__heading {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  &__subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  &__close {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    color: var(--color-text-secondary);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+
+    &:hover:not(:disabled) {
+      color: var(--color-text);
+      background: var(--color-surface-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  &__content {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 1.5rem;
+    color: var(--color-text);
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--color-border);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+@keyframes suvyom-dialog-backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes suvyom-dialog-panel-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .suvyom-dialog {
+    padding: 0.5rem;
+
+    &__panel {
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: calc(100vh - 1rem);
+    }
+
+    &__header {
+      padding: 1rem;
+    }
+
+    &__content {
+      padding: 1rem;
+    }
+
+    &__footer {
+      padding: 0.875rem 1rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suvyom-dialog,
+  .suvyom-dialog__panel {
+    animation: none;
+  }
+}

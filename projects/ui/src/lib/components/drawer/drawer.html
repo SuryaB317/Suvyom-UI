@@ -1,1 +1,65 @@
-<p>drawer works!</p>
+
+@if (open()) {
+  <div
+    class="suvyom-drawer"
+    [class.suvyom-drawer--modal]="modal()"
+    [class.suvyom-drawer--left]="position() === 'left'"
+    [class.suvyom-drawer--right]="position() === 'right'"
+    [class.suvyom-drawer--top]="position() === 'top'"
+    [class.suvyom-drawer--bottom]="position() === 'bottom'"
+    (click)="onBackdropClick($event)"
+  >
+    @if (modal()) {
+      <div class="suvyom-drawer__backdrop"></div>
+    }
+
+    <section
+      class="suvyom-drawer__panel"
+      [style.--suvyom-drawer-size]="size()"
+      role="dialog"
+      [attr.aria-modal]="modal() ? 'true' : null"
+      [attr.aria-label]="title() || ariaLabel()"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+      (keydown)="onPanelKeydown($event)"
+    >
+      <ng-content select="[suv-drawer-header]"></ng-content>
+
+      @if (title() || subtitle() || showCloseButton()) {
+        <header class="suvyom-drawer__header">
+          <div class="suvyom-drawer__heading">
+            @if (title()) {
+              <h2 class="suvyom-drawer__title">
+                {{ title() }}
+              </h2>
+            }
+
+            @if (subtitle()) {
+              <p class="suvyom-drawer__subtitle">
+                {{ subtitle() }}
+              </p>
+            }
+          </div>
+
+          @if (showCloseButton()) {
+            <button
+              type="button"
+              class="suvyom-drawer__close"
+              aria-label="Close drawer"
+              [disabled]="!dismissible()"
+              (click)="closeDrawer()"
+            >
+              <suv-icon name="x"></suv-icon>
+            </button>
+          }
+        </header>
+      }
+
+      <div class="suvyom-drawer__content">
+        <ng-content></ng-content>
+      </div>
+
+      <ng-content select="[suv-drawer-footer]"></ng-content>
+    </section>
+  </div>
+}

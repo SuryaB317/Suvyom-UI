@@ -1,0 +1,95 @@
+
+@if (open()) {
+  <div
+    class="suvyom-confirm-dialog"
+    [class.suvyom-confirm-dialog--top-left]="position() === 'top-left'"
+    [class.suvyom-confirm-dialog--top-center]="position() === 'top-center'"
+    [class.suvyom-confirm-dialog--top-right]="position() === 'top-right'"
+    [class.suvyom-confirm-dialog--center-left]="position() === 'center-left'"
+    [class.suvyom-confirm-dialog--center]="position() === 'center'"
+    [class.suvyom-confirm-dialog--center-right]="position() === 'center-right'"
+    [class.suvyom-confirm-dialog--bottom-left]="position() === 'bottom-left'"
+    [class.suvyom-confirm-dialog--bottom-center]="position() === 'bottom-center'"
+    [class.suvyom-confirm-dialog--bottom-right]="position() === 'bottom-right'"
+    [class.suvyom-confirm-dialog--headless]="headless()"
+    (click)="onBackdropClick($event)"
+  >
+    <div class="suvyom-confirm-dialog__backdrop"></div>
+
+    <section
+      class="suvyom-confirm-dialog__panel"
+      [class.suvyom-confirm-dialog__panel--primary]="severity() === 'primary'"
+      [class.suvyom-confirm-dialog__panel--success]="severity() === 'success'"
+      [class.suvyom-confirm-dialog__panel--warning]="severity() === 'warning'"
+      [class.suvyom-confirm-dialog__panel--danger]="severity() === 'danger'"
+      role="alertdialog"
+      aria-modal="true"
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="headless() ? null : 'suvyom-confirm-title'"
+      [attr.aria-describedby]="headless() ? null : 'suvyom-confirm-message'"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+    >
+      @if (headless()) {
+        <ng-content></ng-content>
+      } @else {
+        @if (showCloseButton()) {
+          <button
+            type="button"
+            class="suvyom-confirm-dialog__close"
+            aria-label="Close dialog"
+            [disabled]="loading() || disabled()"
+            (click)="close()"
+          >
+            <suv-icon name="x"></suv-icon>
+          </button>
+        }
+
+        <div class="suvyom-confirm-dialog__body">
+          @if (icon()) {
+            <div class="suvyom-confirm-dialog__icon">
+              <suv-icon [name]="icon()!"></suv-icon>
+            </div>
+          }
+
+          <div class="suvyom-confirm-dialog__content">
+            <h2 id="suvyom-confirm-title" class="suvyom-confirm-dialog__title">
+              {{ title() }}
+            </h2>
+
+            <p id="suvyom-confirm-message" class="suvyom-confirm-dialog__message">
+              {{ message() }}
+            </p>
+
+            @if (description()) {
+              <p class="suvyom-confirm-dialog__description">
+                {{ description() }}
+              </p>
+            }
+          </div>
+        </div>
+
+        <div class="suvyom-confirm-dialog__actions">
+          @if (showCancel()) {
+            <suv-button
+              variant="outline"
+              [disabled]="loading() || disabled()"
+              (click)="cancel()"
+            >
+              {{ cancelLabel() }}
+            </suv-button>
+          }
+
+          <suv-button
+            [color]="severity() === 'danger' ? 'danger' : 'primary'"
+            [disabled]="disabled()"
+            [loading]="loading()"
+            (click)="confirm()"
+          >
+            {{ confirmLabel() }}
+          </suv-button>
+        </div>
+      }
+    </section>
+  </div>
+}
