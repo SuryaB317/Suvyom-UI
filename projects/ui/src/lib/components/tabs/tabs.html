@@ -1,0 +1,45 @@
+
+<div
+  class="suvyom-tabs"
+  [class.suvyom-tabs--vertical]="isVertical()"
+  [class.suvyom-tabs--horizontal]="!isVertical()"
+>
+  <div
+    class="suvyom-tabs__nav"
+    role="tablist"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-orientation]="orientation()"
+  >
+    @for (tab of tabs(); track tab.id() || $index; let i = $index) {
+      <button
+        type="button"
+        class="suvyom-tabs__tab"
+        role="tab"
+        [class.suvyom-tabs__tab--active]="isSelected(i)"
+        [class.suvyom-tabs__tab--disabled]="tab.disabled()"
+        [disabled]="tab.disabled()"
+        [attr.id]="tab.id() ? tab.id() + '-tab' : null"
+        [attr.aria-controls]="tab.id() ? tab.id() + '-panel' : null"
+        [attr.aria-selected]="isSelected(i)"
+        [attr.tabindex]="isSelected(i) ? 0 : -1"
+        (click)="selectTab(i)"
+        (keydown)="onTabKeydown($event, i)"
+      >
+        @if (tab.icon()) {
+          <suv-icon
+            class="suvyom-tabs__tab-icon"
+            [name]="tab.icon()!"
+          />
+        }
+
+        <span class="suvyom-tabs__tab-label">
+          {{ tab.label() }}
+        </span>
+      </button>
+    }
+  </div>
+
+  <div class="suvyom-tabs__content">
+    <ng-content />
+  </div>
+</div>

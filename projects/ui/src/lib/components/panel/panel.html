@@ -1,0 +1,69 @@
+
+<section
+  class="suvyom-panel"
+  [class.suvyom-panel--bordered]="bordered()"
+  [class.suvyom-panel--shadow]="shadow()"
+  [class.suvyom-panel--collapsed]="collapsed() && toggleable()"
+  [class.suvyom-panel--disabled]="disabled()"
+  [class.suvyom-panel--padding-none]="padding() === 'none'"
+  [class.suvyom-panel--padding-sm]="padding() === 'sm'"
+  [class.suvyom-panel--padding-md]="padding() === 'md'"
+  [class.suvyom-panel--padding-lg]="padding() === 'lg'"
+  [class.suvyom-panel--radius-none]="radius() === 'none'"
+  [class.suvyom-panel--radius-sm]="radius() === 'sm'"
+  [class.suvyom-panel--radius-md]="radius() === 'md'"
+  [class.suvyom-panel--radius-lg]="radius() === 'lg'"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  <header class="suvyom-panel__header">
+    <div class="suvyom-panel__heading">
+      @if (icon()) {
+        <suv-icon
+          class="suvyom-panel__leading-icon"
+          [name]="icon()!"
+        />
+      }
+
+      <div class="suvyom-panel__heading-text">
+        @if (header()) {
+          <h3 class="suvyom-panel__title">{{ header() }}</h3>
+        }
+
+        @if (subtitle()) {
+          <p class="suvyom-panel__subtitle">{{ subtitle() }}</p>
+        }
+
+        <ng-content select="[suv-panel-header]" />
+      </div>
+    </div>
+
+    <div class="suvyom-panel__header-actions">
+      <ng-content select="[suv-panel-actions]" />
+
+      @if (toggleable()) {
+        <suv-button
+          type="button"
+          class="suvyom-panel__toggle"
+          [disabled]="disabled()"
+          [attr.aria-expanded]="!collapsed()"
+          [attr.aria-label]="collapsed() ? 'Expand panel' : 'Collapse panel'"
+          (click)="toggle()"
+        >
+          <suv-icon
+            [name]="collapsed() ? expandIcon() : collapseIcon()"
+          />
+        </suv-button>
+      }
+    </div>
+  </header>
+
+  @if (!collapsed() || !toggleable()) {
+    <div class="suvyom-panel__body">
+      <ng-content />
+    </div>
+
+    <footer class="suvyom-panel__footer">
+      <ng-content select="[suv-panel-footer]" />
+    </footer>
+  }
+</section>

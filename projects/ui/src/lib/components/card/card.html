@@ -1,0 +1,64 @@
+
+<article
+  class="suvyom-card"
+  [class.suvyom-card--outlined]="variant() === 'outlined'"
+  [class.suvyom-card--elevated]="variant() === 'elevated'"
+  [class.suvyom-card--filled]="variant() === 'filled'"
+
+  [class.suvyom-card--primary]="color() === 'primary'"
+  [class.suvyom-card--secondary]="color() === 'secondary'"
+  [class.suvyom-card--success]="color() === 'success'"
+  [class.suvyom-card--info]="color() === 'info'"
+  [class.suvyom-card--warning]="color() === 'warning'"
+  [class.suvyom-card--danger]="color() === 'danger'"
+  [class.suvyom-card--neutral]="color() === 'neutral'"
+
+  [class.suvyom-card--padding-none]="padding() === 'none'"
+  [class.suvyom-card--padding-sm]="padding() === 'sm'"
+  [class.suvyom-card--padding-md]="padding() === 'md'"
+  [class.suvyom-card--padding-lg]="padding() === 'lg'"
+
+  [class.suvyom-card--radius-none]="radius() === 'none'"
+  [class.suvyom-card--radius-sm]="radius() === 'sm'"
+  [class.suvyom-card--radius-md]="radius() === 'md'"
+  [class.suvyom-card--radius-lg]="radius() === 'lg'"
+
+  [style.--suvyom-card-custom-background]="backgroundColor()"
+  [style.--suvyom-card-custom-border]="borderColor()"
+  [style.--suvyom-card-custom-text]="textColor()"
+
+  [attr.aria-label]="ariaLabel() || null"
+>
+  <header class="suvyom-card__header">
+    <ng-content select="[suv-card-header]" />
+
+    @if (title() || subtitle()) {
+      <div class="suvyom-card__heading">
+        @if (title()) {
+          <h3 class="suvyom-card__title">
+            {{ title() }}
+          </h3>
+        }
+
+        @if (subtitle()) {
+          <p class="suvyom-card__subtitle">
+            {{ subtitle() }}
+          </p>
+        }
+      </div>
+    }
+  </header>
+
+  <div class="suvyom-card__media">
+    <ng-content select="[suv-card-media]" />
+  </div>
+
+  <div class="suvyom-card__content">
+    <ng-content select="[suv-card-content]" />
+    <ng-content />
+  </div>
+
+  <footer class="suvyom-card__footer">
+    <ng-content select="[suv-card-footer]" />
+  </footer>
+</article>

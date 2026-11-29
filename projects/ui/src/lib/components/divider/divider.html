@@ -1,0 +1,39 @@
+
+<div
+  class="suvyom-divider"
+  [class.suvyom-divider--horizontal]="orientation() === 'horizontal'"
+  [class.suvyom-divider--vertical]="orientation() === 'vertical'"
+  [class.suvyom-divider--solid]="type() === 'solid'"
+  [class.suvyom-divider--dashed]="type() === 'dashed'"
+  [class.suvyom-divider--dotted]="type() === 'dotted'"
+  [class.suvyom-divider--start]="align() === 'start'"
+  [class.suvyom-divider--center]="align() === 'center'"
+  [class.suvyom-divider--end]="align() === 'end'"
+  [style.--suvyom-divider-color]="color()"
+  [style.--suvyom-divider-thickness.px]="thickness()"
+  [style.--suvyom-divider-gap]="gap()"
+  [style.--suvyom-divider-spacing]="spacing()"
+  role="separator"
+  [attr.aria-orientation]="orientation()"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  <span
+    class="suvyom-divider__line suvyom-divider__line--start"
+    aria-hidden="true"
+  ></span>
+
+  <span class="suvyom-divider__content">
+    @if (label()) {
+      <span class="suvyom-divider__label">
+        {{ label() }}
+      </span>
+    } @else {
+      <ng-content />
+    }
+  </span>
+
+  <span
+    class="suvyom-divider__line suvyom-divider__line--end"
+    aria-hidden="true"
+  ></span>
+</div>

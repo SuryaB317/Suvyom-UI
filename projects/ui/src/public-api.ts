@@ -50,6 +50,13 @@ export * from './lib/components/tree/tree';
 export * from './lib/components/tree-table/tree-table';
 export * from './lib/components/timeline/timeline';
 export * from './lib/components/speed-dial/speed-dial';
+export * from './lib/components/card/card';
+export * from './lib/components/divider/divider';
+export * from './lib/components/fieldset/fieldset';
+export * from './lib/components/panel/panel';
+export * from './lib/components/splitter/splitter';
+export * from './lib/components/tabs/tabs';
+export * from './lib/components/stepper/stepper';
 
 export * from './lib/components/data-view/data-view-item.directive';
 export * from './lib/components/data-view/data-view-header.directive';

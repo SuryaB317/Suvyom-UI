@@ -1,0 +1,95 @@
+
+<fieldset
+  class="suvyom-fieldset"
+  [disabled]="disabled()"
+  [class.suvyom-fieldset--collapsed]="toggleable() && collapsed()"
+  [class.suvyom-fieldset--toggleable]="toggleable()"
+  [class.suvyom-fieldset--padding-none]="padding() === 'none'"
+  [class.suvyom-fieldset--padding-sm]="padding() === 'sm'"
+  [class.suvyom-fieldset--padding-md]="padding() === 'md'"
+  [class.suvyom-fieldset--padding-lg]="padding() === 'lg'"
+  [class.suvyom-fieldset--radius-none]="radius() === 'none'"
+  [class.suvyom-fieldset--radius-sm]="radius() === 'sm'"
+  [class.suvyom-fieldset--radius-md]="radius() === 'md'"
+  [class.suvyom-fieldset--radius-lg]="radius() === 'lg'"
+  [style.--suvyom-fieldset-border-color]="borderColor()"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  <legend class="suvyom-fieldset__legend">
+    @if (toggleable()) {
+      <button
+        type="button"
+        class="suvyom-fieldset__toggle"
+        [disabled]="disabled()"
+        [attr.aria-expanded]="!collapsed()"
+        (click)="toggle()"
+      >
+        <span class="suvyom-fieldset__legend-content">
+          @if (icon()) {
+            <suv-icon
+              class="suvyom-fieldset__legend-icon"
+              [name]="icon()!"
+            />
+          }
+
+          <ng-content select="[suv-fieldset-legend]" />
+
+          @if (legend()) {
+            <span class="suvyom-fieldset__title">
+              {{ legend() }}
+            </span>
+          }
+
+          @if (subtitle()) {
+            <span class="suvyom-fieldset__subtitle">
+              {{ subtitle() }}
+            </span>
+          }
+        </span>
+
+        <suv-icon
+          class="suvyom-fieldset__toggle-icon"
+          [name]="collapsed() ? expandIcon() : collapseIcon()"
+        />
+      </button>
+    } @else {
+      <span class="suvyom-fieldset__legend-content">
+        @if (icon()) {
+          <suv-icon
+            class="suvyom-fieldset__legend-icon"
+            [name]="icon()!"
+          />
+        }
+
+        <ng-content select="[suv-fieldset-legend]" />
+
+        @if (legend()) {
+          <span class="suvyom-fieldset__title">
+            {{ legend() }}
+          </span>
+        }
+
+        @if (subtitle()) {
+          <span class="suvyom-fieldset__subtitle">
+            {{ subtitle() }}
+          </span>
+        }
+      </span>
+    }
+  </legend>
+
+  <div class="suvyom-fieldset__header">
+    <ng-content select="[suv-fieldset-header]" />
+  </div>
+
+  <div
+    class="suvyom-fieldset__content"
+    [hidden]="toggleable() && collapsed()"
+  >
+    <ng-content />
+  </div>
+
+  <div class="suvyom-fieldset__footer">
+    <ng-content select="[suv-fieldset-footer]" />
+  </div>
+</fieldset>

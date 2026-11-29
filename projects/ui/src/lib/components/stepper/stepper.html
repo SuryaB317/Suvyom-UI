@@ -1,0 +1,96 @@
+<div
+  class="suvyom-stepper"
+  [class.suvyom-stepper--horizontal]="!isVertical()"
+  [class.suvyom-stepper--vertical]="isVertical()"
+>
+  <div
+    class="suvyom-stepper__headers"
+    role="list"
+    [attr.aria-label]="ariaLabel()"
+  >
+    @for (step of steps(); track step.id() || $index; let i = $index) {
+      <div
+        class="suvyom-stepper__item"
+        [class.suvyom-stepper__item--active]="isActive(i)"
+        [class.suvyom-stepper__item--completed]="isCompleted(i)"
+        [class.suvyom-stepper__item--disabled]="step.disabled()"
+        role="listitem"
+      >
+        <button
+          type="button"
+          class="suvyom-stepper__trigger"
+          data-suv-step
+          [disabled]="isStepDisabled(i)"
+          [attr.id]="step.id() ? step.id() + '-step' : null"
+          [attr.aria-controls]="step.id() ? step.id() + '-panel' : null"
+          [attr.aria-current]="isActive(i) ? 'step' : null"
+          [attr.aria-label]="step.label() + (step.optional() ? ', optional' : '')"
+          (click)="goToStep(i)"
+          (keydown)="onStepKeydown($event, i)"
+        >
+          <span class="suvyom-stepper__indicator">
+            @if (isCompleted(i)) {
+              <suv-icon name="check" />
+            } @else if (step.icon()) {
+              <suv-icon [name]="step.icon()!" />
+            } @else {
+              <span>{{ i + 1 }}</span>
+            }
+          </span>
+
+          <span class="suvyom-stepper__text">
+            <span class="suvyom-stepper__label">
+              {{ step.label() }}
+            </span>
+
+            @if (step.description()) {
+              <span class="suvyom-stepper__description">
+                {{ step.description() }}
+              </span>
+            }
+
+            @if (step.optional()) {
+              <span class="suvyom-stepper__optional">
+                Optional
+              </span>
+            }
+          </span>
+        </button>
+
+        @if (i < steps().length - 1) {
+          <span
+            class="suvyom-stepper__connector"
+            [class.suvyom-stepper__connector--completed]="isCompleted(i)"
+            aria-hidden="true"
+          ></span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="suvyom-stepper__content">
+    <ng-content />
+  </div>
+
+  @if (showNavigation()) {
+    <div class="suvyom-stepper__navigation">
+      <button
+        type="button"
+        class="suvyom-stepper__navigation-button suvyom-stepper__navigation-button--previous"
+        [disabled]="isFirstStep()"
+        (click)="previous()"
+      >
+        {{ previousLabel() }}
+      </button>
+
+      <button
+        type="button"
+        class="suvyom-stepper__navigation-button suvyom-stepper__navigation-button--next"
+        [disabled]="isLastStep()"
+        (click)="next()"
+      >
+        {{ nextLabel() }}
+      </button>
+    </div>
+  }
+</div>

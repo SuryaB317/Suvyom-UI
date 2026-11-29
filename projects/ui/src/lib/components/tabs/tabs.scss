@@ -1,0 +1,127 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.suvyom-tabs {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.suvyom-tabs--horizontal {
+  flex-direction: column;
+
+  .suvyom-tabs__nav {
+    flex-direction: row;
+    border-bottom: 1px solid var(--color-border, #e5e7eb);
+  }
+
+  .suvyom-tabs__tab {
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+  }
+
+  .suvyom-tabs__tab--active {
+    border-bottom-color: var(--color-primary, #4f46e5);
+  }
+}
+
+.suvyom-tabs--vertical {
+  flex-direction: row;
+  align-items: stretch;
+
+  .suvyom-tabs__nav {
+    flex-direction: column;
+    flex: 0 0 auto;
+    border-right: 1px solid var(--color-border, #e5e7eb);
+  }
+
+  .suvyom-tabs__tab {
+    justify-content: flex-start;
+    border-right: 2px solid transparent;
+    margin-right: -1px;
+  }
+
+  .suvyom-tabs__tab--active {
+    border-right-color: var(--color-primary, #4f46e5);
+  }
+
+  .suvyom-tabs__content {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.suvyom-tabs__nav {
+  display: flex;
+  gap: 0;
+  min-width: 0;
+}
+
+.suvyom-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-secondary, #6b7280);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.suvyom-tabs__tab:hover:not(:disabled) {
+  color: var(--color-text, #1f2937);
+  background: var(--color-surface-hover, #f3f4f6);
+}
+
+.suvyom-tabs__tab--active {
+  color: var(--color-primary, #4f46e5);
+  font-weight: 600;
+}
+
+.suvyom-tabs__tab:focus-visible {
+  outline: 2px solid var(--color-primary, #4f46e5);
+  outline-offset: -3px;
+  border-radius: var(--radius-sm, 0.25rem);
+}
+
+.suvyom-tabs__tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.suvyom-tabs__tab-icon {
+  flex-shrink: 0;
+}
+
+.suvyom-tabs__tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suvyom-tabs__content {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suvyom-tabs__tab {
+    transition: none;
+  }
+}

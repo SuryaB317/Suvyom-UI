@@ -1,0 +1,34 @@
+
+<div
+  class="suvyom-splitter"
+  [class.suvyom-splitter--horizontal]="isHorizontal()"
+  [class.suvyom-splitter--vertical]="!isHorizontal()"
+  [class.suvyom-splitter--disabled]="disabled()"
+  [class.suvyom-splitter--dragging]="!disabled() && false"
+  [style.--suvyom-splitter-before]="getBeforeSize() + '%'"
+  [style.--suvyom-splitter-gutter]="gutterSize() + 'px'"
+>
+  <div class="suvyom-splitter__panel suvyom-splitter__panel--before">
+    <ng-content select="[suv-splitter-before]" />
+  </div>
+
+  <div
+    class="suvyom-splitter__gutter"
+    role="separator"
+    tabindex="0"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-orientation]="isHorizontal() ? 'vertical' : 'horizontal'"
+    [attr.aria-valuenow]="getBeforeSize()"
+    [attr.aria-valuemin]="getMinimum()"
+    [attr.aria-valuemax]="getMaximum()"
+    [attr.aria-disabled]="disabled()"
+    (pointerdown)="onPointerDown($event)"
+    (keydown)="onKeyDown($event)"
+  >
+    <span class="suvyom-splitter__gutter-handle"></span>
+  </div>
+
+  <div class="suvyom-splitter__panel suvyom-splitter__panel--after">
+    <ng-content select="[suv-splitter-after]" />
+  </div>
+</div>

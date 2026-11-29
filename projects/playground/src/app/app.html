@@ -2341,3 +2341,468 @@
   transitionTimingFunction="ease-out"
 />
 </section>
+<hr>
+<hr>
+
+<section class="demo-section">
+  <h3>Card Colors</h3>
+
+  <div class="demo-grid">
+    <suv-card color="primary" title="Primary">
+      Primary color card.
+    </suv-card>
+
+    <suv-card color="success" title="Success">
+      Success color card.
+    </suv-card>
+
+    <suv-card color="info" title="Information">
+      Information color card.
+    </suv-card>
+
+    <suv-card color="warning" title="Warning">
+      Warning color card.
+    </suv-card>
+
+    <suv-card color="danger" title="Danger">
+      Danger color card.
+    </suv-card>
+
+    <suv-card color="neutral" title="Neutral">
+      Neutral color card.
+    </suv-card>
+  </div>
+</section>
+<hr>
+<hr>
+
+<section class="demo-section">
+  <h3>Basic Divider</h3>
+
+  <suv-divider />
+
+  <p>Content between two sections.</p>
+
+  <suv-divider />
+</section>
+
+<section class="demo-section">
+  <h3>Divider With Labels</h3>
+
+  <suv-divider label="OR" />
+
+  <suv-divider label="Continue with" />
+
+  <suv-divider>
+    <strong>Custom Content</strong>
+  </suv-divider>
+</section>
+
+<section class="demo-section">
+  <h3>Divider Styles</h3>
+
+  <p>Solid</p>
+  <suv-divider type="solid" />
+
+  <p>Dashed</p>
+  <suv-divider type="dashed" />
+
+  <p>Dotted</p>
+  <suv-divider type="dotted" />
+</section>
+
+<section class="demo-section">
+  <h3>Divider Alignment</h3>
+
+  <suv-divider label="Start" align="start" />
+
+  <suv-divider label="Center" align="center" />
+
+  <suv-divider label="End" align="end" />
+</section>
+
+<section class="demo-section">
+  <h3>Custom Divider</h3>
+
+  <suv-divider
+    color="#6366f1"
+    [thickness]="2"
+    gap="1rem"
+    spacing="1.5rem"
+    label="Primary Divider"
+  />
+
+  <suv-divider
+    color="#16a34a"
+    [thickness]="3"
+    type="dashed"
+    label="Success Divider"
+  />
+</section>
+
+<section class="demo-section">
+  <h3>Vertical Divider</h3>
+
+  <div class="vertical-divider-demo">
+    <span>Home</span>
+
+    <suv-divider
+      orientation="vertical"
+      color="#6366f1"
+      [thickness]="2"
+    />
+
+    <span>Products</span>
+
+    <suv-divider orientation="vertical" />
+
+    <span>Contact</span>
+  </div>
+</section>
+<hr>
+<hr>
+<hr>
+<section class="demo-section">
+  <h3>Toggleable Fieldset</h3>
+
+  <suv-fieldset
+    legend="Personal Information"
+    subtitle="Manage your profile"
+    icon="user"
+    [toggleable]="true"
+  >
+    <p>Personal information content.</p>
+  </suv-fieldset>
+</section>
+
+<section class="demo-section">
+  <h3>Fieldset With Custom Icon</h3>
+
+  <suv-fieldset
+    legend="Settings"
+    icon="settings"
+    [toggleable]="true"
+  >
+    <p>Settings content.</p>
+  </suv-fieldset>
+</section>
+
+<section class="demo-section">
+  <h3>Custom Toggle Icons</h3>
+
+  <suv-fieldset
+    legend="Notifications"
+    icon="user"
+    [toggleable]="true"
+    expandIcon="plus"
+    collapseIcon="minus"
+  >
+    <p>Notification preferences.</p>
+  </suv-fieldset>
+</section>
+
+<section class="demo-section">
+  <h3>Custom Legend</h3>
+
+  <suv-fieldset
+    icon="user"
+    [toggleable]="true"
+  >
+    <span suv-fieldset-legend>
+      <strong>Account Details</strong>
+    </span>
+
+    <p>Account information.</p>
+  </suv-fieldset>
+</section>
+<hr>
+<hr>
+<suv-panel header="Basic Panel">
+  <p>
+    This is the panel content. You can place any content inside it.
+  </p>
+</suv-panel>
+<suv-panel
+  header="User Information"
+  subtitle="Manage your account details"
+  icon="user"
+>
+  <p>Panel content goes here.</p>
+</suv-panel>
+<suv-panel
+  header="Advanced Settings"
+  subtitle="Additional configuration options"
+  icon="settings"
+  [toggleable]="true"
+  [(collapsed)]="settingsCollapsed"
+>
+  <p>Advanced settings content.</p>
+</suv-panel>
+<suv-panel
+  header="Custom Toggle"
+  [toggleable]="true"
+  expandIcon="plus"
+  collapseIcon="minus"
+>
+  <p>Content with custom expand and collapse icons.</p>
+</suv-panel>
+<suv-panel header="Account Details">
+  <button suv-panel-actions type="button">
+    Edit
+  </button>
+
+  <p>Account information goes here.</p>
+
+  <div suv-panel-footer>
+    Last updated: Today
+  </div>
+</suv-panel>
+
+<hr>
+<hr>
+<section class="demo-section">
+  <h3>Horizontal Splitter</h3>
+
+  <div style="height: 250px; border: 1px solid var(--color-border);">
+    <suv-splitter>
+      <div suv-splitter-before>
+        <div style="padding: 1rem;">
+          <h4>Left Panel</h4>
+          <p>First panel content.</p>
+        </div>
+      </div>
+
+      <div suv-splitter-after>
+        <div style="padding: 1rem;">
+          <h4>Right Panel</h4>
+          <p>Second panel content.</p>
+        </div>
+      </div>
+    </suv-splitter>
+  </div>
+</section>
+<section class="demo-section">
+  <h3>Vertical Splitter</h3>
+
+  <div style="height: 350px; border: 1px solid var(--color-border);">
+    <suv-splitter orientation="vertical">
+      <div suv-splitter-before style="padding: 1rem;">
+        <h4>Top Panel</h4>
+      </div>
+
+      <div suv-splitter-after style="padding: 1rem;">
+        <h4>Bottom Panel</h4>
+      </div>
+    </suv-splitter>
+  </div>
+</section>
+<section class="demo-section">
+  <h3>Custom Splitter</h3>
+
+  <div style="height: 250px; border: 1px solid var(--color-border);">
+    <suv-splitter
+      [value]="35"
+      [minSize]="20"
+      [minSizeAfter]="30"
+      [step]="10"
+      [gutterSize]="12"
+    >
+      <div suv-splitter-before style="padding: 1rem;">
+        Sidebar (35%)
+      </div>
+
+      <div suv-splitter-after style="padding: 1rem;">
+        Main Content
+      </div>
+    </suv-splitter>
+  </div>
+</section>
+<suv-splitter [disabled]="true">
+  <div suv-splitter-before>First panel</div>
+  <div suv-splitter-after>Second panel</div>
+</suv-splitter>
+<suv-splitter [(value)]="splitterSize">
+  <div suv-splitter-before>First panel</div>
+  <div suv-splitter-after>Second panel</div>
+</suv-splitter>
+<hr>
+<hr>
+<hr>
+<section class="demo-section">
+  <h3>Basic Tabs</h3>
+
+  <suv-tabs>
+    <suv-tab label="Overview">
+      <h4>Overview</h4>
+      <p>This is the overview content.</p>
+    </suv-tab>
+
+    <suv-tab label="Details">
+      <h4>Details</h4>
+      <p>This is the details content.</p>
+    </suv-tab>
+
+    <suv-tab label="Settings">
+      <h4>Settings</h4>
+      <p>This is the settings content.</p>
+    </suv-tab>
+  </suv-tabs>
+</section>
+<suv-tabs>
+  <suv-tab label="Profile" icon="user">
+    Profile content
+  </suv-tab>
+
+  <suv-tab label="Settings" icon="settings">
+    Settings content
+  </suv-tab>
+
+  <suv-tab label="Files" icon="file">
+    Files content
+  </suv-tab>
+</suv-tabs>
+<suv-tabs>
+  <suv-tab label="Available">
+    Available content
+  </suv-tab>
+
+  <suv-tab label="Disabled" [disabled]="true">
+    Disabled content
+  </suv-tab>
+
+  <suv-tab label="Another Tab">
+    Another tab content
+  </suv-tab>
+</suv-tabs>
+<suv-tabs orientation="vertical">
+  <suv-tab label="General" icon="settings">
+    General settings
+  </suv-tab>
+
+  <suv-tab label="Account" icon="user">
+    Account settings
+  </suv-tab>
+
+  <suv-tab label="Files" icon="folder">
+    File settings
+  </suv-tab>
+</suv-tabs>
+<suv-tabs [(activeIndex)]="activeTabIndex">
+  <suv-tab label="First">First content</suv-tab>
+  <suv-tab label="Second">Second content</suv-tab>
+  <suv-tab label="Third">Third content</suv-tab>
+</suv-tabs>
+
+<p>Selected index: {{ activeTabIndex }}</p>
+
+<hr>
+<hr>
+<hr>
+<section class="demo-section">
+  <h3>Basic Stepper</h3>
+
+  <suv-stepper>
+    <suv-step label="Account">
+      <h4>Create Account</h4>
+      <p>Enter your account information.</p>
+    </suv-step>
+
+    <suv-step label="Profile">
+      <h4>Complete Profile</h4>
+      <p>Add your profile details.</p>
+    </suv-step>
+
+    <suv-step label="Confirmation">
+      <h4>Confirmation</h4>
+      <p>Your registration is complete.</p>
+    </suv-step>
+  </suv-stepper>
+</section>
+<suv-stepper>
+  <suv-step
+    label="Personal Details"
+    description="Enter your information"
+  >
+    Personal details form goes here.
+  </suv-step>
+
+  <suv-step
+    label="Address"
+    description="Provide your address"
+  >
+    Address form goes here.
+  </suv-step>
+
+  <suv-step
+    label="Review"
+    description="Review your information"
+  >
+    Review details here.
+  </suv-step>
+</suv-stepper>
+<suv-stepper>
+  <suv-step label="Account" icon="user">
+    Account content
+  </suv-step>
+
+  <suv-step label="Settings" icon="settings">
+    Settings content
+  </suv-step>
+
+  <suv-step label="Files" icon="folder">
+    Files content
+  </suv-step>
+</suv-stepper>
+<suv-stepper orientation="vertical">
+  <suv-step label="Order Placed">
+    Your order has been placed.
+  </suv-step>
+
+  <suv-step label="Processing">
+    Your order is being processed.
+  </suv-step>
+
+  <suv-step label="Delivered">
+    Your order has been delivered.
+  </suv-step>
+</suv-stepper>
+<suv-stepper>
+  <suv-step label="Account">
+    Account information.
+  </suv-step>
+
+  <suv-step label="Additional Details" [optional]="true">
+    Additional information.
+  </suv-step>
+
+  <suv-step label="Finish">
+    Completion details.
+  </suv-step>
+</suv-stepper>
+<suv-stepper
+  [(activeIndex)]="activeStep"
+  [showNavigation]="true"
+>
+  <suv-step label="Step One">
+    First step content.
+  </suv-step>
+
+  <suv-step label="Step Two">
+    Second step content.
+  </suv-step>
+
+  <suv-step label="Step Three">
+    Third step content.
+  </suv-step>
+</suv-stepper>
+
+<p>Current step: {{ activeStep + 1 }}</p>
+
+<suv-stepper
+  [linear]="false"
+  [clickable]="true"
+>
+  <suv-step label="First">First content</suv-step>
+  <suv-step label="Second">Second content</suv-step>
+  <suv-step label="Third">Third content</suv-step>
+</suv-stepper>

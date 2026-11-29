@@ -1,0 +1,260 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.suvyom-card {
+  --suvyom-card-accent: var(--color-primary);
+  --suvyom-card-tint: color-mix(
+    in srgb,
+    var(--suvyom-card-accent) 10%,
+    var(--color-surface)
+  );
+
+  --suvyom-card-background: var(--color-surface);
+  --suvyom-card-border: var(--color-border);
+  --suvyom-card-foreground: var(--color-text);
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+
+  box-sizing: border-box;
+  border: 1px solid var(--suvyom-card-border);
+  border-radius: var(--radius-md);
+  background: var(--suvyom-card-background);
+  color: var(--suvyom-card-foreground);
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+
+  // Semantic colors
+
+  &--primary {
+    --suvyom-card-accent: var(--color-primary);
+  }
+
+  &--secondary {
+    --suvyom-card-accent: var(--color-text-secondary);
+  }
+
+  &--success {
+    --suvyom-card-accent: var(--color-success);
+  }
+
+  &--info {
+    --suvyom-card-accent: var(--color-info, var(--color-primary));
+  }
+
+  &--warning {
+    --suvyom-card-accent: var(--color-warning);
+  }
+
+  &--danger {
+    --suvyom-card-accent: var(--color-danger);
+  }
+
+  &--neutral {
+    --suvyom-card-accent: var(--color-border-strong);
+  }
+
+  // Variants
+
+  &--outlined {
+    background: var(
+      --suvyom-card-custom-background,
+      var(--suvyom-card-tint)
+    );
+
+    border-color: var(
+      --suvyom-card-custom-border,
+      color-mix(
+        in srgb,
+        var(--suvyom-card-accent) 45%,
+        var(--color-border)
+      )
+    );
+  }
+
+  &--elevated {
+    background: var(
+      --suvyom-card-custom-background,
+      var(--color-surface)
+    );
+
+    border-color: var(
+      --suvyom-card-custom-border,
+      color-mix(
+        in srgb,
+        var(--suvyom-card-accent) 25%,
+        var(--color-border)
+      )
+    );
+
+    border-top: 3px solid var(
+      --suvyom-card-custom-border,
+      var(--suvyom-card-accent)
+    );
+
+    box-shadow: var(--shadow-md, 0 4px 12px rgb(0 0 0 / 8%));
+  }
+
+  &--filled {
+    background: var(
+      --suvyom-card-custom-background,
+      color-mix(
+        in srgb,
+        var(--suvyom-card-accent) 18%,
+        var(--color-surface)
+      )
+    );
+
+    border-color: var(
+      --suvyom-card-custom-border,
+      color-mix(
+        in srgb,
+        var(--suvyom-card-accent) 35%,
+        var(--color-border)
+      )
+    );
+  }
+
+  // Custom text color
+
+  color: var(
+    --suvyom-card-custom-text,
+    var(--suvyom-card-foreground)
+  );
+
+  // Padding
+
+  &--padding-none {
+    .suvyom-card__header,
+    .suvyom-card__content,
+    .suvyom-card__footer {
+      padding: 0;
+    }
+  }
+
+  &--padding-sm {
+    .suvyom-card__header,
+    .suvyom-card__content,
+    .suvyom-card__footer {
+      padding: 0.75rem;
+    }
+  }
+
+  &--padding-md {
+    .suvyom-card__header,
+    .suvyom-card__content,
+    .suvyom-card__footer {
+      padding: 1rem;
+    }
+  }
+
+  &--padding-lg {
+    .suvyom-card__header,
+    .suvyom-card__content,
+    .suvyom-card__footer {
+      padding: 1.5rem;
+    }
+  }
+
+  // Radius
+
+  &--radius-none {
+    border-radius: 0;
+  }
+
+  &--radius-sm {
+    border-radius: var(--radius-sm, 0.25rem);
+  }
+
+  &--radius-md {
+    border-radius: var(--radius-md, 0.5rem);
+  }
+
+  &--radius-lg {
+    border-radius: var(--radius-lg, 0.75rem);
+  }
+
+  // Header
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    color: inherit;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  // Media
+
+  &__media {
+    min-width: 0;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  // Content
+
+  &__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: inherit;
+    line-height: 1.6;
+  }
+
+  // Footer
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+
+    border-top: 1px solid var(--color-border);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suvyom-card {
+    transition: none;
+  }
+}

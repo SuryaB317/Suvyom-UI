@@ -1,3 +1,11 @@
+import { SuvyomStep, SuvyomStepper } from './../../../ui/src/lib/components/stepper/stepper';
+import { SuvyomTab, SuvyomTabs } from './../../../ui/src/lib/components/tabs/tabs';
+import { SuvyomSplitter } from './../../../ui/src/lib/components/splitter/splitter';
+import { SuvyomPanel } from './../../../ui/src/lib/components/panel/panel';
+import { SuvyomFieldset } from './../../../ui/src/lib/components/fieldset/fieldset';
+import { SuvyomDivider } from './../../../ui/src/lib/components/divider/divider';
+
+import { SuvyomCard } from './../../../ui/src/lib/components/card/card';
 import {  SuvyomSpeedDial, SuvyomSpeedDialItem } from './../../../ui/src/lib/components/speed-dial/speed-dial';
 import { SuvyomTimeline, SuvyomTimelineAlign, SuvyomTimelineItem } from './../../../ui/src/lib/components/timeline/timeline';
 import { SuvyomTreeTable, SuvyomTreeTableColumn, SuvyomTreeTableNode } from './../../../ui/src/lib/components/tree-table/tree-table';
@@ -54,7 +62,9 @@ interface Products {
     ReactiveFormsModule, CommonModule, FormField, SuvyomRadioGroup, SuvyomSelect, SuvyomInputOtp, SuvyomInputTags, SuvyomTextarea, SuvyomToggleSwitch, SuvyomToggleButton,
     SuvyomInputNumber, SuvyomAutocomplete, SuvyomMultiSelect, SuvyomColorPicker, SuvyomFileUpload, SuvyomFormField,
     SuvyomDataViewItem, SuvyomDataViewHeader, SuvyomDataViewFooter, SuvyomDataViewEmpty, SuvyomPaginator,SuvyomPickList
-    , SuvyomDataView, SuvyomOrderList, SuvyomOrganizationChart, SuvyomTable, SuvyomTree, SuvyomTreeTable, SuvyomTimeline, SuvyomSpeedDial ],
+    , SuvyomDataView, SuvyomOrderList, SuvyomOrganizationChart, SuvyomTable, SuvyomTree, SuvyomTreeTable, SuvyomTimeline, SuvyomSpeedDial,
+  SuvyomCard, SuvyomDivider,  SuvyomFieldset, SuvyomPanel, SuvyomSplitter, SuvyomTabs, SuvyomTab,
+SuvyomStep, SuvyomStepper ],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -805,6 +815,9 @@ speedDialItems: SuvyomSpeedDialItem[] = [
     command: () => console.log('Share clicked')
   }
 ];
-
+settingsCollapsed = false;
+splitterSize = 40;
+activeTabIndex  = 1;
+activeStep = 0;
 }
 
