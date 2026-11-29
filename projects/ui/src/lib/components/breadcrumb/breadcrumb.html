@@ -1,0 +1,29 @@
+
+<nav class="suvyom-breadcrumb" [attr.aria-label]="ariaLabel()">
+  <ol class="suvyom-breadcrumb__list">
+    @for (item of items(); track $index; let last = $last) {
+      <li class="suvyom-breadcrumb__item">
+        @if (!last && item.url && !item.disabled) {
+          <a class="suvyom-breadcrumb__link" [href]="item.url">
+            {{ item.label }}
+          </a>
+        } @else {
+          <span
+            class="suvyom-breadcrumb__label"
+            [class.suvyom-breadcrumb__label--current]="last"
+            [class.suvyom-breadcrumb__label--disabled]="item.disabled"
+            [attr.aria-current]="last ? 'page' : null"
+          >
+            {{ item.label }}
+          </span>
+        }
+
+        @if (!last) {
+          <span class="suvyom-breadcrumb__separator" aria-hidden="true">
+            {{ separator() }}
+          </span>
+        }
+      </li>
+    }
+  </ol>
+</nav>

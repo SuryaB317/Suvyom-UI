@@ -1,0 +1,30 @@
+
+<nav
+  class="suvyom-dock"
+  [class.suvyom-dock--horizontal]="orientation() === 'horizontal'"
+  [class.suvyom-dock--vertical]="orientation() === 'vertical'"
+  [class.suvyom-dock--top]="position() === 'top'"
+  [class.suvyom-dock--bottom]="position() === 'bottom'"
+  [class.suvyom-dock--left]="position() === 'left'"
+  [class.suvyom-dock--right]="position() === 'right'"
+  aria-label="Application dock"
+>
+  @for (item of items(); track item.id) {
+    <button
+      type="button"
+      class="suvyom-dock__item"
+      [class.suvyom-dock__item--active]="activeId() === item.id"
+      [disabled]="item.disabled"
+      [attr.aria-label]="item.label"
+      [attr.aria-current]="activeId() === item.id ? 'page' : null"
+      [attr.title]="item.label"
+      (click)="selectItem(item)"
+    >
+      <suv-icon [name]="item.icon" size="lg" />
+
+      @if (showLabels()) {
+        <span class="suvyom-dock__label">{{ item.label }}</span>
+      }
+    </button>
+  }
+</nav>

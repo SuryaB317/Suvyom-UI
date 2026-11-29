@@ -1,0 +1,68 @@
+
+@if (!popup() || visible()) {
+  <nav
+    #menuPanel
+    class="suvyom-menu"
+    [class.suvyom-menu--popup]="popup()"
+    [attr.aria-label]="ariaLabel()"
+    [style.top.px]="popup() ? top() : null"
+    [style.left.px]="popup() ? left() : null"
+  >
+    <ng-container
+      *ngTemplateOutlet="menuItemsTemplate; context: { $implicit: items() }"
+    ></ng-container>
+  </nav>
+}
+
+<ng-template #menuItemsTemplate let-menuItems>
+  <ul class="suvyom-menu__list" role="menu">
+    @for (item of menuItems; track $index) {
+      @if (item.separator) {
+        <li class="suvyom-menu__separator" role="separator"></li>
+      } @else {
+        <li class="suvyom-menu__item" role="none">
+          @if (item.items?.length) {
+            <details class="suvyom-menu__submenu">
+              <summary
+                class="suvyom-menu__link"
+                [class.suvyom-menu__link--disabled]="item.disabled"
+                [attr.aria-disabled]="item.disabled || null"
+              >
+                <span>{{ item.label }}</span>
+                <span class="suvyom-menu__submenu-arrow" aria-hidden="true">›</span>
+              </summary>
+
+              @if (!item.disabled) {
+                <ng-container
+                  *ngTemplateOutlet="
+                    menuItemsTemplate;
+                    context: { $implicit: item.items }
+                  "
+                ></ng-container>
+              }
+            </details>
+          } @else if (item.url && !item.disabled) {
+            <a
+              class="suvyom-menu__link"
+              [href]="item.url"
+              role="menuitem"
+              (click)="selectItem(item, $event)"
+            >
+              {{ item.label }}
+            </a>
+          } @else {
+            <button
+              type="button"
+              class="suvyom-menu__link"
+              role="menuitem"
+              [disabled]="item.disabled"
+              (click)="selectItem(item, $event)"
+            >
+              {{ item.label }}
+            </button>
+          }
+        </li>
+      }
+    }
+  </ul>
+</ng-template>

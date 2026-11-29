@@ -1,0 +1,84 @@
+
+<div class="suvyom-context-menu__target" (contextmenu)="open($event)">
+  <ng-content />
+</div>
+
+@if (visible()) {
+  <div
+    class="suvyom-context-menu"
+    [style.left.px]="position().x"
+    [style.top.px]="position().y"
+    [attr.aria-label]="ariaLabel()"
+    role="menu"
+  >
+    @for (item of items(); track $index) {
+      @if (item.separator) {
+        <div class="suvyom-context-menu__separator" role="separator"></div>
+      } @else if (item.items?.length) {
+        <details class="suvyom-context-menu__submenu">
+          <summary
+            class="suvyom-context-menu__item"
+            [class.suvyom-context-menu__item--disabled]="item.disabled"
+            [attr.aria-disabled]="item.disabled || null"
+          >
+            <span class="suvyom-context-menu__item-label">
+              @if (item.icon) {
+                <suv-icon [name]="item.icon" />
+              }
+              {{ item.label }}
+            </span>
+            <suv-icon name="chevron-right" />
+          </summary>
+
+          @if (!item.disabled) {
+            <div class="suvyom-context-menu__submenu-panel" role="menu">
+              @for (child of item.items; track $index) {
+                @if (child.separator) {
+                  <div class="suvyom-context-menu__separator" role="separator"></div>
+                } @else {
+                  <button
+                    type="button"
+                    class="suvyom-context-menu__item"
+                    role="menuitem"
+                    [disabled]="child.disabled || !!child.items?.length"
+                    (click)="selectItem(child, $event)"
+                  >
+                    @if (child.icon) {
+                      <suv-icon [name]="child.icon" />
+                    }
+                    {{ child.label }}
+                  </button>
+                }
+              }
+            </div>
+          }
+        </details>
+      } @else if (item.url && !item.disabled) {
+        <a
+          class="suvyom-context-menu__item"
+          [href]="item.url"
+          role="menuitem"
+          (click)="selectItem(item, $event)"
+        >
+          @if (item.icon) {
+            <suv-icon [name]="item.icon" />
+          }
+          {{ item.label }}
+        </a>
+      } @else {
+        <button
+          type="button"
+          class="suvyom-context-menu__item"
+          role="menuitem"
+          [disabled]="item.disabled"
+          (click)="selectItem(item, $event)"
+        >
+          @if (item.icon) {
+            <suv-icon [name]="item.icon" />
+          }
+          {{ item.label }}
+        </button>
+      }
+    }
+  </div>
+}

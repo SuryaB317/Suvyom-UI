@@ -1,0 +1,124 @@
+
+:host {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.suvyom-dock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--color-surface, #ffffff);
+  box-shadow: var(--shadow-md, 0 4px 12px rgb(0 0 0 / 8%));
+
+  &--horizontal {
+    flex-direction: row;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  &--vertical {
+    flex-direction: column;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--radius-md, 8px);
+    background: transparent;
+    color: var(--color-text, #1e293b);
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-3px);
+      background: var(--color-surface-hover, #f1f5f9);
+      color: var(--color-primary, #4f46e5);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary, #4f46e5);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &--active {
+      background: var(--color-primary-subtle, #eef2ff);
+      color: var(--color-primary, #4f46e5);
+    }
+  }
+
+  &--vertical &__item:hover:not(:disabled) {
+    transform: translateX(3px);
+  }
+
+  &__label {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 10px;
+    line-height: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &--horizontal &__item:has(.suvyom-dock__label) {
+    width: 64px;
+    height: 58px;
+  }
+
+  &--vertical &__item:has(.suvyom-dock__label) {
+    width: 72px;
+    height: 58px;
+  }
+
+&--top {
+  position: fixed;
+  z-index: 1000;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+&--bottom {
+  position: fixed;
+  z-index: 1000;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+&--left {
+  position: fixed;
+  z-index: 1000;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+}
+
+&--right {
+  position: fixed;
+  z-index: 1000;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+}
+}

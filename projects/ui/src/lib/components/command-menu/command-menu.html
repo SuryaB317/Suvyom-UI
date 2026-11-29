@@ -1,0 +1,75 @@
+
+<suv-dialog
+  [(open)]="visible"
+  [headless]="true"
+  [width]="'560px'"
+  [maxHeight]="'70vh'"
+  [closeOnEscape]="true"
+  [dismissible]="true"
+  [showCloseButton]="false"
+>
+  <div class="suvyom-command-menu">
+    <div class="suvyom-command-menu__search">
+      <suv-icon name="search" />
+      <input
+        type="text"
+        [value]="query()"
+        [placeholder]="placeholder()"
+        aria-label="Search commands"
+        (input)="onQueryChange($event)"
+        (keydown)="onSearchKeydown($event)"
+        autofocus
+      />
+      <kbd>ESC</kbd>
+    </div>
+
+    <div class="suvyom-command-menu__results">
+      @if (filteredCommands().length) {
+        @let index = 0;
+
+        @for (group of groupedCommands(); track group.label) {
+          <div class="suvyom-command-menu__group">
+            <div class="suvyom-command-menu__group-label">
+              {{ group.label }}
+            </div>
+
+            @for (command of group.commands; track command.id) {
+              <button
+                type="button"
+                class="suvyom-command-menu__item"
+                [class.suvyom-command-menu__item--active]="
+                  activeIndex() === filteredCommands().indexOf(command)
+                "
+                [disabled]="command.disabled"
+                (mouseenter)="activeIndex.set(filteredCommands().indexOf(command))"
+                (click)="executeCommand(command.id)"
+              >
+                @if (command.icon) {
+                  <suv-icon [name]="command.icon" />
+                }
+
+                <span class="suvyom-command-menu__item-label">
+                  {{ command.label }}
+                </span>
+
+                @if (command.shortcut) {
+                  <kbd>{{ command.shortcut }}</kbd>
+                }
+              </button>
+            }
+          </div>
+        }
+      } @else {
+        <div class="suvyom-command-menu__empty">
+          No commands found
+        </div>
+      }
+    </div>
+
+    <div class="suvyom-command-menu__footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+      <span><kbd>↵</kbd> Select</span>
+      <span><kbd>ESC</kbd> Close</span>
+    </div>
+  </div>
+</suv-dialog>

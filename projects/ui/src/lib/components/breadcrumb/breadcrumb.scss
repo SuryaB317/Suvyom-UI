@@ -1,0 +1,59 @@
+
+.suvyom-breadcrumb {
+  display: block;
+  width: 100%;
+
+  &__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__link,
+  &__label {
+    color: var(--color-text-secondary, #64748b);
+    font-size: 14px;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  &__link {
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-primary, #4f46e5);
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary, #4f46e5);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+  }
+
+  &__label--current {
+    color: var(--color-text, #1e293b);
+    font-weight: 600;
+  }
+
+  &__label--disabled {
+    opacity: 0.5;
+  }
+
+  &__separator {
+    color: var(--color-text-secondary, #94a3b8);
+    font-size: 13px;
+    user-select: none;
+  }
+}

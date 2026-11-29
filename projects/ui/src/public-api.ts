@@ -63,7 +63,13 @@ export * from './lib/components/dialog/dialog';
 export * from './lib/components/confirm-popup/confirm-popup'
 export * from './lib/components/popover/popover';
 export * from './lib/components/tooltip/tooltip';
-
+export * from './lib/components/breadcrumb/breadcrumb';
+export * from './lib/components/menu/menu';
+export * from './lib/components/menubar/menubar';
+export * from './lib/components/context-menu/context-menu';
+export * from './lib/components/command-menu/command-menu';
+export * from './lib/components/dock/dock';
+export * from './lib/components/mega-menu/mega-menu';
 
 export * from './lib/components/data-view/data-view-item.directive';
 export * from './lib/components/data-view/data-view-header.directive';

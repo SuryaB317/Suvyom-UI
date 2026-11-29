@@ -1,0 +1,68 @@
+
+<nav class="suvyom-mega-menu" [attr.aria-label]="ariaLabel()">
+  <div class="suvyom-mega-menu__bar">
+    @for (section of sections(); track section.id) {
+      <button
+        type="button"
+        class="suvyom-mega-menu__trigger"
+        [class.suvyom-mega-menu__trigger--active]="activeSection() === section.id"
+        [disabled]="section.disabled"
+        [attr.aria-expanded]="activeSection() === section.id"
+        (click)="toggleSection(section.id)"
+      >
+        @if (section.icon) {
+          <suv-icon [name]="section.icon" />
+        }
+
+        <span>{{ section.label }}</span>
+
+        <suv-icon
+          name="chevron-down"
+          size="sm"
+        />
+      </button>
+    }
+  </div>
+
+  @if (activeSection(); as activeId) {
+    @for (section of sections(); track section.id) {
+      @if (section.id === activeId) {
+        <div class="suvyom-mega-menu__panel">
+          @for (column of section.columns; track column.id) {
+            <div class="suvyom-mega-menu__column">
+              @if (column.title) {
+                <h3 class="suvyom-mega-menu__column-title">
+                  {{ column.title }}
+                </h3>
+              }
+
+              @for (item of column.items; track item.id) {
+                <button
+                  type="button"
+                  class="suvyom-mega-menu__item"
+                  [disabled]="item.disabled"
+                  (click)="selectItem(item)"
+                >
+                  @if (item.icon) {
+                    <suv-icon [name]="item.icon" />
+                  }
+
+                  <span>{{ item.label }}</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
+    }
+  }
+</nav>
+
+@if (activeSection()) {
+  <button
+    type="button"
+    class="suvyom-mega-menu__backdrop"
+    aria-label="Close menu"
+    (click)="close()"
+  ></button>
+}

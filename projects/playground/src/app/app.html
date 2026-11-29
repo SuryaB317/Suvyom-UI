@@ -3508,3 +3508,131 @@
   <suv-button>Save</suv-button>
 </suv-tooltip>
 </section>
+
+<hr>
+<hr>
+
+<h3>Basic Breadcrumb</h3>
+
+<suv-breadcrumb
+  [items]="[
+    { label: 'Home', url: '/' },
+    { label: 'Components', url: '/components' },
+    { label: 'Breadcrumb' }
+  ]"
+/>
+
+<h3>Custom Separator</h3>
+
+<suv-breadcrumb
+  separator=">"
+  [items]="[
+    { label: 'Home', url: '/' },
+    { label: 'Products', url: '/products' },
+    { label: 'Details' }
+  ]"
+/>
+
+<h3>Disabled Item</h3>
+
+<suv-breadcrumb
+  separator="/"
+  [items]="[
+    { label: 'Home', url: '/' },
+    { label: 'Products', url: '/products' },
+    { label: 'Unavailable', disabled: true },
+    { label: 'Current Page' }
+  ]"
+/>
+<hr>
+<hr>
+
+<h3>Static Menu</h3>
+
+<suv-menu [items]="menuItems" />
+
+<h3>Popup Menu</h3>
+
+<suv-button (click)="popupMenu.toggle($event)">
+  Open Menu
+</suv-button>
+
+<suv-menu
+  #popupMenu
+  [popup]="true"
+  [items]="menuItems"
+/>
+
+<hr>
+<hr>
+
+<h3>Basic Menubar</h3>
+
+<suv-menubar [items]="menuBarItems" />
+
+<h3>Menubar with disabled item</h3>
+
+<suv-menubar
+  [items]="[
+    { label: 'Home' },
+    {
+      label: 'Products',
+      items: [
+        { label: 'Components' },
+        { label: 'Templates' },
+        { label: 'Disabled option', disabled: true }
+      ]
+    },
+    { label: 'Contact' }
+  ]"
+/>
+<h3>Basic Context Menu</h3>
+
+<suv-context-menu [items]="contextMenuItems">
+  <div class="context-menu-demo">
+    Right-click here to open the context menu
+  </div>
+</suv-context-menu>
+
+<hr>
+<hr>
+<hr>
+
+<h3>Command Palette</h3>
+
+<p>Press Ctrl + L (Windows/Linux) or Cmd + L (Mac) to open.</p>
+
+<suv-command-menu [commands]="commands" />
+
+<suv-command-menu
+  #commandPalette
+  [commands]="commands"
+/>
+
+<suv-button (click)="commandPalette.open()">
+  Open Command Palette
+</suv-button>
+<h3>Basic Dock</h3>
+
+<suv-dock
+  [items]="dockItems"
+  position="bottom"
+  orientation="horizontal"
+/>
+
+<h3>Vertical Dock</h3>
+
+<suv-dock
+  [items]="dockItems"
+  position="right"
+  orientation="vertical"
+/>
+
+<h3>Dock with Labels</h3>
+
+<suv-dock
+  [items]="dockItems"
+  position="top"
+  [showLabels]="true"
+/>
+<suv-mega-menu [sections]="megaMenuSections" />

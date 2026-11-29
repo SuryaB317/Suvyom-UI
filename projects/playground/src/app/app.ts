@@ -1,3 +1,10 @@
+import { SuvyomMegaMenuSection, SuvyomMegaMenu } from './../../../ui/src/lib/components/mega-menu/mega-menu';
+import { SuvyomDockItem, SuvyomDock } from './../../../ui/src/lib/components/dock/dock';
+import { SuvyomCommand, SuvyomCommandMenu } from './../../../ui/src/lib/components/command-menu/command-menu';
+import { SuvyomContextMenu } from './../../../ui/src/lib/components/context-menu/context-menu';
+import { SuvyomMenubar } from './../../../ui/src/lib/components/menubar/menubar';
+import { SuvyomMenu, SuvyomMenuItem } from './../../../ui/src/lib/components/menu/menu';
+import { SuvyomBreadcrumb } from './../../../ui/src/lib/components/breadcrumb/breadcrumb';
 import { SuvyomTooltip } from './../../../ui/src/lib/components/tooltip/tooltip';
 import { SuvyomPopover } from './../../../ui/src/lib/components/popover/popover';
 import { SuvyomConfirmPopup } from './../../../ui/src/lib/components/confirm-popup/confirm-popup';
@@ -67,10 +74,11 @@ interface Products {
   imports: [SuvyomButton, SuvyomIcon, SuvyomInput, SuvyomAccordion, SuvyomCascadeSelect, SuvyomDatePicker, SuvyomAccordionItem, SuvyomCheckbox, FormsModule,
     ReactiveFormsModule, CommonModule, FormField, SuvyomRadioGroup, SuvyomSelect, SuvyomInputOtp, SuvyomInputTags, SuvyomTextarea, SuvyomToggleSwitch, SuvyomToggleButton,
     SuvyomInputNumber, SuvyomAutocomplete, SuvyomMultiSelect, SuvyomColorPicker, SuvyomFileUpload, SuvyomFormField,
-    SuvyomDataViewItem, SuvyomDataViewHeader, SuvyomDataViewFooter, SuvyomDataViewEmpty, SuvyomPaginator,SuvyomPickList
-    , SuvyomDataView, SuvyomOrderList, SuvyomOrganizationChart, SuvyomTable, SuvyomTree, SuvyomTreeTable, SuvyomTimeline, SuvyomSpeedDial,
-  SuvyomCard, SuvyomDivider,  SuvyomFieldset, SuvyomPanel, SuvyomSplitter, SuvyomTabs, SuvyomTab,
-SuvyomStep, SuvyomStepper, SuvyomDrawer, SuvyomConfirmDialog, SuvyomDialog, SuvyomConfirmPopup,SuvyomPopover, SuvyomTooltip  ],
+    SuvyomDataViewItem, SuvyomDataViewHeader, SuvyomDataViewFooter, SuvyomDataViewEmpty, SuvyomPaginator, SuvyomPickList,
+    SuvyomDataView, SuvyomOrderList, SuvyomOrganizationChart, SuvyomTable, SuvyomTree, SuvyomTreeTable, SuvyomTimeline, SuvyomSpeedDial,
+    SuvyomCard, SuvyomDivider, SuvyomFieldset, SuvyomPanel, SuvyomSplitter, SuvyomTabs, SuvyomTab,
+    SuvyomStep, SuvyomStepper, SuvyomDrawer, SuvyomConfirmDialog, SuvyomDialog, SuvyomConfirmPopup, SuvyomPopover, SuvyomTooltip, SuvyomBreadcrumb,
+    SuvyomMenu, SuvyomMenubar, SuvyomContextMenu, SuvyomCommandMenu, SuvyomDock, SuvyomMegaMenu],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -871,6 +879,199 @@ onPopupDelete(): void {
 onPopupPublish(): void {
   console.log('Publish confirmed');
 }
+menuItems: SuvyomMenuItem[] = [
+  {
+    label: 'New',
+    command: () => console.log('New selected'),
+  },
+  {
+    label: 'Open',
+    command: () => console.log('Open selected'),
+  },
+  {
+    label: 'File Options',
+    items: [
+      { label: 'Rename', command: () => console.log('Rename') },
+      { label: 'Duplicate', command: () => console.log('Duplicate') },
+      {
+        label: 'More Options',
+        items: [
+          { label: 'Archive' },
+          { label: 'Move' },
+        ],
+      },
+    ],
+  },
+  { separator: true, label: '' },
+  {
+    label: 'Disabled Item',
+    disabled: true,
+  },
+  {
+    label: 'Delete',
+    command: () => console.log('Delete selected'),
+  },
+];
 
+menuBarItems: SuvyomMenuItem[] = [
+  {
+    label: 'File',
+    items: [
+      { label: 'New', command: () => console.log('New') },
+      { label: 'Open', command: () => console.log('Open') },
+      { separator: true, label: '' },
+      { label: 'Save', command: () => console.log('Save') },
+    ],
+  },
+  {
+    label: 'Edit',
+    items: [
+      { label: 'Undo', command: () => console.log('Undo') },
+      { label: 'Redo', command: () => console.log('Redo') },
+    ],
+  },
+  {
+    label: 'View',
+    items: [
+      { label: 'Zoom In' },
+      { label: 'Zoom Out' },
+    ],
+  },
+  {
+    label: 'Help',
+    command: () => console.log('Help'),
+  },
+];
+
+contextMenuItems: SuvyomMenuItem[] = [
+  {
+    label: 'View',
+    icon: 'eye',
+    command: () => console.log('View'),
+  },
+  {
+    label: 'Edit',
+    icon: 'pencil',
+    command: () => console.log('Edit'),
+  },
+  {
+    label: 'Copy',
+    icon: 'copy',
+    command: () => console.log('Copy'),
+  },
+  { label: '', separator: true },
+  {
+    label: 'Delete',
+    icon: 'trash-2',
+    command: () => console.log('Delete'),
+  },
+];
+
+commands: SuvyomCommand[] = [
+  {
+    id: 'new-file',
+    label: 'Create New File',
+    icon: 'file',
+    group: 'File',
+    keywords: ['new', 'create'],
+    shortcut: 'Ctrl + N',
+    command: () => console.log('Create new file'),
+  },
+  {
+    id: 'save',
+    label: 'Save',
+    icon: 'save',
+    group: 'File',
+    shortcut: 'Ctrl + S',
+    command: () => console.log('Save'),
+  },
+  {
+    id: 'settings',
+    label: 'Open Settings',
+    icon: 'settings',
+    group: 'Preferences',
+    command: () => console.log('Settings'),
+  },
+  {
+    id: 'profile',
+    label: 'Open Profile',
+    icon: 'user',
+    group: 'Navigation',
+    command: () => console.log('Profile'),
+  },
+  {
+    id: 'disabled',
+    label: 'Unavailable Command',
+    group: 'Other',
+    disabled: true,
+  },
+];
+dockItems: SuvyomDockItem[] = [
+  {
+    id: 'home',
+    label: 'Home',
+    icon: 'house',
+    command: () => console.log('Home'),
+  },
+  {
+    id: 'search',
+    label: 'Search',
+    icon: 'search',
+    command: () => console.log('Search'),
+  },
+  {
+    id: 'settings',
+    label: 'Settings',
+    icon: 'settings',
+    command: () => console.log('Settings'),
+  },
+  {
+    id: 'profile',
+    label: 'Profile',
+    icon: 'user',
+    command: () => console.log('Profile'),
+  },
+];
+
+megaMenuSections: SuvyomMegaMenuSection[] = [
+  {
+    id: 'products',
+    label: 'Products',
+    icon: 'plus',
+    columns: [
+      {
+        id: 'products-main',
+        title: 'Explore Products',
+        items: [
+          { id: 'overview', label: 'Overview', icon: 'house' },
+          { id: 'features', label: 'Features', icon: 'star' },
+        ],
+      },
+      {
+        id: 'products-tools',
+        title: 'Tools',
+        items: [
+          { id: 'analytics', label: 'Analytics', icon: 'filter' },
+          { id: 'settings', label: 'Settings', icon: 'settings' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'resources',
+    label: 'Resources',
+    icon: 'folder',
+    columns: [
+      {
+        id: 'resources-learn',
+        title: 'Learn',
+        items: [
+          { id: 'docs', label: 'Documentation', icon: 'file-text' },
+          { id: 'guides', label: 'Guides', icon: 'file' },
+        ],
+      },
+    ],
+  },
+];
 }
 
