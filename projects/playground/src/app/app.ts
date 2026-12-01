@@ -1,3 +1,8 @@
+import { SuvyomCompare, SuvyomCompareItem, SuvyomCompareHandle, SuvyomCompareIndicator } from './../../../ui/src/lib/components/compare/compare';
+import { SuvyomGalleryItem, SuvyomGallery } from './../../../ui/src/lib/components/gallery/gallery';
+import { SuvyomCarouselItem, SuvyomCarousel } from './../../../ui/src/lib/components/carousel/carousel';
+import { SuvyomToast, SuvyomToastService } from './../../../ui/src/lib/components/toast/toast';
+import { SuvyomMessage, SuvyomMessageSeverity } from './../../../ui/src/lib/components/message/message';
 import { SuvyomMegaMenuSection, SuvyomMegaMenu } from './../../../ui/src/lib/components/mega-menu/mega-menu';
 import { SuvyomDockItem, SuvyomDock } from './../../../ui/src/lib/components/dock/dock';
 import { SuvyomCommand, SuvyomCommandMenu } from './../../../ui/src/lib/components/command-menu/command-menu';
@@ -54,7 +59,7 @@ import { SuvyomAccordionItem } from './../../../ui/src/lib/components/accordion/
 import { SuvyomInput, SuvyomFloatLabel } from './../../../ui/src/lib/components/input/input';
 import { SuvyomIcon } from './../../../ui/src/lib/components/icons/icons';
 import { SuvyomButton } from './../../../ui/src/lib/components/button/button';
-import { Component, input, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { SuvyomAccordion } from '../../../ui/src/lib/components/accordion/accordion';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { form, FormField, required } from '@angular/forms/signals';
@@ -78,7 +83,7 @@ interface Products {
     SuvyomDataView, SuvyomOrderList, SuvyomOrganizationChart, SuvyomTable, SuvyomTree, SuvyomTreeTable, SuvyomTimeline, SuvyomSpeedDial,
     SuvyomCard, SuvyomDivider, SuvyomFieldset, SuvyomPanel, SuvyomSplitter, SuvyomTabs, SuvyomTab,
     SuvyomStep, SuvyomStepper, SuvyomDrawer, SuvyomConfirmDialog, SuvyomDialog, SuvyomConfirmPopup, SuvyomPopover, SuvyomTooltip, SuvyomBreadcrumb,
-    SuvyomMenu, SuvyomMenubar, SuvyomContextMenu, SuvyomCommandMenu, SuvyomDock, SuvyomMegaMenu],
+    SuvyomMenu, SuvyomMenubar, SuvyomContextMenu, SuvyomCommandMenu, SuvyomDock, SuvyomMegaMenu, SuvyomMessage, SuvyomToast, SuvyomCarousel, SuvyomGallery, SuvyomCompare, SuvyomCompareItem, SuvyomCompareHandle, SuvyomCompareIndicator],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -1073,5 +1078,116 @@ megaMenuSections: SuvyomMegaMenuSection[] = [
     ],
   },
 ];
+messageSeverities: SuvyomMessageSeverity[] = [
+  'success',
+  'info',
+  'warn',
+  'error',
+  'secondary',
+  'contrast',
+];
+
+private readonly toastService = inject(SuvyomToastService);
+
+showSuccessToast(): void {
+  this.toastService.add({
+    severity: 'success',
+    summary: 'Success',
+    detail: 'Your changes have been saved.',
+  });
+}
+
+showErrorToast(): void {
+  this.toastService.add({
+    severity: 'error',
+    summary: 'Error',
+    detail: 'Something went wrong.',
+    life: 5000,
+  });
+}
+
+showStickyToast(): void {
+  this.toastService.add({
+    severity: 'warn',
+    summary: 'Attention',
+    detail: 'This notification stays until dismissed.',
+    sticky: true,
+  });
+}
+
+showMultipleToasts(): void {
+  this.toastService.addAll([
+    { severity: 'success', summary: 'First notification' },
+    { severity: 'info', summary: 'Second notification' },
+    { severity: 'warn', summary: 'Third notification' },
+  ]);
+}
+carouselItems: SuvyomCarouselItem[] = [
+  {
+    id: 'one',
+    title: 'Mountain Escape',
+    description: 'Explore beautiful mountain landscapes.',
+    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b',
+    alt: 'Mountain landscape',
+  },
+  {
+    id: 'two',
+    title: 'Ocean Views',
+    description: 'Enjoy the beauty of the ocean.',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e',
+    alt: 'Ocean beach',
+  },
+  {
+    id: 'three',
+    title: 'Forest Trails',
+    description: 'Discover peaceful forest trails.',
+    image: 'https://images.unsplash.com/photo-1448375240586-882707db888b',
+    alt: 'Green forest',
+  },
+  {
+    id: 'four',
+    title: 'Desert Adventure',
+    description: 'Experience the beauty of the desert.',
+    image: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35',
+    alt: 'Desert landscape',
+  },
+];galleryItems: SuvyomGalleryItem[] = [
+  {
+    id: 'one',
+    title: 'Mountain Landscape',
+    src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b',
+    alt: 'Mountain landscape',
+  },
+  {
+    id: 'two',
+    title: 'Ocean',
+    src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e',
+    alt: 'Ocean and beach',
+  },
+  {
+    id: 'three',
+    title: 'Forest',
+    src: 'https://images.unsplash.com/photo-1448375240586-882707db888b',
+    alt: 'Green forest',
+  },
+  {
+    id: 'four',
+    title: 'Desert',
+    src: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35',
+    alt: 'Desert landscape',
+  },
+  {
+    id: 'five',
+    title: 'Waterfall',
+    src: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9',
+    alt: 'Waterfall',
+  },
+];
+
+beforeImage =
+  'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200';
+
+afterImage =
+  'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200';
 }
 

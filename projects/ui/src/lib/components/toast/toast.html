@@ -1,0 +1,53 @@
+
+<div
+  class="suvyom-toast"
+  [class.suvyom-toast--top-right]="position() === 'top-right'"
+  [class.suvyom-toast--top-left]="position() === 'top-left'"
+  [class.suvyom-toast--top-center]="position() === 'top-center'"
+  [class.suvyom-toast--bottom-right]="position() === 'bottom-right'"
+  [class.suvyom-toast--bottom-left]="position() === 'bottom-left'"
+  [class.suvyom-toast--bottom-center]="position() === 'bottom-center'"
+  [class.suvyom-toast--center]="position() === 'center'"
+  aria-live="polite"
+  aria-relevant="additions"
+>
+  @for (message of messages(); track message.id) {
+    <div
+      class="suvyom-toast__message"
+      [class.suvyom-toast__message--success]="message.severity === 'success'"
+      [class.suvyom-toast__message--info]="message.severity === 'info'"
+      [class.suvyom-toast__message--warn]="message.severity === 'warn'"
+      [class.suvyom-toast__message--error]="message.severity === 'error'"
+      [class.suvyom-toast__message--secondary]="message.severity === 'secondary'"
+      [class.suvyom-toast__message--contrast]="message.severity === 'contrast'"
+      [attr.role]="message.severity === 'error' || message.severity === 'warn' ? 'alert' : 'status'"
+    >
+      <suv-icon
+        class="suvyom-toast__icon"
+        [name]="getSeverityIcon(message)"
+        size="lg"
+      />
+
+      <div class="suvyom-toast__content">
+        @if (message.summary) {
+          <div class="suvyom-toast__summary">{{ message.summary }}</div>
+        }
+
+        @if (message.detail) {
+          <div class="suvyom-toast__detail">{{ message.detail }}</div>
+        }
+      </div>
+
+      @if (message.closable !== false) {
+        <button
+          type="button"
+          class="suvyom-toast__close"
+          aria-label="Close notification"
+          (click)="close(message.id)"
+        >
+          <suv-icon name="x" size="sm" />
+        </button>
+      }
+    </div>
+  }
+</div>

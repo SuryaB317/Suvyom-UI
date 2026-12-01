@@ -70,6 +70,11 @@ export * from './lib/components/context-menu/context-menu';
 export * from './lib/components/command-menu/command-menu';
 export * from './lib/components/dock/dock';
 export * from './lib/components/mega-menu/mega-menu';
+export * from './lib/components/message/message';
+export * from './lib/components/toast/toast';
+export * from './lib/components/carousel/carousel';
+export * from './lib/components/gallery/gallery';
+export * from './lib/components/compare/compare';
 
 export * from './lib/components/data-view/data-view-item.directive';
 export * from './lib/components/data-view/data-view-header.directive';

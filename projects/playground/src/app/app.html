@@ -3609,24 +3609,6 @@
   [commands]="commands"
 />
 
-<suv-button (click)="commandPalette.open()">
-  Open Command Palette
-</suv-button>
-<h3>Basic Dock</h3>
-
-<suv-dock
-  [items]="dockItems"
-  position="bottom"
-  orientation="horizontal"
-/>
-
-<h3>Vertical Dock</h3>
-
-<suv-dock
-  [items]="dockItems"
-  position="right"
-  orientation="vertical"
-/>
 
 <h3>Dock with Labels</h3>
 
@@ -3636,3 +3618,91 @@
   [showLabels]="true"
 />
 <suv-mega-menu [sections]="megaMenuSections" />
+
+
+<h3>Message Severities</h3>
+
+@for (severity of messageSeverities; track severity) {
+  <suv-message
+    [severity]="severity"
+    [text]="'This is a ' + severity + ' message.'"
+  />
+}
+
+<h3>Closable Message</h3>
+
+<suv-message
+  severity="success"
+  text="Your changes have been saved successfully."
+  [closable]="true"
+/>
+
+<h3>Custom Icon</h3>
+
+<suv-message
+  severity="info"
+  text="A new update is available."
+  icon="download"
+/>
+
+
+<suv-toast position="top-right" />
+
+<button (click)="showSuccessToast()">Success Toast</button>
+<button (click)="showErrorToast()">Error Toast</button>
+<button (click)="showStickyToast()">Sticky Toast</button>
+<button (click)="showMultipleToasts()">Multiple Toasts</button>
+
+
+<h3>Basic Carousel</h3>
+
+<suv-carousel [items]="carouselItems" />
+
+<h3>Multiple Visible Items</h3>
+
+<suv-carousel
+  [items]="carouselItems"
+  [numVisible]="3"
+  [numScroll]="1"
+/>
+
+<h3>Circular Carousel with Autoplay</h3>
+
+<suv-carousel
+  [items]="carouselItems"
+  [numVisible]="2"
+  [circular]="true"
+  [autoplayInterval]="3000"
+/>
+
+<h3>Basic Gallery</h3>
+
+<suv-gallery [items]="galleryItems" />
+
+<h3>Two Column Gallery</h3>
+
+<suv-gallery
+  [items]="galleryItems"
+  [columns]="2"
+/>
+
+<h3>Gallery Without Preview Thumbnails</h3>
+
+<suv-gallery
+  [items]="galleryItems"
+  [showThumbnails]="false"
+/>
+
+<suv-compare>
+  <suv-compare-item position="before">
+    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b" alt="Before" />
+  </suv-compare-item>
+
+  <suv-compare-item position="after">
+    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b" alt="After" />
+  </suv-compare-item>
+
+  <suv-compare-handle>
+    <suv-compare-indicator />
+  </suv-compare-handle>
+</suv-compare>

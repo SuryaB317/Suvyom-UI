@@ -1,0 +1,29 @@
+
+<div
+  #container
+  class="suvyom-compare"
+  [class.suvyom-compare--vertical]="orientation() === 'vertical'"
+  [style.--suvyom-compare-position]="position() + '%'"
+  [style.--suvyom-compare-clip]="clipPath"
+  (pointerdown)="startDrag($event, container)"
+  (pointermove)="moveDrag($event, container)"
+>
+  <ng-content select="suv-compare-item" />
+
+  <ng-content select="suv-compare-handle" />
+
+  <button
+    type="button"
+    class="suvyom-compare__handle"
+    role="slider"
+    tabindex="0"
+    aria-label="Comparison position"
+    [attr.aria-orientation]="orientation()"
+    [attr.aria-valuemin]="0"
+    [attr.aria-valuemax]="100"
+    [attr.aria-valuenow]="position()"
+    (keydown)="onKeydown($event)"
+  >
+    <suv-compare-indicator />
+  </button>
+</div>

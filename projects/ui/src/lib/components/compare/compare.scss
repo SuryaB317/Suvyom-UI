@@ -1,0 +1,112 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.suvyom-compare {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--suv-radius-lg, 0.75rem);
+  background: var(--suv-surface-muted, #e5e7eb);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.suvyom-compare--vertical {
+  touch-action: pan-x;
+}
+
+suv-compare-item {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+suv-compare-item.suvyom-compare-item--after {
+  clip-path: var(--suvyom-compare-clip);
+}
+
+suv-compare-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+suv-compare-handle {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: var(--suvyom-compare-position);
+  width: 2px;
+  background: white;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.suvyom-compare__handle {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: var(--suvyom-compare-position);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--suv-primary, #4f46e5);
+  color: white;
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+  touch-action: none;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 25%);
+}
+
+.suvyom-compare__handle:focus-visible {
+  outline: 2px solid var(--suv-focus-ring, #818cf8);
+  outline-offset: 3px;
+}
+
+suv-compare-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+suv-compare-indicator span {
+  width: 2px;
+  height: 0.75rem;
+  border-radius: 2px;
+  background: white;
+}
+
+.suvyom-compare--vertical suv-compare-handle {
+  top: var(--suvyom-compare-position);
+  right: 0;
+  bottom: auto;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.suvyom-compare--vertical .suvyom-compare__handle {
+  top: var(--suvyom-compare-position);
+  left: 50%;
+  cursor: ns-resize;
+}
+
+.suvyom-compare--vertical suv-compare-indicator {
+  transform: rotate(90deg);
+}

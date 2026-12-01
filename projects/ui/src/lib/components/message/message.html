@@ -1,0 +1,32 @@
+
+@if (visible()) {
+  <div
+    class="suvyom-message"
+    [class.suvyom-message--success]="severity() === 'success'"
+    [class.suvyom-message--info]="severity() === 'info'"
+    [class.suvyom-message--warn]="severity() === 'warn'"
+    [class.suvyom-message--error]="severity() === 'error'"
+    [class.suvyom-message--secondary]="severity() === 'secondary'"
+    [class.suvyom-message--contrast]="severity() === 'contrast'"
+    [attr.role]="severity() === 'error' || severity() === 'warn' ? 'alert' : 'status'"
+  >
+    <suv-icon
+      class="suvyom-message__icon"
+      [name]="severityIcon()"
+      size="md"
+    />
+
+    <span class="suvyom-message__text">{{ text() }}</span>
+
+    @if (closable()) {
+      <button
+        type="button"
+        class="suvyom-message__close"
+        aria-label="Close message"
+        (click)="close()"
+      >
+        <suv-icon name="x" size="sm" />
+      </button>
+    }
+  </div>
+}

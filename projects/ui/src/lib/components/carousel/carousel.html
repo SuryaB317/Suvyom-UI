@@ -1,0 +1,80 @@
+
+<div class="suvyom-carousel">
+  <div class="suvyom-carousel__viewport">
+    @if (showNavigators() && items().length > visibleCount()) {
+      <button
+        type="button"
+        class="suvyom-carousel__navigator suvyom-carousel__navigator--previous"
+        aria-label="Previous slide"
+        [disabled]="!circular() && currentIndex() === 0"
+        (click)="previous()"
+      >
+        <suv-icon name="chevron-left" />
+      </button>
+    }
+
+    <div class="suvyom-carousel__track-container">
+      <div
+        class="suvyom-carousel__track"
+        [style.transform]="trackTransform()"
+        [style.--suv-carousel-visible]="visibleCount()"
+      >
+        @for (item of items(); track item.id) {
+          <div class="suvyom-carousel__item">
+            <article class="suvyom-carousel__card">
+              @if (item.image) {
+                <img
+                  class="suvyom-carousel__image"
+                  [src]="item.image"
+                  [alt]="item.alt || item.title || ''"
+                  loading="lazy"
+                />
+              }
+
+              @if (item.title || item.description) {
+                <div class="suvyom-carousel__content">
+                  @if (item.title) {
+                    <h3 class="suvyom-carousel__title">{{ item.title }}</h3>
+                  }
+
+                  @if (item.description) {
+                    <p class="suvyom-carousel__description">
+                      {{ item.description }}
+                    </p>
+                  }
+                </div>
+              }
+            </article>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (showNavigators() && items().length > visibleCount()) {
+      <button
+        type="button"
+        class="suvyom-carousel__navigator suvyom-carousel__navigator--next"
+        aria-label="Next slide"
+        [disabled]="!circular() && currentIndex() >= maxIndex()"
+        (click)="next()"
+      >
+        <suv-icon name="chevron-right" />
+      </button>
+    }
+  </div>
+
+  @if (showIndicators() && pageCount() > 1) {
+    <div class="suvyom-carousel__indicators" aria-label="Carousel pages">
+   @for (page of pages(); track page) {
+  <button
+    type="button"
+    class="suvyom-carousel__indicator"
+    [class.suvyom-carousel__indicator--active]="currentIndex() === page"
+    [attr.aria-label]="'Go to page ' + (page + 1)"
+    [attr.aria-current]="currentIndex() === page ? 'true' : null"
+    (click)="goToPage(page)"
+  ></button>
+}
+    </div>
+  }
+</div>

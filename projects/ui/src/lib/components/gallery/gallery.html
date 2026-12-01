@@ -1,0 +1,140 @@
+
+<div
+  class="suvyom-gallery"
+  [style.--suv-gallery-columns]="columns()"
+>
+  <div class="suvyom-gallery__grid">
+    @for (item of items(); track item.id; let i = $index) {
+      <button
+        type="button"
+        class="suvyom-gallery__thumbnail"
+        [attr.aria-label]="'View image ' + (i + 1) + ': ' + (item.alt || item.title || '')"
+        (click)="open(i)"
+      >
+        <img
+          [src]="item.src"
+          [alt]="item.alt || item.title || ''"
+          loading="lazy"
+        />
+
+        @if (item.title) {
+          <span class="suvyom-gallery__thumbnail-title">
+            {{ item.title }}
+          </span>
+        }
+      </button>
+    }
+  </div>
+</div>
+
+@if (visible() && activeItem(); as item) {
+  <div
+    class="suvyom-gallery__overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image preview"
+    (click)="close()"
+  >
+    <div
+      class="suvyom-gallery__viewer"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="suvyom-gallery__toolbar">
+        <span class="suvyom-gallery__counter">
+          {{ imageCounter() }}
+        </span>
+
+        <div class="suvyom-gallery__actions">
+          <button
+            type="button"
+            aria-label="Zoom out"
+            [disabled]="zoom() <= 1"
+            (click)="zoomOut()"
+          >
+            <suv-icon name="minus" />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Zoom in"
+            [disabled]="zoom() >= 3"
+            (click)="zoomIn()"
+          >
+            <suv-icon name="plus" />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Reset zoom"
+            (click)="resetZoom()"
+          >
+            <suv-icon name="refresh-cw" />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Close gallery"
+            (click)="close()"
+          >
+            <suv-icon name="x" />
+          </button>
+        </div>
+      </div>
+
+      <div class="suvyom-gallery__image-area">
+        @if (items().length > 1) {
+          <button
+            type="button"
+            class="suvyom-gallery__navigation suvyom-gallery__navigation--previous"
+            aria-label="Previous image"
+            (click)="previous()"
+          >
+            <suv-icon name="chevron-left" size="lg" />
+          </button>
+        }
+
+        <img
+          class="suvyom-gallery__preview"
+          [src]="item.src"
+          [alt]="item.alt || item.title || ''"
+          [style.transform]="'scale(' + zoom() + ')'"
+        />
+
+        @if (items().length > 1) {
+          <button
+            type="button"
+            class="suvyom-gallery__navigation suvyom-gallery__navigation--next"
+            aria-label="Next image"
+            (click)="next()"
+          >
+            <suv-icon name="chevron-right" size="lg" />
+          </button>
+        }
+      </div>
+
+      @if (item.title) {
+        <div class="suvyom-gallery__caption">
+          {{ item.title }}
+        </div>
+      }
+
+      @if (showThumbnails() && items().length > 1) {
+        <div class="suvyom-gallery__preview-thumbnails">
+          @for (thumbnail of items(); track thumbnail.id; let i = $index) {
+            <button
+              type="button"
+              [class.suvyom-gallery__preview-thumbnail--active]="activeIndex() === i"
+              [attr.aria-label]="'Select image ' + (i + 1)"
+              (click)="select(i)"
+            >
+              <img
+                [src]="thumbnail.src"
+                [alt]="thumbnail.alt || ''"
+              />
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}
