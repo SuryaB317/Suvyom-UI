@@ -1,3 +1,4 @@
+import { SuvyomSkeleton } from './../../../ui/src/lib/components/skeleton/skeleton';
 import { SuvyomCompare, SuvyomCompareItem, SuvyomCompareHandle, SuvyomCompareIndicator } from './../../../ui/src/lib/components/compare/compare';
 import { SuvyomGalleryItem, SuvyomGallery } from './../../../ui/src/lib/components/gallery/gallery';
 import { SuvyomCarouselItem, SuvyomCarousel } from './../../../ui/src/lib/components/carousel/carousel';
@@ -83,7 +84,7 @@ interface Products {
     SuvyomDataView, SuvyomOrderList, SuvyomOrganizationChart, SuvyomTable, SuvyomTree, SuvyomTreeTable, SuvyomTimeline, SuvyomSpeedDial,
     SuvyomCard, SuvyomDivider, SuvyomFieldset, SuvyomPanel, SuvyomSplitter, SuvyomTabs, SuvyomTab,
     SuvyomStep, SuvyomStepper, SuvyomDrawer, SuvyomConfirmDialog, SuvyomDialog, SuvyomConfirmPopup, SuvyomPopover, SuvyomTooltip, SuvyomBreadcrumb,
-    SuvyomMenu, SuvyomMenubar, SuvyomContextMenu, SuvyomCommandMenu, SuvyomDock, SuvyomMegaMenu, SuvyomMessage, SuvyomToast, SuvyomCarousel, SuvyomGallery, SuvyomCompare, SuvyomCompareItem, SuvyomCompareHandle, SuvyomCompareIndicator],
+    SuvyomMenu, SuvyomMenubar, SuvyomContextMenu, SuvyomCommandMenu, SuvyomDock, SuvyomMegaMenu,SuvyomSkeleton, SuvyomMessage, SuvyomToast, SuvyomCarousel, SuvyomGallery, SuvyomCompare, SuvyomCompareItem, SuvyomCompareHandle, SuvyomCompareIndicator],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

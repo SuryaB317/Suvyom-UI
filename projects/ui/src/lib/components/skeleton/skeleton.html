@@ -1,0 +1,11 @@
+
+<div
+  class="suvyom-skeleton"
+  [class.suvyom-skeleton--circle]="shape() === 'circle'"
+  [class.suvyom-skeleton--pulse]="animation() === 'pulse'"
+  [class.suvyom-skeleton--wave]="animation() === 'wave'"
+  [style.width]="width()"
+  [style.height]="height()"
+  [style.border-radius]="borderRadius()"
+  aria-hidden="true"
+></div>

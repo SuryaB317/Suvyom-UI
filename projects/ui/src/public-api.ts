@@ -74,7 +74,7 @@ export * from './lib/components/message/message';
 export * from './lib/components/toast/toast';
 export * from './lib/components/carousel/carousel';
 export * from './lib/components/gallery/gallery';
-export * from './lib/components/compare/compare';
+export * from './lib/components/skeleton/skeleton';
 
 export * from './lib/components/data-view/data-view-item.directive';
 export * from './lib/components/data-view/data-view-header.directive';

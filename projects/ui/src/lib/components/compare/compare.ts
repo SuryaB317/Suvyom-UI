@@ -44,8 +44,6 @@ export class SuvyomCompareIndicator {}
   selector: 'suv-compare',
   standalone: true,
   imports: [
-    SuvyomCompareItem,
-    SuvyomCompareHandle,
     SuvyomCompareIndicator,
   ],
   templateUrl: './compare.html',

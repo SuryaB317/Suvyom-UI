@@ -1,0 +1,68 @@
+
+:host {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.suvyom-skeleton {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-border);
+  isolation: isolate;
+
+  &--circle {
+    border-radius: 50%;
+    aspect-ratio: 1;
+  }
+
+  &--pulse {
+    animation: suvyom-skeleton-pulse 1.5s ease-in-out infinite;
+  }
+
+  &--wave {
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-surface) 50%,
+        transparent
+      );
+      transform: translateX(-100%);
+      animation: suvyom-skeleton-wave 1.5s infinite;
+    }
+  }
+}
+
+@keyframes suvyom-skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes suvyom-skeleton-wave {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suvyom-skeleton {
+    animation: none;
+
+    &::after {
+      animation: none;
+      display: none;
+    }
+  }
+}
