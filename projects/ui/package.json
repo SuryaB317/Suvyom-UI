@@ -3,12 +3,16 @@
   "version": "0.0.1",
   "peerDependencies": {
     "@angular/common": "^22.3.0",
-    "@angular/core": "^22.3.0"
+    "@angular/core": "^22.3.0",
+  "@angular/forms": "^22.3.0"
   },
   "sideEffects": false,
   "exports": {
-    ".": "./src/public-api.ts"
-  },
+  ".": "./src/public-api.ts",
+  "./styles/index.css": {
+    "style": "./styles/index.css"
+  }
+},
   "dependencies": {
     "@lucide/angular": "^1.77.0"
   }

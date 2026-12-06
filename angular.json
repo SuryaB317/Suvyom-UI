@@ -17,6 +17,13 @@
   "builder": "@angular/build:library",
   "options": {
     "tsConfig": "projects/ui/tsconfig.lib.json",
+      "assets": [
+    {
+      "glob": "**/*",
+      "input": "projects/ui/src/styles",
+      "output": "styles"
+    }
+  ],
     "allowedNonPeerDependencies": [
       "@lucide/angular"
     ]
