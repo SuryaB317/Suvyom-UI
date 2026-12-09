@@ -2,38 +2,63 @@
 :host {
   display: inline-block;
   max-width: 100%;
+  color: var(--color-text);
 }
 
 .suvyom-input-otp {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-}
 
-.suvyom-input-otp__field {
-  box-sizing: border-box;
-  width: 3rem;
-  height: 3.25rem;
-  border: 1px solid var(--suvyom-border, #d4d4d8);
-  border-radius: var(--suvyom-radius-md, 0.5rem);
-  background: var(--suvyom-surface, #fff);
-  color: var(--suvyom-text-primary, #18181b);
-  font: inherit;
-  font-size: 1.25rem;
-  font-weight: 600;
-  text-align: center;
-  outline: none;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  &__field {
+    box-sizing: border-box;
+    width: 3rem;
+    height: 3.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: center;
+    outline: none;
+    color-scheme: inherit;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      background-color 150ms ease;
 
-  &:focus {
-    border-color: var(--suvyom-primary, #4f46e5);
-    box-shadow: 0 0 0 3px var(--suvyom-focus-ring, rgb(79 70 229 / 15%));
+    &:focus {
+      border-color: var(--color-focus);
+      box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--color-focus) 16%, transparent);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+      background: var(--color-surface-secondary);
+      color: var(--color-text-disabled);
+    }
+
+    &::placeholder {
+      color: var(--color-text-tertiary);
+      opacity: 1;
+    }
   }
 
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.55;
-    background: var(--suvyom-surface-disabled, #f4f4f5);
+  &--sm &__field {
+    width: 2.5rem;
+    height: 2.75rem;
+    font-size: 1rem;
+  }
+
+  &--lg &__field {
+    width: 3.5rem;
+    height: 3.75rem;
+    font-size: 1.5rem;
   }
 }
 
@@ -50,7 +75,12 @@
 }
 
 :host(.suvyom-input-otp--invalid) .suvyom-input-otp__field {
-  border-color: var(--suvyom-danger, #dc2626);
+  border-color: var(--color-danger);
+
+  &:focus {
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--color-danger) 16%, transparent);
+  }
 }
 
 :host(.suvyom-input-otp--disabled) {
@@ -65,5 +95,11 @@
   .suvyom-input-otp__field {
     width: 2.5rem;
     height: 2.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suvyom-input-otp__field {
+    transition: none;
   }
 }

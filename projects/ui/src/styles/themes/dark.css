@@ -1,0 +1,64 @@
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand */
+  --color-primary: var(--color-indigo-400);
+  --color-primary-hover: var(--color-indigo-300);
+  --color-primary-active: var(--color-indigo-500);
+  --color-primary-subtle: color-mix(
+    in srgb,
+    var(--color-indigo-500) 18%,
+    transparent
+  );
+  --color-on-primary: var(--color-neutral-950);
+
+  /* Background */
+  --color-background: var(--color-neutral-950);
+  --color-surface: var(--color-neutral-900);
+  --color-surface-secondary: var(--color-neutral-800);
+  --color-surface-tertiary: var(--color-neutral-700);
+
+  /* Text */
+  --color-text: var(--color-neutral-50);
+  --color-text-secondary: var(--color-neutral-300);
+  --color-text-tertiary: var(--color-neutral-400);
+  --color-text-disabled: var(--color-neutral-600);
+  --color-text-inverse: var(--color-neutral-950);
+
+  /* Border */
+  --color-border: var(--color-neutral-700);
+  --color-border-strong: var(--color-neutral-600);
+
+  /* Focus */
+  --color-focus: var(--color-indigo-300);
+
+  /* Status */
+  --color-success: var(--color-green-500);
+  --color-success-subtle: color-mix(
+    in srgb,
+    var(--color-green-500) 16%,
+    transparent
+  );
+
+  --color-danger: var(--color-red-500);
+  --color-danger-subtle: color-mix(
+    in srgb,
+    var(--color-red-500) 16%,
+    transparent
+  );
+
+  --color-warning: var(--color-amber-500);
+  --color-warning-subtle: color-mix(
+    in srgb,
+    var(--color-amber-500) 16%,
+    transparent
+  );
+
+  --color-info: var(--color-blue-500);
+  --color-info-subtle: color-mix(
+    in srgb,
+    var(--color-blue-500) 16%,
+    transparent
+  );
+}
